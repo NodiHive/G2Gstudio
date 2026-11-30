@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Career Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --card:#fff; --ink:#1c2230; --muted:#596274; --line:#e0dcd2;
+  --accent:#1f5f8b; --accent-soft:#e7f0f7;
+  --curious:#17704a; --curious-bg:#e1f2e9;
+  --maybe:#1f5f8b;   --maybe-bg:#e4eef7;
+  --notnow:#596274;  --notnow-bg:#eceef2;
+  --unsure:#8f5400;  --unsure-bg:#fbefd9;
+  --coach:#673c9b;   --coach-bg:#f1eaf8;
+  --new:#c2410c;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;font-family:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:60px;padding-top:6px;padding-bottom:6px}
+.brand{flex:1;min-width:0}
+.brand h1{font-size:19px}
+.brand .sub{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.status.err{color:#9b1c1c;border-color:#f0c4c4;background:#fdf1f1}
+.status.warn{color:var(--unsure);border-color:#efd9b0;background:var(--unsure-bg)}
+.iconbtn{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+
+/* section nav */
+.nav{position:sticky;top:61px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;font-size:15px;gap:6px}
+
+main{padding:18px 0 80px}
+section{margin:28px 0}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.sec-h h2{font-size:24px}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.card h3{font-size:20px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* domain cards */
+.dom-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:14px;background:#f3f1eb;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.picture{font-style:italic;background:#faf8f3;border-left:4px solid var(--accent);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
+.picture b{font-style:normal}
+.react{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+@media (min-width:700px){.react{grid-template-columns:repeat(4,1fr)}}
+.rbtn{min-height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px 10px;font-size:15px;line-height:1.25;text-align:center}
+.rbtn.on.curious{background:var(--curious-bg);border-color:var(--curious);color:var(--curious);font-weight:700}
+.rbtn.on.maybe{background:var(--maybe-bg);border-color:var(--maybe);color:var(--maybe);font-weight:700}
+.rbtn.on.notnow{background:var(--notnow-bg);border-color:var(--notnow);color:var(--notnow);font-weight:700}
+.rbtn.on.unsure{background:var(--unsure-bg);border-color:var(--unsure);color:var(--unsure);font-weight:700}
+.rbtn:disabled{cursor:default}
+.rbtn:disabled:not(.on){opacity:.55}
+.rbtn.on::before{content:"✓ "}
+.follow{margin-top:10px}
+label.q{display:block;font-weight:700;margin:12px 0 6px}
+textarea,input[type=text],input[type=password],input[type=url],input[type=date],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;min-height:64px;line-height:1.45}
+textarea:focus,input:focus,select:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+
+/* who-said blocks */
+.said{border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-wrap:break-word}
+.said .who{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.said.stu{background:#f3f7fb;border:1px solid #d6e3ef}
+.said.stu .who{color:var(--accent)}
+.said.coach,.coachbox{background:var(--coach-bg);border:1px solid #ddcdef}
+.said.coach .who,.coachbox .who{color:var(--coach)}
+.coachbox{border-radius:10px;padding:10px 12px;margin-top:10px}
+.coachbox .who{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.coachbox textarea{background:#fff}
+.empty{color:var(--muted);font-style:italic;font-size:15px;margin-top:8px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tag.coach{background:var(--coach-bg);color:var(--coach)}
+.newdot{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--new);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+
+/* buttons */
+.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;padding:0 16px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.coachbtn{background:var(--coach);border-color:var(--coach)}
+.btn.coachbtn.ghost{background:#fff;color:var(--coach)}
+.btn.danger{background:#fff;color:#9b1c1c;border-color:#e6b9b9}
+.btn.sm{min-height:44px;padding:0 12px;font-weight:400;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > .grow{flex:1;min-width:180px}
+
+/* toggle chips */
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tbtn{min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-size:15px}
+.tbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tbtn.on::before{content:"✓ "}
+.tbtn.hint{border-style:dashed}
+.tbtn:disabled{cursor:default}
+.tbtn:disabled:not(.on){opacity:.55}
+
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.progress{height:8px;background:#e8e4da;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress > i{display:block;height:100%;background:var(--curious)}
+
+/* banner */
+.banner{background:var(--coach-bg);border:1.5px solid #cdb6ea;border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.banner .grow{flex:1;min-width:200px}
+
+/* coach dashboard */
+.dash{border:2px solid #cdb6ea;background:#fcfaff}
+.dash h2{font-size:22px;color:var(--coach)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.feed{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed .when{color:var(--muted);font-size:13px}
+.snap dt{font-weight:700;margin-top:8px}
+.snap dd{margin:2px 0 0}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:14px;margin:2px 4px 2px 0}
+.pill.curious{background:var(--curious-bg);color:var(--curious)}
+.pill.maybe{background:var(--maybe-bg);color:var(--maybe)}
+.pill.notnow{background:var(--notnow-bg);color:var(--notnow)}
+.pill.unsure{background:var(--unsure-bg);color:var(--unsure)}
+.pill.none{background:#f1efe9;color:var(--muted)}
+details.box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;margin-top:12px}
+details.box > summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details.box > summary::-webkit-details-marker{display:none}
+details.box > summary::before{content:"▸";margin-right:8px;color:var(--muted)}
+details.box[open] > summary::before{content:"▾"}
+details.box > div{padding-bottom:14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.item .meta{font-size:13px;color:var(--muted)}
+.radio{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;width:100%;text-align:left}
+.radio.on{border-color:var(--accent);background:var(--accent-soft)}
+.radio .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.radio.on .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.radio:disabled{cursor:default}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#f3f1eb;padding:2px 6px;border-radius:6px}
+
+/* settings sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,24,34,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .panel{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media (min-width:600px){.sheet{align-items:center}.sheet .panel{border-radius:18px}}
+.panel h2{font-size:22px;margin-bottom:6px}
+.msg{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.err{background:#fdf1f1;color:#9b1c1c}
+.msg.ok{background:var(--curious-bg);color:var(--curious)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:90vw}
+.toast[hidden]{display:none}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Career Landscape</h1>
+      <div class="sub" id="sub">Exploring the world of work</div>
+    </div>
+    <span class="status" id="status" role="status" aria-live="polite">Not connected</span>
+    <button class="iconbtn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="nav" id="nav" hidden><div class="wrap" id="navInner"></div></nav>
+
+<main><div class="wrap" id="app"></div></main>
+
+<div class="sheet" id="settings" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <h2 id="setTitle">Settings</h2>
+    <p class="muted small" style="margin-top:0">You only do this once on each device. Your passcode stays on this device and is never part of the web page.</p>
+    <div id="setMsg"></div>
+    <div id="urlWrap">
+      <label class="q" for="setUrl">Script URL</label>
+      <input type="url" id="setUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    </div>
+    <label class="q" for="setPass">Passcode</label>
+    <div class="row">
+      <input class="grow" type="password" id="setPass" autocomplete="current-password">
+      <button class="btn ghost sm" type="button" id="showPass">Show</button>
+    </div>
+    <label class="q" for="setWho">Your name</label>
+    <input type="text" id="setWho" maxlength="60" autocomplete="name" placeholder="First name">
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="connectBtn">Connect</button>
+      <button class="btn ghost" id="closeSet">Close</button>
+      <span style="flex:1"></span>
+      <button class="btn danger sm" id="forgetBtn">Sign out on this device</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================================
+   SCRIPT URL — paste your Apps Script /exec URL between the quotes.
+   If left blank, each device asks for it in Settings.
+   ========================================================================= */
+const SCRIPT_URL = "";
+
+/* =========================================================================
+   CONTENT — safe to edit wording. NEVER change an `id` once students have
+   answered: ids are how saved answers find their question. New items need
+   new ids (they simply start blank).
+   ========================================================================= */
+const CONTENT = {
+  reactions: [
+    { id: 'curious', label: 'Curious' },
+    { id: 'maybe',   label: 'Maybe, show me more' },
+    { id: 'notnow',  label: 'Not for me right now' },
+    { id: 'unsure',  label: "Not sure what the work looks like" }
+  ],
+  domains: [
+    { id: 'sports', title: 'Sports, fitness & recreation',
+      desc: 'Helping people train, compete, stay active, or enjoy games and activities.',
+      ex: ['Recreation assistant', 'Coach', 'Fitness trainer', 'Sports operations'],
+      picture: "Game day, but you're not on the field. You're running equipment, planning practice, or helping an athlete get ready." },
+    { id: 'health', title: 'Health & helping people recover',
+      desc: "Supporting people's health, care, movement, and recovery after an illness or injury.",
+      ex: ['Patient support', 'Medical technician', 'Nursing', 'Rehabilitation (like physical therapy)'],
+      picture: 'Someone got hurt. You help them get back to walking, playing, or working.' },
+    { id: 'trades', title: 'Building, repairing & skilled trades',
+      desc: 'Using tools and practical know-how to build things or get them working again.',
+      ex: ['Electrician', 'Automotive technician', 'Carpenter', 'Equipment repair'],
+      picture: 'Something stopped working: a car, the lights, a machine. You figure out why and fix it.' },
+    { id: 'tech', title: 'Technology & digital systems',
+      desc: 'Setting up, fixing, protecting, or creating the digital tools people use every day.',
+      ex: ['IT support', 'Network technician', 'Cybersecurity', 'Software development'],
+      picture: "You're the person people call when the Wi-Fi, a laptop, or an app breaks. Or you're building a new app yourself." },
+    { id: 'science', title: 'Science, engineering & testing',
+      desc: 'Figuring out how things work, then testing them or making them better.',
+      ex: ['Lab technician', 'Quality testing', 'Engineering technician', 'Engineer'],
+      picture: "You're testing a new helmet design to see whether it really protects the person wearing it." },
+    { id: 'business', title: 'Business, money & entrepreneurship',
+      desc: 'Organizing resources, tracking money, selling ideas, or running an operation.',
+      ex: ['Bookkeeping', 'Banking', 'Purchasing', 'Owning a small business'],
+      picture: 'You run your own small business. You set prices, keep track of the money, and decide what to sell next.' },
+    { id: 'logistics', title: 'Transportation, logistics & operations',
+      desc: 'Getting people, products, and equipment where they need to go, on time.',
+      ex: ['Inventory', 'Dispatch', 'Delivery operations', 'Supply-chain coordination'],
+      picture: 'Today 500 packages have to leave the warehouse and reach the right doors. You make sure they do.' },
+    { id: 'creative', title: 'Creative work, media & communication',
+      desc: 'Making stories, images, videos, sound, or messages that people see and hear.',
+      ex: ['Video editing', 'Graphic design', 'Writing', 'Audio production'],
+      picture: "You're cutting a highlight video, designing a logo, or writing something people actually want to read." },
+    { id: 'teaching', title: 'Teaching, mentoring & community support',
+      desc: 'Helping people learn, take part, or handle everyday challenges.',
+      ex: ['Youth-program staff', 'Teaching assistant', 'Educator', 'Community-service roles'],
+      picture: "You're showing a younger kid how to do something you're already good at." },
+    { id: 'public', title: 'Law, public safety & public service',
+      desc: 'Supporting communities, responding to problems, or working with rules and evidence.',
+      ex: ['Emergency dispatch', 'Legal support', 'Public administration', 'Emergency services'],
+      picture: "You're the calm voice on the phone, sending help where it's needed." },
+    { id: 'nature', title: 'Nature, animals & the environment',
+      desc: 'Working with living things, outdoor spaces, or the systems that keep the environment healthy.',
+      ex: ['Animal care', 'Landscaping', 'Parks', 'Horticulture', 'Environmental technician'],
+      picture: "You're outside most of the day, at a park, on a farm, or caring for animals." },
+    { id: 'hospitality', title: 'Hospitality, events & customer experience',
+      desc: 'Helping people enjoy a place, a meal, a purchase, or an event.',
+      ex: ['Food service', 'Hotel operations', 'Event setup', 'Customer service', 'Retail management'],
+      picture: "You're setting up a big event (a concert, a tournament, a wedding) and making sure it runs smoothly." }
+  ],
+  values: [
+    { id: 'income', label: 'Good income' },
+    { id: 'independence', label: 'Independence' },
+    { id: 'helping', label: 'Helping people' },
+    { id: 'creativity', label: 'Creativity' },
+    { id: 'active', label: 'Staying active' },
+    { id: 'stability', label: 'Stability' },
+    { id: 'teamwork', label: 'Teamwork' },
+    { id: 'competition', label: 'Competition' },
+    { id: 'recognition', label: 'Recognition' },
+    { id: 'mastery', label: 'Getting really good at something' }
+  ],
+  horizons: [
+    { id: 'short',  title: 'Short term: now and the next year',
+      q: 'What would you like to see, try, or learn more about?' },
+    { id: 'medium', title: 'Medium term: after high school and the next few years',
+      q: 'What kind of training, college experience, or first job might you want to explore?' },
+    { id: 'long',   title: "Long term: an adult life you'd enjoy",
+      q: 'What would you want work to give you? Tap any that matter, then add anything else.' }
+  ],
+  distinctions: [
+    { id: 'd1', title: 'Loving something vs. loving the work around it',
+      q: 'Think of something you love, like a sport or a game. Would you enjoy the behind-the-scenes parts (coaching, equipment, media, training, running the team)? Or is doing it yourself the part you love?' },
+    { id: 'd2', title: "Interest vs. what you've tried",
+      q: "Is there anything on the map you've never tried but might like to learn? And is there something you're good at that you wouldn't necessarily want as your job?" },
+    { id: 'd3', title: 'A dream job vs. what pulls you toward it',
+      q: 'Do you have a dream job, even a big one? What about it pulls you in: competition, being active, teamwork, recognition, income, getting really good at something, or something else?' }
+  ]
+};
+
+/* ========================= storage helpers ========================= */
+const APP = 'jec';
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(APP + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(APP + '.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(APP + '.' + k); } catch (e) {} }
+};
+const Cfg = {
+  url() { return (SCRIPT_URL || LS.get('url', '') || '').trim(); },
+  pass() { return LS.get('pass', ''); },
+  who() { return LS.get('who', ''); },
+  ok() { return !!(this.url() && this.pass()); }
+};
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function cacheId() { return hash(Cfg.url() + '|' + Cfg.pass()); }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fmtTime = iso => { try { const d = new Date(iso); return d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+
+/* ========================= Store ========================= */
+const Store = {
+  data: {}, meta: {}, pending: {}, ver: {}, role: null, sid: null, me: null,
+  load() {
+    const c = LS.get('cache.' + cacheId(), null) || {};
+    this.data = c.data || {}; this.meta = c.meta || {}; this.pending = c.pending || {};
+    this.role = c.role || null; this.sid = c.sid || null; this.me = c.me || null; this.ver = {};
+  },
+  save() { LS.set('cache.' + cacheId(), { data: this.data, meta: this.meta, pending: this.pending, role: this.role, sid: this.sid, me: this.me }); },
+  get(k, d) { return Object.prototype.hasOwnProperty.call(this.data, k) ? this.data[k] : d; },
+  set(k, v) {
+    const empty = v === null || v === undefined || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length) || v === false;
+    if (empty) delete this.data[k]; else this.data[k] = v;
+    this.meta[k] = [new Date().toISOString(), Cfg.who()];
+    this.pending[k] = true;
+    this.ver[k] = (this.ver[k] || 0) + 1;
+    this.save();
+    Sync.schedule();
+  },
+  merge(items, meta) {
+    const nd = Object.assign({}, items || {}), nm = Object.assign({}, meta || {});
+    for (const k in this.pending) {           // unsent local changes win
+      if (k in this.data) nd[k] = this.data[k]; else delete nd[k];
+      if (this.meta[k]) nm[k] = this.meta[k];
+    }
+    this.data = nd; this.meta = nm; this.save();
+  }
+};
+
+/* ========================= Sync ========================= */
+const Sync = {
+  t: null, rt: null, inflight: false, again: false, retry: 0, gen: 0, state: 'idle', last: null,
+  schedule(ms) {
+    clearTimeout(this.t);
+    this.t = setTimeout(() => this.push(), ms == null ? 700 : ms);
+    if (this.state !== 'auth') setStatus('saving');
+  },
+  async push() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) { this.again = true; return; }
+    const keys = Object.keys(Store.pending);
+    if (!keys.length) { setStatus('synced'); return; }
+    const sent = {};
+    const items = keys.map(k => { sent[k] = Store.ver[k] || 0; return { k, v: k in Store.data ? Store.data[k] : null }; });
+    this.inflight = true; setStatus('saving');
+    let ok = false;
+    try {
+      const res = await fetch(Cfg.url(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pass: Cfg.pass(), who: Cfg.who(), items }) });
+      const j = await res.json();
+      if (!j.ok) {
+        if (j.error === 'auth') { this.inflight = false; setStatus('auth'); return; }
+        throw new Error(j.error || 'error');
+      }
+      keys.forEach(k => { if ((Store.ver[k] || 0) === sent[k]) delete Store.pending[k]; });
+      (j.rejected || []).forEach(k => delete Store.pending[k]);
+      if (this.watch && this.watch.keys.some(k => keys.includes(k))) {
+        if ((j.rejected || []).some(k => this.watch.keys.includes(k))) toast(this.watch.msg);
+        this.watch = null;
+      }
+      this.gen++;
+      applyServer(j);
+      this.retry = 0; ok = true;
+    } catch (e) {
+      this.fail();
+    } finally {
+      this.inflight = false;
+    }
+    if (ok) {
+      if (this.again || Object.keys(Store.pending).length) { this.again = false; this.schedule(300); }
+      else setStatus('synced');
+    }
+  },
+  fail() {
+    setStatus('offline');
+    clearTimeout(this.rt);
+    const wait = Math.min(60000, 4000 * Math.pow(2, this.retry++));
+    this.rt = setTimeout(() => { Object.keys(Store.pending).length ? this.push() : this.pull(); }, wait);
+  },
+  async pull() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) return;
+    const g = this.gen;
+    try {
+      const u = Cfg.url() + (Cfg.url().includes('?') ? '&' : '?') + 'pass=' + encodeURIComponent(Cfg.pass()) + '&t=' + Date.now();
+      const j = await (await fetch(u)).json();
+      if (!j.ok) { if (j.error === 'auth') { setStatus('auth'); if ($('#settings').hidden) openSettings('That passcode didn’t work. Check it and try again.'); return; } throw new Error(j.error); }
+      if (g !== this.gen || this.inflight) return;   // a save finished meanwhile; its reply is newer
+      applyServer(j);
+      this.retry = 0;
+      if (Object.keys(Store.pending).length) this.schedule(100); else setStatus('synced');
+    } catch (e) {
+      this.fail();
+    }
+  }
+};
+
+function applyServer(j) {
+  const wasRole = Store.role;
+  Store.role = j.role || null; Store.sid = j.sid || null; Store.me = j.me || null;
+  Store.merge(j.items, j.meta);
+  Sync.last = new Date();
+  if (wasRole !== Store.role) needsFull = true;
+  requestRender();
+}
+
+function setStatus(s) {
+  Sync.state = s;
+  const el = $('#status');
+  el.className = 'status';
+  if (s === 'synced') el.textContent = 'Synced ' + (Sync.last || new Date()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  else if (s === 'saving') el.textContent = 'Saving…';
+  else if (s === 'offline') { el.textContent = 'Offline: will retry'; el.classList.add('warn'); }
+  else if (s === 'auth') { el.textContent = 'Wrong passcode'; el.classList.add('err'); }
+  else if (s === 'loading') el.textContent = 'Connecting…';
+  else el.textContent = 'Not connected';
+}
+
+/* ========================= roles & coaches (shared by all tools) ========================= */
+const isAdmin = () => !!Store.role && Store.role !== 'student';            // any staff member
+const isLeader = () => ['owner', 'managing', 'admin'].includes(Store.role);
+const isOwner = () => Store.role === 'owner' || Store.role === 'admin';
+const me = () => Store.me || { id: 'brett', name: 'Coach', ownerId: 'brett', ownerName: 'Coach' };
+const ROLE_LABEL = { owner: 'Owner', admin: 'Owner', managing: 'Managing coach', coach: 'Coach' };
+
+function coaches() {             // coaches this person can see: {id: {name, role, code}}
+  const out = {};
+  const m = me();
+  out[m.ownerId] = { name: m.ownerName, role: 'owner', code: '' };
+  Object.keys(Store.data).filter(k => k.indexOf('admin.co.') === 0).forEach(k => {
+    const v = Store.data[k] || {};
+    out[k.slice(9)] = { name: v.name || k.slice(9), role: v.role === 'managing' ? 'managing' : 'coach', code: v.code || '' };
+  });
+  if (!out[m.id]) out[m.id] = { name: m.name, role: Store.role === 'managing' ? 'managing' : 'coach', code: '' };
+  return out;
+}
+const coachName = id => (coaches()[id] || {}).name || (me().names || {})[id] || id;
+function studentCoaches(v) {
+  const list = Array.isArray(v.coaches) ? v.coaches : v.coach ? [v.coach] : [];
+  return list.length ? list : [me().ownerId];
+}
+function students() {
+  return Object.keys(Store.data).filter(k => k.indexOf('admin.st.') === 0).map(k => {
+    const v = Store.data[k] || {};
+    return { id: k.slice(9), name: v.name || k.slice(9), code: v.code || '', coaches: studentCoaches(v) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+/** Coaches this person may add to or remove from a student (owner: anyone; managing: self + regular coaches). */
+function assignable() {
+  const c = coaches(), m = me();
+  return Object.keys(c).filter(id => isOwner() || id === m.id || c[id].role === 'coach')
+    .filter(id => isOwner() || Store.role === 'managing');
+}
+/** Who wrote a key (the server sets staff names, so this is reliable). */
+const byName = k => (Store.meta[k] || [])[1] || 'Coach';
+
+/* ---- per-coach free-text fields: base key (legacy, owner's) or base.<coachId> ---- */
+function notesFor(base) {
+  const out = [], p = base + '.';
+  const v = Store.get(base, '');
+  if (v && typeof v === 'string') out.push({ k: base, cid: me().ownerId, name: byName(base), text: v });
+  Object.keys(Store.data).forEach(k => {
+    if (k.indexOf(p) !== 0) return;
+    const rest = k.slice(p.length);
+    if (rest.indexOf('.') >= 0 || typeof Store.data[k] !== 'string' || !Store.data[k]) return;
+    out.push({ k, cid: rest, name: byName(k), text: Store.data[k] });
+  });
+  return out;
+}
+function myKey(base) {
+  const m = me();
+  return m.id === m.ownerId && Store.get(base, '') ? base : base + '.' + m.id;
+}
+/** Staff: colleagues' notes read-only + your own editable box. Student: everyone's notes, read-only. */
+function coachBlock(base, ph, rows) {
+  const list = notesFor(base);
+  let h = '';
+  if (isAdmin()) {
+    const mk = myKey(base);
+    list.filter(n => n.k !== mk).forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+    h += `<textarea data-k="${esc(mk)}" rows="${rows || 2}" maxlength="6000" placeholder="${esc(ph || '')}" style="margin-top:6px">${esc(Store.get(mk, ''))}</textarea>`;
+  } else {
+    list.forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+  }
+  return h;
+}
+const hasCoachNotes = base => notesFor(base).length > 0;
+
+/** "New" means: written by the other side (student work for staff, coach work for students) or by a colleague. */
+function isOtherSide(k) {
+  if (!isAdmin()) return k.indexOf(key('c') + '.') === 0;
+  if (k.indexOf(key('a') + '.') === 0) return true;
+  return k.indexOf(key('c') + '.') === 0 && byName(k) !== me().name;
+}
+
+/* ---- dashboard: student picker ---- */
+function studentPicker(list) {
+  if (!list.length) return '';
+  const mine = list.filter(s => s.coaches.includes(me().id)), others = list.filter(s => !s.coaches.includes(me().id));
+  const opt = s => `<option value="${esc(s.id)}" ${s.id === S ? 'selected' : ''}>${esc(s.name)} · ${esc(s.coaches.map(coachName).join(' & '))}</option>`;
+  return `<label class="q" for="pickStudent">Student</label><select id="pickStudent" data-act="pickstudent">
+    ${mine.length ? `<optgroup label="My students">${mine.map(opt).join('')}</optgroup>` : ''}
+    ${others.length ? `<optgroup label="Other coaches' students">${others.map(opt).join('')}</optgroup>` : ''}</select>`;
+}
+
+/* ---- private notes: admin.n.<sid>.<author>.<id> ---- */
+
+/* ---- dashboard: students & coaches ---- */
+function privateNotes() {
+  const p = 'admin.n.' + S + '.';
+  const notes = Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && Store.data[k]).map(k => {
+    const rest = k.slice(p.length).split('.');
+    const author = rest.length === 2 ? rest[0] : me().ownerId;
+    return { k, author, ...Store.data[k] };
+  }).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  let h = `<details class="box"><summary>Session notes (${notes.length})</summary><div>
+    <p class="muted small" style="margin-top:0">Never shown to ${esc(firstName())}. Your notes are visible to ${esc(firstName())}'s other coaches${isLeader() ? '' : ' and to ACV leadership'}.</p>`;
+  notes.forEach(n => {
+    h += `<div class="item"><div class="meta">${esc(n.date || '')} · ${esc(coachName(n.author))}</div><div style="white-space:pre-wrap">${esc(n.text || '')}</div>
+      ${n.author === me().id ? `<div class="row" style="margin-top:8px">${delBtn('delnote', n.k)}</div>` : ''}</div>`;
+  });
+  return h + `<div class="row"><input type="date" id="dnd" data-draft="nd" value="${esc(drafts.nd || today)}" style="max-width:190px"></div>
+    <textarea id="dn" data-draft="n" rows="3" placeholder="What happened in session, what to follow up on…" style="margin-top:8px">${esc(drafts.n || '')}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn coachbtn" data-act="addnote">Save note</button></div></div></details>`;
+}
+function manageStudents(list) {
+  const showCodes = !!drafts.showCodes, can = assignable(), c = coaches();
+  let h = `<details class="box" ${list.length ? '' : 'open'}><summary>Students and their codes</summary><div>
+    <p class="muted small" style="margin-top:0">Each student signs in with their own code and sees only their own page. Names and codes live only in the Google Sheet, never in the web page.</p>`;
+  list.forEach(s => {
+    h += `<div class="item"><b>${esc(s.name)}</b> <span class="muted small">id: ${esc(s.id)}</span><br>
+      <span class="small">Code: <span class="code">${showCodes ? esc(s.code) : '••••••••'}</span></span>
+      <div class="small" style="margin-top:6px">Coached by: <b>${esc(s.coaches.map(coachName).join(', '))}</b></div>`;
+    if (can.length) {
+      h += `<div class="toggles" style="margin-top:6px">${can.map(id =>
+        `<button class="tbtn ${s.coaches.includes(id) ? 'on' : ''}" data-act="togglecoach" data-sid="${esc(s.id)}" data-cid="${esc(id)}" aria-pressed="${s.coaches.includes(id)}">${esc(c[id].name)}</button>`).join('')}</div>`;
+    }
+    h += `</div>`;
+  });
+  if (list.length) h += `<button class="btn ghost sm" data-act="showcodes">${showCodes ? 'Hide codes' : 'Show codes'}</button>`;
+  h += `<h3 style="font-size:17px;margin-top:16px">Add a student</h3>
+    <p class="muted small" style="margin:0">They'll be assigned to you.${can.length ? ' You can add co-coaches above afterwards.' : ''}</p>
+    <label class="q" for="ds1">Short id (lowercase letters/numbers, never change it later)</label><input type="text" id="ds1" data-draft="sid" maxlength="12" value="${esc(drafts.sid || '')}" placeholder="e.g. jd" autocapitalize="off">
+    <label class="q" for="ds2">Full name</label><input type="text" id="ds2" data-draft="sname" maxlength="80" value="${esc(drafts.sname || '')}">
+    <label class="q" for="ds3">First name (shown on their page)</label><input type="text" id="ds3" data-draft="sfirst" maxlength="40" value="${esc(drafts.sfirst || '')}">
+    <label class="q" for="ds4">Their code (8+ characters, unique)</label><input type="text" id="ds4" data-draft="scode" maxlength="60" value="${esc(drafts.scode || '')}" autocapitalize="off" autocomplete="off">
+    <div class="row" style="margin-top:10px"><button class="btn coachbtn" data-act="addstudent">Add student</button></div></div></details>`;
+  return h + (isLeader() ? manageCoaches() : '');
+}
+function manageCoaches() {
+  const c = coaches(), m = me(), showCodes = !!drafts.showCodes;
+  const ids = Object.keys(c).filter(id => id !== m.ownerId && id !== m.id).sort((a, b) => c[a].name.localeCompare(c[b].name));
+  let h = `<details class="box"><summary>Coaches</summary><div>
+    <p class="muted small" style="margin-top:0">Coaches see only students they coach. Managing coaches also see every regular coach's students, but never another managing coach's or the owner's own students.</p>`;
+  ids.forEach(id => {
+    const x = c[id];
+    h += `<div class="item"><b>${esc(x.name)}</b> <span class="muted small">${esc(ROLE_LABEL[x.role])} · id: ${esc(id)}</span><br>
+      <span class="small">Code: ${x.code ? `<span class="code">${showCodes ? esc(x.code) : '••••••••'}</span>` : '<b style="color:#9b1c1c">access off</b>'}</span>
+      <div class="row" style="margin-top:8px"><input class="grow" type="text" data-draft="${esc('cc_' + id)}" value="${esc(drafts['cc_' + id] || '')}" placeholder="New code (8+ characters)" autocapitalize="off" autocomplete="off">
+      <button class="btn ghost sm" data-act="setcode" data-cid="${esc(id)}">Set code</button>
+      ${x.code ? `<button class="btn danger sm" data-act="coachoff" data-id="${esc(id)}">${armed['coachoff' + id] ? 'Tap again to turn off' : 'Turn off access'}</button>` : ''}</div></div>`;
+  });
+  if (!ids.length) h += `<div class="empty">No other coaches yet.</div>`;
+  h += `<button class="btn ghost sm" data-act="showcodes" style="margin-top:6px">${showCodes ? 'Hide codes' : 'Show codes'}</button>
+    <h3 style="font-size:17px;margin-top:16px">Add a coach</h3>
+    <label class="q" for="dc1">Short id (lowercase letters/numbers, never change it)</label><input type="text" id="dc1" data-draft="cid" maxlength="12" value="${esc(drafts.cid || '')}" placeholder="e.g. samantha" autocapitalize="off">
+    <label class="q" for="dc2">Name (students see this next to replies)</label><input type="text" id="dc2" data-draft="cname" maxlength="40" value="${esc(drafts.cname || '')}">
+    <label class="q" for="dc3">Their code (8+ characters, unique)</label><input type="text" id="dc3" data-draft="ccode" maxlength="60" value="${esc(drafts.ccode || '')}" autocapitalize="off" autocomplete="off">`;
+  if (isOwner()) h += `<label class="q" for="dc4">Level</label><select id="dc4" data-draft="crole"><option value="coach" ${drafts.crole !== 'managing' ? 'selected' : ''}>Coach</option><option value="managing" ${drafts.crole === 'managing' ? 'selected' : ''}>Managing coach</option></select>`;
+  return h + `<div class="row" style="margin-top:10px"><button class="btn coachbtn" data-act="addcoach">Add coach</button></div></div></details>`;
+}
+
+/* ---- staff actions ---- */
+function watchRejected(keys, msg) { Sync.watch = { keys, msg }; }
+const staffActions = {
+  showcodes() { drafts.showCodes = !drafts.showCodes; render(); },
+  addnote() {
+    const t = (drafts.n || '').trim(); if (!t) return toast('Write a note first.');
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    Store.set('admin.n.' + S + '.' + me().id + '.' + uid(), { date: drafts.nd || today, text: t }); drafts.n = ''; render(); toast('Note saved.');
+  },
+  delnote(b) { arm('delnote', b.dataset.id, () => Store.set(b.dataset.id, null)); },
+  addstudent() {
+    const id = (drafts.sid || '').trim().toLowerCase(), name = (drafts.sname || '').trim(), first = (drafts.sfirst || '').trim() || name.split(' ')[0], code = (drafts.scode || '').trim();
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass()) return toast("A student's code can't be your passcode.");
+    if (students().some(s => s.id === id)) return toast('That id is already used.');
+    if (students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.st.' + id, { name, code, coaches: [me().id] }); Store.set('s.' + id + '.profile', { first });
+    watchRejected(['admin.st.' + id], 'That id or code is already taken (possibly by another coach’s student). Try a different one.');
+    ['sid', 'sname', 'sfirst', 'scode'].forEach(k => drafts[k] = '');
+    LS.set('sel', id); render(); toast('Student added.');
+  },
+  togglecoach(b) {
+    const k = 'admin.st.' + b.dataset.sid, v = Object.assign({}, Store.get(k, {}));
+    const list = studentCoaches(v).slice(), i = list.indexOf(b.dataset.cid);
+    if (i >= 0) { if (list.length === 1) return toast('A student needs at least one coach.'); list.splice(i, 1); } else list.push(b.dataset.cid);
+    v.coaches = list; delete v.coach;
+    Store.set(k, v); watchRejected([k], 'That change isn’t allowed for your role.'); render();
+  },
+  addcoach() {
+    const id = (drafts.cid || '').trim().toLowerCase(), name = (drafts.cname || '').trim(), code = (drafts.ccode || '').trim();
+    const role = isOwner() && drafts.crole === 'managing' ? 'managing' : 'coach';
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (coaches()[id]) return toast('That id is already used.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.co.' + id, { name, code, role });
+    watchRejected(['admin.co.' + id], 'Couldn’t add that coach: the id or code is already taken.');
+    ['cid', 'cname', 'ccode'].forEach(k => drafts[k] = ''); render(); toast('Coach added. Give them the link and their code.');
+  },
+  setcode(b) {
+    const id = b.dataset.cid, code = (drafts['cc_' + id] || '').trim(), k = 'admin.co.' + id;
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set(k, Object.assign({}, Store.get(k, {}), { code })); drafts['cc_' + id] = '';
+    watchRejected([k], 'That code is already taken.'); render(); toast('Code updated.');
+  },
+  coachoff(b) { const k = 'admin.co.' + b.dataset.id; arm('coachoff', b.dataset.id, () => Store.set(k, Object.assign({}, Store.get(k, {}), { code: '' }))); }
+};
+
+/* ========================= view state ========================= */
+let S = null;               // current student id
+let needsRender = false, needsFull = false, renderTimer = null;
+const drafts = {};
+const key = (...p) => ['s', S].concat(p).join('.');
+function currentSid() {
+  if (Store.role === 'student') return Store.sid;
+  if (!isAdmin()) return null;
+  const list = students(); let sel = LS.get('sel', null);
+  if (!list.some(s => s.id === sel)) sel = list.length ? list[0].id : null;
+  return sel;
+}
+function firstName() {
+  const p = Store.get(key('profile'), null);
+  if (p && p.first) return p.first;
+  const st = students().find(s => s.id === S);
+  return st ? st.name.split(' ')[0] : 'Student';
+}
+const seenKey = () => 'seen.' + cacheId() + '.' + S;
+function isNew(k) {
+  if (Store.pending[k] || !Store.meta[k] || !isOtherSide(k)) return false;
+  return Store.meta[k][0] > LS.get(seenKey(), '');
+}
+const newDot = k => isNew(k) ? '<span class="newdot">New</span>' : '';
+function newCount() { return Object.keys(Store.data).filter(k => k.indexOf('s.' + S + '.') === 0 && isNew(k)).length; }
+function markSeen() {
+  let max = new Date().toISOString();
+  for (const k in Store.meta) if (k.indexOf('s.' + S + '.') === 0 && Store.meta[k] && Store.meta[k][0] > max) max = Store.meta[k][0];
+  LS.set(seenKey(), max);
+}
+
+function isTyping() {
+  const a = document.activeElement;
+  return a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) && !!a.closest('#app');
+}
+function requestRender() {
+  if (isTyping()) { needsRender = true; return; }
+  render();
+}
+document.addEventListener('focusout', () => {
+  if (!needsRender) return;
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => { if (!isTyping() && needsRender) render(); }, 300);
+});
+
+/* ========================= rendering ========================= */
+function render() {
+  needsRender = false; needsFull = false;
+  const app = $('#app');
+  if (!Cfg.ok()) {
+    $('#nav').hidden = true; $('#sub').textContent = 'Exploring the world of work';
+    app.innerHTML = `<div class="card" style="margin-top:20px"><h2 style="font-size:22px;margin-bottom:6px">Welcome</h2>
+      <p>To get started on this device, open <b>Settings</b> and enter the passcode your coach gave you, plus your first name.</p>
+      <button class="btn" data-act="openset">Open Settings</button></div>`;
+    return;
+  }
+  if (!Store.role) {
+    $('#nav').hidden = true;
+    app.innerHTML = `<div class="card" style="margin-top:20px"><p>Connecting… If this doesn't finish, check your passcode in Settings.</p></div>`;
+    return;
+  }
+  S = currentSid();
+  if (isAdmin() && !S) {
+    $('#nav').hidden = true;
+    app.innerHTML = dashboard(true);
+    return;
+  }
+  const fn = firstName();
+  $('#sub').textContent = isAdmin() ? 'Coach view · ' + fn : fn + "'s map";
+  renderNav();
+  let h = '';
+  if (isAdmin()) h += dashboard(false);
+  h += intro() + explore() + ahead() + thinking() + fromCoach() + wrapup();
+  app.innerHTML = h;
+  app.querySelectorAll('textarea').forEach(autosize);
+}
+
+function renderNav() {
+  const n = newCount();
+  const items = [];
+  if (isAdmin()) items.push(['dash', 'Coach dashboard' + (n ? ` <span class="newdot">${n}</span>` : '')]);
+  items.push(['explore', 'Explore'], ['ahead', 'Looking ahead'], ['thinking', 'Thinking it through'],
+    ['coach', 'From Coach' + (!isAdmin() && n ? ` <span class="newdot">${n}</span>` : '')], ['wrap', 'Where I’m landing']);
+  $('#navInner').innerHTML = items.map(([id, t]) => `<a href="#sec-${id}">${t}</a>`).join('');
+  $('#nav').hidden = false;
+}
+
+function ta(k, ph, studentOwns, opts = {}) {
+  const v = Store.get(k, '');
+  const editable = studentOwns ? !isAdmin() : isAdmin();
+  if (editable) return `<textarea data-k="${esc(k)}" rows="${opts.rows || 2}" maxlength="3000" placeholder="${esc(ph)}" aria-label="${esc(opts.label || ph)}">${esc(v)}</textarea>`;
+  if (v) return `<div class="said ${studentOwns ? 'stu' : 'coach'}"><span class="who">${studentOwns ? esc(firstName()) + ' said' : esc(byName(k))}${newDot(k)}</span>${esc(v)}</div>`;
+  return studentOwns ? `<div class="empty">No answer yet.</div>` : '';
+}
+
+function intro() {
+  const n = newCount();
+  let h = '';
+  if (!isAdmin() && n) {
+    h += `<div class="banner"><div class="grow"><b>Your coach added something new</b> (${n}). Look for the orange <span class="newdot">New</span> tags.</div>
+      <button class="btn coachbtn sm" data-act="seen">Got it</button></div>`;
+  }
+  h += `<section id="sec-intro"><div class="card">
+    <h2 style="font-size:22px;margin-bottom:6px">This is a map, not a test</h2>
+    <p style="margin:0 0 8px">You'll see 12 kinds of work. For each one, give your gut reaction. You're not choosing a career, and you're not saying what you're good at. You're just noticing what sounds interesting.</p>
+    <p style="margin:0">“Not sure what the work looks like” is a real answer. It isn't the same as “no.” You can come back and change anything, anytime.</p>`;
+  if (isAdmin()) {
+    h += `<div class="coachbox"><span class="who">Welcome message for ${esc(firstName())} (shows at the top of their page, with your name)</span>
+      ${coachBlock(key('c', 'welcome'), 'Optional: a short note, e.g. what to try before next session', 2)}</div>`;
+  } else if (hasCoachNotes(key('c', 'welcome'))) {
+    h += `<div style="margin-top:10px"><b class="small muted">Messages from your coach${notesFor(key('c', 'welcome')).length > 1 ? 'es' : ''}</b>${coachBlock(key('c', 'welcome'))}</div>`;
+  }
+  return h + `</div></section>`;
+}
+
+function explore() {
+  const D = CONTENT.domains;
+  const done = D.filter(d => Store.get(key('a', 'dom', d.id, 'r'))).length;
+  const f = LS.get('filter', 'all');
+  const show = D.filter(d => {
+    const r = Store.get(key('a', 'dom', d.id, 'r'), '');
+    if (f === 'open') return !r;
+    if (f === 'leaning') return r === 'curious' || r === 'maybe';
+    if (f === 'coach') return !!Store.get(key('c', 'sug', d.id), false);
+    return true;
+  });
+  const fb = (id, t) => `<button class="tbtn ${f === id ? 'on' : ''}" data-act="filter" data-v="${id}">${t}</button>`;
+  let h = `<section id="sec-explore"><div class="sec-h"><h2>Explore</h2><span class="muted">${done} of ${D.length} reacted</span></div>
+    <div class="progress" aria-hidden="true"><i style="width:${Math.round(done / D.length * 100)}%"></i></div>
+    <p class="lead">Read each one, picture it, and tap your reaction. Then say which part caught your attention, or put you off.</p>
+    <div class="filter">${fb('all', 'All 12')}${fb('open', 'Not answered yet')}${fb('leaning', 'Curious or maybe')}${fb('coach', 'Coach suggests')}</div>`;
+  if (!show.length) h += `<div class="empty">Nothing in this view yet.</div>`;
+  show.forEach(d => { h += domainCard(d, D.indexOf(d)); });
+  return h + `</section>`;
+}
+
+function domainCard(d, i) {
+  const rk = key('a', 'dom', d.id, 'r'), nk = key('a', 'dom', d.id, 'note'), ck = key('c', 'dom', d.id), sk = key('c', 'sug', d.id);
+  const r = Store.get(rk, ''), sug = Store.get(sk, false);
+  const btns = CONTENT.reactions.map(rc =>
+    `<button class="rbtn ${rc.id} ${r === rc.id ? 'on' : ''}" data-act="react" data-d="${d.id}" data-v="${rc.id}" aria-pressed="${r === rc.id}" ${isAdmin() ? 'disabled' : ''}>${esc(rc.label)}</button>`).join('');
+  let h = `<article class="card dom" id="dom-${d.id}">
+    <div class="dom-head"><span class="num">${i + 1}</span><h3>${esc(d.title)}</h3>${sug ? `<span class="tag coach">Coach suggests a look${newDot(sk)}</span>` : ''}${isAdmin() ? newDot(rk) : ''}</div>
+    <p style="margin:0">${esc(d.desc)}</p>
+    <div class="ex">${d.ex.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+    <p class="picture"><b>Picture yourself:</b> ${esc(d.picture)}</p>
+    <div class="react" role="group" aria-label="Reaction to ${esc(d.title)}">${btns}</div>`;
+  if (!isAdmin()) {
+    if (r || Store.get(nk, '')) h += `<div class="follow"><label class="q">Which part caught your attention, or put you off?</label>${ta(nk, 'A few words is fine', true)}</div>`;
+  } else if (Store.get(nk, '')) {
+    h += ta(nk, '', true);
+  }
+  if (isAdmin()) {
+    h += `<div class="coachbox"><span class="who">Coach note on this card (${esc(firstName())} sees it, with your name)</span>
+      ${coachBlock(ck, 'Optional: a question, a video to watch, someone to talk to…')}
+      <div class="row" style="margin-top:8px"><button class="btn coachbtn sm ${sug ? '' : 'ghost'}" data-act="sug" data-d="${d.id}" aria-pressed="${!!sug}">${sug ? '✓ Suggested for a closer look' : 'Suggest a closer look'}</button></div></div>`;
+  } else if (hasCoachNotes(ck)) {
+    h += coachBlock(ck);
+  }
+  return h + `</article>`;
+}
+
+function toggles(k, list, max, studentOwns, hintIds) {
+  const cur = Store.get(k, []) || [];
+  const dis = (studentOwns ? isAdmin() : !isAdmin()) ? 'disabled' : '';
+  return `<div class="toggles">${list.map(o =>
+    `<button class="tbtn ${cur.includes(o.id) ? 'on' : ''} ${hintIds && hintIds.includes(o.id) && !cur.includes(o.id) ? 'hint' : ''}" data-act="toggle" data-k="${esc(k)}" data-v="${esc(o.id)}" data-max="${max || 0}" aria-pressed="${cur.includes(o.id)}" ${dis}>${esc(o.label)}</button>`).join('')}</div>`;
+}
+
+function ahead() {
+  let h = `<section id="sec-ahead"><div class="sec-h"><h2>Looking ahead</h2></div>
+    <p class="lead">Three time frames. None of these are deadlines; they're just different distances to look.</p>`;
+  CONTENT.horizons.forEach(z => {
+    const k = key('a', 'hz', z.id);
+    h += `<div class="card"><h3>${esc(z.title)}</h3><label class="q">${esc(z.q)}</label>`;
+    if (z.id === 'long') {
+      h += toggles(key('a', 'values'), CONTENT.values, 0, true) + `<label class="q">Anything else?</label>`;
+    }
+    h += ta(k, 'Type as much or as little as you want', true, { label: z.q }) + `</div>`;
+  });
+  return h + `</section>`;
+}
+
+function thinking() {
+  let h = `<section id="sec-thinking"><div class="sec-h"><h2>Thinking it through</h2></div>
+    <p class="lead">Three questions that help separate what you <i>like</i> from what the <i>work</i> is actually like.</p>`;
+  CONTENT.distinctions.forEach((d, i) => {
+    h += `<div class="card"><h3>${i + 1}. ${esc(d.title)}</h3><label class="q" style="font-weight:400">${esc(d.q)}</label>${ta(key('a', 'dist', d.id), 'Your thoughts', true, { rows: 3, label: d.title })}</div>`;
+  });
+  return h + `</section>`;
+}
+
+function coachList(prefix) {
+  const p = key('c', prefix) + '.';
+  return Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && Store.data[k] && Store.data[k].text)
+    .map(k => ({ id: k.slice(p.length), k, text: Store.data[k].text, at: Store.data[k].at || '' }))
+    .sort((a, b) => (a.at > b.at ? 1 : -1));
+}
+
+function fromCoach() {
+  const qs = coachList('q'), xs = coachList('x');
+  let h = `<section id="sec-coach"><div class="sec-h"><h2>From Coach</h2></div>
+    <p class="lead">${isAdmin() ? 'Questions and ideas you add here show up on ' + esc(firstName()) + "'s page right away." : 'Questions and ideas from your coach. Answer whenever you have a minute.'}</p>`;
+  h += `<div class="card"><h3>Questions</h3>`;
+  if (!qs.length) h += `<div class="empty">${isAdmin() ? 'No questions yet.' : 'Nothing here yet.'}</div>`;
+  qs.forEach(q => {
+    h += `<div class="item"><div style="font-weight:700">${esc(q.text)}${newDot(q.k)}</div>${!isAdmin() ? `<div class="small muted">from ${esc(byName(q.k))}</div>` : ''}${ta(key('a', 'cq', q.id), 'Your answer', true, { label: q.text })}
+      ${isAdmin() ? `<div class="row" style="margin-top:8px"><span class="meta grow">Asked by ${esc(byName(q.k))} · ${esc(fmtTime(q.at))}</span>${delBtn('delq', q.id)}</div>` : ''}</div>`;
+  });
+  if (isAdmin()) h += `<label class="q" for="dq">Ask ${esc(firstName())} something</label><div class="row"><input class="grow" type="text" id="dq" data-draft="q" maxlength="400" value="${esc(drafts.q || '')}" placeholder="e.g. Which job on the map would you want to watch someone do for a day?"><button class="btn coachbtn" data-act="addq">Add question</button></div>`;
+  h += `</div><div class="card"><h3>Ideas for a next small step</h3>
+    <p class="muted small" style="margin-top:0">${isAdmin() ? 'Small, concrete things to try. ' + esc(firstName()) + ' can choose one (or their own) in “Where I’m landing.”' : 'Pick one of these in “Where I’m landing,” or come up with your own.'}</p>`;
+  if (!xs.length) h += `<div class="empty">${isAdmin() ? 'No ideas yet.' : 'Nothing here yet.'}</div>`;
+  xs.forEach(x => {
+    h += `<div class="item"><div>${esc(x.text)}${newDot(x.k)}</div>${isAdmin() ? `<div class="row" style="margin-top:8px"><span class="meta grow">Added by ${esc(byName(x.k))} · ${esc(fmtTime(x.at))}</span>${delBtn('delx', x.id)}</div>` : ''}</div>`;
+  });
+  if (isAdmin()) h += `<label class="q" for="dx">Add an idea</label><div class="row"><input class="grow" type="text" id="dx" data-draft="x" maxlength="400" value="${esc(drafts.x || '')}" placeholder="e.g. Watch a 5-minute “day in the life” video of an electrician"><button class="btn coachbtn" data-act="addx">Add idea</button></div>`;
+  return h + `</div></section>`;
+}
+const armed = {};
+function delBtn(act, id) {
+  const a = armed[act + id];
+  return `<button class="btn danger sm" data-act="${act}" data-id="${esc(id)}">${a ? 'Tap again to remove' : 'Remove'}</button>`;
+}
+
+function wrapup() {
+  const D = CONTENT.domains;
+  const leaning = D.filter(d => ['curious', 'maybe'].includes(Store.get(key('a', 'dom', d.id, 'r'), ''))).map(d => d.id);
+  const ordered = D.slice().sort((a, b) => (leaning.includes(b.id) ? 1 : 0) - (leaning.includes(a.id) ? 1 : 0));
+  const vals = Store.get(key('a', 'values'), []) || [];
+  const xs = coachList('x');
+  const pk = key('a', 'next', 'pick'), pick = Store.get(pk, '');
+  let h = `<section id="sec-wrap"><div class="sec-h"><h2>Where I’m landing (for now)</h2></div>
+    <p class="lead">Not a career choice. Just where you'd like to look next. You can change these anytime.</p>
+    <div class="card"><h3>Areas I want to see more of</h3><p class="muted small" style="margin-top:2px">Pick up to 3. ${leaning.length ? 'Dashed ones are areas you said Curious or Maybe to.' : ''}</p>
+    ${toggles(key('a', 'top'), ordered.map(d => ({ id: d.id, label: d.title })), 3, true, leaning)}</div>
+    <div class="card"><h3>What I want work to give me</h3><p class="muted small" style="margin-top:2px">Pick 1 or 2. ${vals.length ? 'Dashed ones are what you tapped in “Looking ahead.”' : ''}</p>
+    ${toggles(key('a', 'want'), CONTENT.values, 2, true, vals)}</div>
+    <div class="card"><h3>My next small step</h3>`;
+  const dis = isAdmin() ? 'disabled' : '';
+  xs.forEach(x => {
+    h += `<button class="radio ${pick === x.id ? 'on' : ''}" data-act="pick" data-v="${esc(x.id)}" aria-pressed="${pick === x.id}" ${dis}><span class="dot"></span><span>${esc(x.text)}</span></button>`;
+  });
+  h += `<button class="radio ${pick === 'own' ? 'on' : ''}" data-act="pick" data-v="own" aria-pressed="${pick === 'own'}" ${dis}><span class="dot"></span><span>My own idea</span></button>`;
+  if (pick === 'own' || Store.get(key('a', 'next', 'own'), '')) h += ta(key('a', 'next', 'own'), 'What will you try?', true, { label: 'My own idea' });
+  if (isAdmin() && !pick) h += `<div class="empty">${esc(firstName())} hasn't picked a next step yet.</div>`;
+  return h + `</div></section>`;
+}
+
+/* ---------- coach dashboard ---------- */
+function labelD(id) { const d = CONTENT.domains.find(x => x.id === id); return d ? d.title : id; }
+function labelV(id) { const v = CONTENT.values.find(x => x.id === id); return v ? v.label : id; }
+function labelR(id) { const r = CONTENT.reactions.find(x => x.id === id); return r ? r.label : id; }
+function short(s, n = 110) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+function describe(k) {
+  const pre = 's.' + S + '.';
+  if (k.indexOf(pre) !== 0) return null;
+  const p = k.slice(pre.length).split('.'), v = Store.get(k, null);
+  const side = p[0] === 'a' ? firstName() : (p[0] === 'c' ? byName(k) : null);
+  if (!side) return null;
+  const val = v == null ? '(cleared)' : Array.isArray(v) ? v.map(x => p[1] === 'top' ? labelD(x) : labelV(x)).join(', ') : (typeof v === 'object' ? (v.text || '') : v);
+  let what = k;
+  if (p[0] === 'a') {
+    if (p[1] === 'dom' && p[3] === 'r') what = `${labelD(p[2])}: <b>${esc(labelR(v))}</b>`;
+    else if (p[1] === 'dom') what = `Note on ${labelD(p[2])}: “${esc(short(val))}”`;
+    else if (p[1] === 'hz') what = `Looking ahead (${p[2]}): “${esc(short(val))}”`;
+    else if (p[1] === 'values') what = `Wants work to give: ${esc(val)}`;
+    else if (p[1] === 'dist') what = `Thinking it through ${p[2].slice(1)}: “${esc(short(val))}”`;
+    else if (p[1] === 'cq') { const q = Store.get(key('c', 'q', p[2]), null); what = `Answered “${esc(short(q && q.text, 60))}”: “${esc(short(val))}”`; }
+    else if (p[1] === 'top') what = `Areas to see more of: ${esc(val)}`;
+    else if (p[1] === 'want') what = `Top things work should give: ${esc(val)}`;
+    else if (p[1] === 'next' && p[2] === 'pick') { const x = Store.get(key('c', 'x', v), null); what = `Next step: ${esc(v === 'own' ? 'their own idea' : short(x && x.text))}`; }
+    else if (p[1] === 'next') what = `Own next step: “${esc(short(val))}”`;
+    else return null;
+  } else {
+    if (p[1] === 'dom') what = `Note on ${labelD(p[2])}`;
+    else if (p[1] === 'sug') what = `Suggested ${labelD(p[2])}`;
+    else if (p[1] === 'q') what = `Asked: “${esc(short(val))}”`;
+    else if (p[1] === 'x') what = `Added idea: “${esc(short(val))}”`;
+    else if (p[1] === 'welcome') what = 'Updated the welcome message';
+    else return null;
+  }
+  return { side, what };
+}
+
+function dashboard(noStudents) {
+  const list = students();
+  let h = `<section id="sec-dash"><div class="card dash"><div class="sec-h"><h2>Coach dashboard</h2><span class="muted small">Signed in as ${esc(me().name)} · ${esc(ROLE_LABEL[Store.role] || 'Coach')}</span></div>`;
+  if (list.length) {
+    h += studentPicker(list);
+  } else {
+    h += `<p>No students yet. Add one below.</p>`;
+  }
+  if (!noStudents && S) {
+    const fn = firstName();
+    const feed = Object.keys(Store.meta).filter(k => k.indexOf('s.' + S + '.') === 0 && Store.meta[k])
+      .sort((a, b) => (Store.meta[b][0] > Store.meta[a][0] ? 1 : -1)).slice(0, 30)
+      .map(k => ({ k, d: describe(k), at: Store.meta[k][0] })).filter(x => x.d);
+    const n = newCount();
+    h += `<div class="grid2" style="margin-top:14px"><div><h3 style="font-size:18px">Recent activity ${n ? `<span class="newdot">${n} new</span>` : ''}</h3>
+      <ul class="feed">${feed.length ? feed.map(x => `<li><span class="when">${esc(fmtTime(x.at))} · ${esc(x.d.side)}</span>${isNew(x.k) ? '<span class="newdot">New</span>' : ''}<br>${x.d.what}</li>`).join('') : '<li class="muted">Nothing yet.</li>'}</ul>
+      ${n ? `<button class="btn coachbtn ghost sm" data-act="seen" style="margin-top:8px">Mark all as seen</button>` : ''}</div>
+      <div><h3 style="font-size:18px">Snapshot</h3>${snapshot()}</div></div>
+      <div class="row" style="margin-top:14px"><button class="btn coachbtn" data-act="copy">Copy summary for session notes</button>
+      <span class="muted small grow">Plain text, “${esc(fn)} said” kept separate from “Coach suggested.”</span></div>
+      ${privateNotes()}`;
+  }
+  h += manageStudents(list);
+  return h + `</div></section>`;
+}
+
+function snapshot() {
+  const groups = { curious: [], maybe: [], notnow: [], unsure: [], none: [] };
+  CONTENT.domains.forEach(d => { const r = Store.get(key('a', 'dom', d.id, 'r'), ''); (groups[r] || groups.none).push(d.title); });
+  const pills = (cls, arr) => arr.length ? arr.map(t => `<span class="pill ${cls}">${esc(t)}</span>`).join('') : '<span class="muted small">—</span>';
+  const top = (Store.get(key('a', 'top'), []) || []).map(labelD), want = (Store.get(key('a', 'want'), []) || []).map(labelV);
+  const pick = Store.get(key('a', 'next', 'pick'), ''); const x = pick && pick !== 'own' ? Store.get(key('c', 'x', pick), null) : null;
+  const next = pick === 'own' ? (Store.get(key('a', 'next', 'own'), '') || '(their own idea, not written yet)') : (x ? x.text : '');
+  return `<dl class="snap" style="margin:0">
+    <dt>Curious</dt><dd>${pills('curious', groups.curious)}</dd>
+    <dt>Maybe, show me more</dt><dd>${pills('maybe', groups.maybe)}</dd>
+    <dt>Not sure what the work looks like</dt><dd>${pills('unsure', groups.unsure)}</dd>
+    <dt>Not for me right now</dt><dd>${pills('notnow', groups.notnow)}</dd>
+    <dt>No reaction yet</dt><dd>${pills('none', groups.none)}</dd>
+    <dt>Wants to see more of</dt><dd>${top.length ? esc(top.join(', ')) : '<span class="muted small">—</span>'}</dd>
+    <dt>Wants work to give</dt><dd>${want.length ? esc(want.join(', ')) : '<span class="muted small">—</span>'}</dd>
+    <dt>Next small step</dt><dd>${next ? esc(next) : '<span class="muted small">—</span>'}</dd></dl>`;
+}
+
+
+
+function summaryText() {
+  const fn = firstName(), D = CONTENT.domains, L = [];
+  const get = (...p) => Store.get(key(...p), '');
+  L.push(`Career Landscape (Job Exploration Counseling): ${fn}`, `Summary as of ${new Date().toLocaleString()}`, '');
+  L.push(`=== ${fn.toUpperCase()} SAID ===`, '', 'Reactions to the 12 areas:');
+  CONTENT.reactions.forEach(rc => { const a = D.filter(d => get('a', 'dom', d.id, 'r') === rc.id).map(d => d.title); L.push(`  ${rc.label}: ${a.length ? a.join('; ') : '-'}`); });
+  const none = D.filter(d => !get('a', 'dom', d.id, 'r')).map(d => d.title); L.push(`  No reaction yet: ${none.length ? none.join('; ') : '-'}`);
+  const notes = D.filter(d => get('a', 'dom', d.id, 'note'));
+  if (notes.length) { L.push('', 'What caught their attention / put them off:'); notes.forEach(d => L.push(`  - ${d.title}: ${get('a', 'dom', d.id, 'note')}`)); }
+  L.push('', 'Looking ahead:');
+  CONTENT.horizons.forEach(z => L.push(`  - ${z.title}: ${get('a', 'hz', z.id) || '-'}`));
+  const vals = (Store.get(key('a', 'values'), []) || []).map(labelV); L.push(`  - Wants work to give: ${vals.length ? vals.join(', ') : '-'}`);
+  L.push('', 'Thinking it through:');
+  CONTENT.distinctions.forEach(d => L.push(`  - ${d.title}: ${get('a', 'dist', d.id) || '-'}`));
+  const qs = coachList('q');
+  if (qs.length) { L.push('', "Answers to coach's questions:"); qs.forEach(q => L.push(`  Q: ${q.text}`, `  A: ${get('a', 'cq', q.id) || '-'}`)); }
+  const top = (Store.get(key('a', 'top'), []) || []).map(labelD), want = (Store.get(key('a', 'want'), []) || []).map(labelV);
+  const pick = get('a', 'next', 'pick'), x = pick && pick !== 'own' ? Store.get(key('c', 'x', pick), null) : null;
+  L.push('', 'Where they are landing (for now):', `  - Areas to see more of: ${top.length ? top.join('; ') : '-'}`, `  - What they want work to give: ${want.length ? want.join(', ') : '-'}`,
+    `  - Next small step: ${pick === 'own' ? (get('a', 'next', 'own') || '(own idea, not written yet)') : (x ? x.text : '-')}`);
+  L.push('', '=== COACHES SUGGESTED ===', '');
+  const sug = D.filter(d => Store.get(key('c', 'sug', d.id), false)).map(d => d.title); L.push(`Areas suggested for a closer look: ${sug.length ? sug.join('; ') : '-'}`);
+  const wl = notesFor(key('c', 'welcome')); if (wl.length) { L.push('Welcome messages:'); wl.forEach(n => L.push(`  - ${n.name}: ${n.text}`)); }
+  const cn = D.filter(d => notesFor(key('c', 'dom', d.id)).length); if (cn.length) { L.push('Coach notes on areas:'); cn.forEach(d => notesFor(key('c', 'dom', d.id)).forEach(n => L.push(`  - ${d.title} (${n.name}): ${n.text}`))); }
+  if (qs.length) { L.push('Questions asked:'); qs.forEach(q => L.push(`  - ${q.text} (${byName(q.k)})`)); }
+  const xs = coachList('x'); if (xs.length) { L.push('Next-step ideas offered:'); xs.forEach(x => L.push(`  - ${x.text} (${byName(x.k)})`)); }
+  return L.join('\n');
+}
+
+/* ========================= events ========================= */
+function autosize(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 600) + 'px'; }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+
+$('#app').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.k) { Store.set(t.dataset.k, t.value.trim() ? t.value : ''); if (t.tagName === 'TEXTAREA') autosize(t); }
+  else if (t.dataset.draft) drafts[t.dataset.draft] = t.value;
+});
+$('#app').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.act === 'pickstudent') { LS.set('sel', t.value); t.blur(); render(); window.scrollTo(0, 0); }
+  else if (t.dataset.draft) drafts[t.dataset.draft] = t.value;
+});
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || b.tagName === 'SELECT') return;
+  const act = b.dataset.act;
+  const fn = actions[act];
+  if (fn) { e.preventDefault(); fn(b); }
+});
+
+function arm(act, id, doIt) {
+  const k = act + id;
+  if (armed[k]) { delete armed[k]; doIt(); render(); return; }
+  armed[k] = true; render();
+  setTimeout(() => { if (armed[k]) { delete armed[k]; render(); } }, 3500);
+}
+
+const actions = {
+  openset: () => openSettings(),
+  react(b) { const k = key('a', 'dom', b.dataset.d, 'r'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
+  filter(b) { LS.set('filter', b.dataset.v); render(); },
+  toggle(b) {
+    const k = b.dataset.k, v = b.dataset.v, max = +b.dataset.max || 0;
+    const cur = (Store.get(k, []) || []).slice(); const i = cur.indexOf(v);
+    if (i >= 0) cur.splice(i, 1);
+    else { if (max && cur.length >= max) { toast(`You can pick up to ${max}. Unpick one first.`); return; } cur.push(v); }
+    Store.set(k, cur); render();
+  },
+  pick(b) { const k = key('a', 'next', 'pick'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
+  seen() { markSeen(); render(); },
+  sug(b) { const k = key('c', 'sug', b.dataset.d); Store.set(k, Store.get(k, false) ? null : true); render(); },
+  addq() { const t = (drafts.q || '').trim(); if (!t) return toast('Type a question first.'); Store.set(key('c', 'q', uid()), { text: t, at: new Date().toISOString() }); drafts.q = ''; render(); toast('Question added.'); },
+  addx() { const t = (drafts.x || '').trim(); if (!t) return toast('Type an idea first.'); Store.set(key('c', 'x', uid()), { text: t, at: new Date().toISOString() }); drafts.x = ''; render(); toast('Idea added.'); },
+  delq(b) { arm('delq', b.dataset.id, () => Store.set(key('c', 'q', b.dataset.id), null)); },
+  delx(b) { arm('delx', b.dataset.id, () => Store.set(key('c', 'x', b.dataset.id), null)); },
+  async copy() {
+    const txt = summaryText();
+    try { await navigator.clipboard.writeText(txt); toast('Summary copied.'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('Summary copied.'); } catch (e2) { toast('Could not copy on this device.'); }
+      t.remove();
+    }
+  }
+};
+
+Object.assign(actions, staffActions);
+
+/* ========================= settings ========================= */
+function openSettings(msg, cls) {
+  $('#urlWrap').hidden = !!SCRIPT_URL;
+  $('#setUrl').value = LS.get('url', '');
+  $('#setPass').value = Cfg.pass();
+  $('#setWho').value = Cfg.who();
+  $('#setMsg').innerHTML = msg ? `<div class="msg ${cls || 'err'}">${esc(msg)}</div>` : '';
+  $('#settings').hidden = false;
+  setTimeout(() => (!Cfg.pass() ? $('#setPass') : $('#setWho')).focus(), 50);
+}
+function closeSettings() { $('#settings').hidden = true; }
+$('#settingsBtn').onclick = () => openSettings();
+$('#closeSet').onclick = closeSettings;
+$('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#settings').hidden) closeSettings(); });
+$('#showPass').onclick = () => { const p = $('#setPass'); p.type = p.type === 'password' ? 'text' : 'password'; $('#showPass').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
+$('#connectBtn').onclick = async () => {
+  const url = $('#setUrl').value.trim(), pass = $('#setPass').value.trim(), who = $('#setWho').value.trim();
+  if (!SCRIPT_URL) {
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(url)) return openSettings('That doesn’t look like an Apps Script web-app URL (it should end in /exec).');
+    LS.set('url', url);
+  }
+  if (!pass) return openSettings('Enter your passcode.');
+  if (!who) return openSettings('Enter your name so your coach knows who made each change.');
+  LS.set('pass', pass); LS.set('who', who);
+  Store.load(); setStatus('loading'); render();
+  await Sync.pull();
+  if (Sync.state === 'auth') return openSettings('That passcode didn’t work. Check it and try again.');
+  if (Sync.state === 'offline') return openSettings('Couldn’t reach the server. Check the URL and your connection.');
+  closeSettings(); toast(isAdmin() ? 'Connected as ' + me().name + '.' : 'Connected. Welcome!');
+};
+$('#forgetBtn').onclick = () => {
+  if (Object.keys(Store.pending).length && !$('#forgetBtn').dataset.armed) {
+    $('#forgetBtn').dataset.armed = '1'; $('#forgetBtn').textContent = 'Unsaved changes. Tap again';
+    return;
+  }
+  LS.del('cache.' + cacheId()); LS.del('pass'); delete $('#forgetBtn').dataset.armed; $('#forgetBtn').textContent = 'Sign out on this device';
+  Store.load(); Store.role = null; setStatus('nocfg'); closeSettings(); render();
+};
+$('#refreshBtn').onclick = () => { if (!Cfg.ok()) return openSettings(); setStatus('loading'); Sync.push().then(() => Sync.pull()); };
+
+/* ========================= start ========================= */
+Store.load();
+render();
+if (Cfg.ok()) {
+  setStatus(Store.role ? 'saving' : 'loading');
+  if (Object.keys(Store.pending).length) Sync.push().then(() => Sync.pull()); else Sync.pull();
+} else {
+  setStatus('nocfg');
+  openSettings();
+}
+setInterval(() => { if (!document.hidden && Cfg.ok()) Sync.pull(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Cfg.ok()) Sync.pull(); });
+window.addEventListener('focus', () => { if (Cfg.ok()) Sync.pull(); });
+window.addEventListener('online', () => { if (Cfg.ok()) { Object.keys(Store.pending).length ? Sync.push() : Sync.pull(); } });
+setInterval(() => { if (Sync.state === 'synced') setStatus('synced'); }, 60000);
+</script>
+</body>
+</html>
