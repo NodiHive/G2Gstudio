@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Workplace Readiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#fff; --ink:#1c2230; --muted:#596274; --line:#dfdad0;
+  --accent:#2a5d6e; --accent-soft:#e3eff2;
+  --well:#17704a; --well-bg:#e3f3ea;
+  --notwell:#9a3b1c; --notwell-bg:#fbebe4;
+  --coach:#673c9b; --coach-bg:#f1eaf8;
+  --new:#c2410c; --warn:#8f5400; --warn-bg:#fbefd9;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;font-family:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:60px;padding-top:6px;padding-bottom:6px}
+.brand{flex:1;min-width:0}
+.brand h1{font-size:19px}
+.brand .sub{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.status.err{color:#9b1c1c;border-color:#f0c4c4;background:#fdf1f1}
+.status.warn{color:var(--warn);border-color:#efd9b0;background:var(--warn-bg)}
+.iconbtn{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+
+.nav{position:sticky;top:61px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;gap:6px}
+.nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+main{padding:18px 0 90px}
+section{margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.card h3{font-size:20px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.lead{color:var(--muted);margin:0 0 14px}
+
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tbtn{min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-size:15px}
+.tbtn.on{border-color:var(--coach);background:var(--coach-bg);color:var(--coach);font-weight:700}
+.tbtn.on::before{content:"✓ "}
+.coachbox{background:var(--coach-bg);border:1px solid #ddcdef;border-radius:10px;padding:10px 12px;margin-top:10px}
+/* home grid */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.skill{display:block;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px;min-height:44px}
+.skill:hover{border-color:var(--accent)}
+.skill .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;align-items:center;justify-content:center;margin-right:8px;flex:none}
+.skill .hd{display:flex;align-items:center}
+.skill h3{font-size:18px}
+.skill .q{color:var(--muted);margin:6px 0 8px;font-size:15px}
+.skill .tags{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:#efece5;color:var(--muted)}
+.st.prog{background:var(--warn-bg);color:var(--warn)}
+.st.done{background:var(--well-bg);color:var(--well)}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.coach{background:var(--coach-bg);color:var(--coach)}
+.newdot{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--new);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+
+/* section view */
+.sechead{margin:4px 0 14px}
+.sechead .kicker{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.sechead h2{font-size:27px;margin-top:2px}
+.sechead .q{font-size:18px;color:var(--muted);margin-top:4px}
+.step{position:relative}
+.step > .lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.move{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px}
+.story{font-size:17px}
+.prompt{font-weight:700;margin:12px 0 6px;display:block}
+.prompt .hint{font-weight:400;color:var(--muted);display:block;font-size:15px}
+textarea,input[type=text],input[type=password],input[type=url],input[type=date],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;min-height:72px;line-height:1.45}
+textarea:focus,input:focus,select:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.pane{border-radius:12px;padding:12px;border:1.5px solid var(--line)}
+.pane.well{border-color:#b9dcc8;background:#f6fbf8}
+.pane.notwell{border-color:#efc9b8;background:#fdf7f4}
+.pane h4{font-size:16px;margin-bottom:6px}
+.pane.well h4{color:var(--well)}
+.pane.notwell h4{color:var(--notwell)}
+.locked{text-align:center;border:2px dashed var(--line);border-radius:12px;padding:18px 14px;margin-top:14px;background:#faf9f6}
+.said{border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;word-wrap:break-word}
+.said .who{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.said.stu{background:#f3f7fb;border:1px solid #d6e3ef}
+.said.stu .who{color:var(--accent)}
+.said.coach{background:var(--coach-bg);border:1px solid #ddcdef}
+.said.coach .who{color:var(--coach)}
+.reply{background:var(--coach-bg);border:1px solid #ddcdef;border-radius:10px;padding:8px 10px;margin-top:8px}
+.reply .who{display:block;font-size:13px;font-weight:700;color:var(--coach);margin-bottom:4px}
+.reply textarea{min-height:52px;background:#fff}
+.empty{color:var(--muted);font-style:italic;font-size:15px;margin-top:6px}
+.flag{display:inline-block;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:2px 8px;margin-top:6px}
+.private{font-size:14px;color:var(--muted);margin:0 0 6px}
+.safety{background:var(--warn-bg);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media (min-width:640px){.scale{grid-template-columns:repeat(4,1fr)}}
+.sbtn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px}
+.sbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.sbtn.on::before{content:"✓ "}
+.sbtn:disabled{cursor:default}
+.sbtn:disabled:not(.on){opacity:.55}
+
+.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;padding:0 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.coachbtn{background:var(--coach);border-color:var(--coach)}
+.btn.coachbtn.ghost{background:#fff;color:var(--coach)}
+.btn.danger{background:#fff;color:#9b1c1c;border-color:#e6b9b9}
+.btn.sm{padding:0 12px;font-weight:400;font-size:15px}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 6px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > .grow{flex:1;min-width:180px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+
+.banner{background:var(--coach-bg);border:1.5px solid #cdb6ea;border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.banner .grow{flex:1;min-width:200px}
+
+.dash{border:2px solid #cdb6ea;background:#fcfaff}
+.dash h2{font-size:22px;color:var(--coach)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed .when{color:var(--muted);font-size:13px}
+.feed a{color:inherit}
+table.snap{width:100%;border-collapse:collapse;font-size:15px}
+table.snap td,table.snap th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.snap th{font-size:13px;color:var(--muted);font-weight:700}
+details.box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;margin-top:12px}
+details.box > summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details.box > summary::-webkit-details-marker{display:none}
+details.box > summary::before{content:"▸";margin-right:8px;color:var(--muted)}
+details.box[open] > summary::before{content:"▾"}
+details.box > div{padding-bottom:14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.item .meta{font-size:13px;color:var(--muted)}
+.radio{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;width:100%;text-align:left}
+.radio.on{border-color:var(--accent);background:var(--accent-soft)}
+.radio .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.radio.on .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.radio:disabled{cursor:default}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#f3f1eb;padding:2px 6px;border-radius:6px}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,24,34,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .panel{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media (min-width:600px){.sheet{align-items:center}.sheet .panel{border-radius:18px}}
+.panel h2{font-size:22px;margin-bottom:6px}
+label.q{display:block;font-weight:700;margin:12px 0 6px}
+.msg{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.err{background:#fdf1f1;color:#9b1c1c}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:90vw}
+.toast[hidden]{display:none}
+
+/* WRT widgets */
+.aha{background:#fffaf0;border-color:#f0dcae}
+.aha .lbl{color:#8f5400}
+.looks{margin:0;padding-left:22px}
+.looks li{margin:4px 0}
+.result{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+.result.ok{background:var(--well-bg);color:#0f5134}
+.result.no{background:#fdf1ec;color:#7a2e14}
+.radio.right,.tbtn.right{border-color:var(--well);background:var(--well-bg)}
+.radio.wrong,.tbtn.wrong{border-color:var(--notwell);background:var(--notwell-bg)}
+.radio:disabled{opacity:1}
+.tbtn:disabled.right,.tbtn:disabled.wrong,.tbtn:disabled.on{opacity:1}
+.badline{background:#f6f4ef;border-left:4px solid var(--notwell);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0}
+.model{background:var(--well-bg);border:1px solid #b9dcc8;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap}
+.model .who{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--well);margin-bottom:2px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:14px;margin:2px 4px 2px 0}
+.pill.focus{background:var(--coach-bg);color:var(--coach)}
+
+/* G2G area bar */
+.areabar{border-top:1px solid var(--line)}
+.areabar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-bottom:4px}
+.areabar .wrap::-webkit-scrollbar{display:none}
+.areabar a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
+.areabar a.on{color:var(--ink);font-weight:700;background:#fff;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Workplace Readiness</h1>
+      <div class="sub" id="sub">The 12 skills that keep a job</div>
+    </div>
+    <span class="status" id="status" role="status" aria-live="polite">Not connected</span>
+    <button class="iconbtn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+  <div class="areabar"><div class="wrap" id="areaTabs"></div></div>
+</header>
+<nav class="nav" id="nav" hidden><div class="wrap" id="navInner"></div></nav>
+
+<main><div class="wrap" id="app"></div></main>
+
+<div class="sheet" id="settings" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <h2 id="setTitle">Settings</h2>
+    <p class="muted small" style="margin-top:0">You only do this once on each device, and it works in every G2G Studio area. Your passcode stays on this device and is never part of the web page.</p>
+    <div id="setMsg"></div>
+    <div id="urlWrap">
+      <label class="q" for="setUrl">Script URL</label>
+      <input type="url" id="setUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    </div>
+    <label class="q" for="setPass">Passcode</label>
+    <div class="row">
+      <input class="grow" type="password" id="setPass" autocomplete="current-password">
+      <button class="btn ghost sm" type="button" id="showPass">Show</button>
+    </div>
+    <label class="q" for="setWho">Your name</label>
+    <input type="text" id="setWho" maxlength="60" autocomplete="name" placeholder="First name">
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="connectBtn">Connect</button>
+      <button class="btn ghost" id="closeSet">Close</button>
+      <span style="flex:1"></span>
+      <button class="btn danger sm" id="forgetBtn">Sign out on this device</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================================
+   SCRIPT URL — paste the Workplace Readiness Apps Script /exec URL between
+   the quotes. (Each area has its own URL.)
+   If left blank, each device asks for it in Settings.
+   ========================================================================= */
+const SCRIPT_URL = "";
+
+/* =========================================================================
+   CONTENT — Workplace Readiness. Wording is safe to edit. NEVER change an
+   `id` once students have answered (skills, questions, items, options).
+   New items need new ids; they simply start blank.
+   ========================================================================= */
+const SKILLS = [
+  { id: 'work', n: 1, name: 'Understanding the workplace', title: 'See the whole organism, and your part in it',
+    q: 'What is my job, what is everyone else’s, and who do I go to?',
+    idea: [
+      'A workplace is like a living thing, a collective organism. Every person is one part doing one job, and the supervisor is the brain. At a burger place, one person cooks, one takes orders at the register, one keeps things clean, one makes fries, and one supervisor keeps it all running.',
+      'Understanding the workplace means you can picture that whole organism in your head: what your part does, what the other parts do, and where your job stops and someone else’s starts. It also means knowing who gives you instructions, and who can answer questions (often more than one person, like an assistant manager).',
+      'And it means noticing that expectations change. How you act in the back room is different from how you act in front of customers. A quiet morning task is different from the lunch rush.'
+    ],
+    aha: { title: 'Everyone helping can still fall apart', text: 'Picture a restaurant where everyone decides to “help” by doing whatever looks urgent. Three people crowd the register, nobody is on fries, and two people answer the same phone call. Everyone is working hard, and the restaurant still falls apart. Knowing your role isn’t about doing less. It’s what lets the whole thing work.' },
+    looks: ['Know what your role is and how your work helps the team.', 'Learn who gives instructions and who can answer questions.', 'Notice how expectations change with the task, the setting, and the people.'],
+    check: { type: 'sort', title: 'Whose call is it?', setting: 'You’re an usher at a movie theater. You clean theaters between shows, help guests find their seats, and answer basic questions. Managers handle refunds, complaints, and rule problems.',
+      buckets: [{ id: 'mine', label: 'Mine to handle' }, { id: 'pass', label: 'Get the right person' }],
+      items: [
+        { id: 'i1', text: 'A guest spilled popcorn in your theater’s aisle.', answer: 'mine', why: 'Cleaning the theater is part of your role. Just handle it.' },
+        { id: 'i2', text: 'A guest wants a refund because the sound was too loud.', answer: 'pass', why: 'Refunds belong to a manager. Your job is to get the guest to them, not promise anything.' },
+        { id: 'i3', text: 'A guest asks which theater is showing the 7:15 movie.', answer: 'mine', why: 'Basic questions are part of your job.' },
+        { id: 'i4', text: 'A guest tells you someone is recording the movie on their phone.', answer: 'pass', why: 'Rule problems go to a manager. Thank the guest and tell a manager right away.' }
+      ] },
+    rewrite: { setup: 'You stock shelves at a pet store. A customer asks if a flea medicine is safe for her 8-week-old puppy. You haven’t been trained on pet medicines.', bad: '“Yeah, it should be fine.”', prompt: 'How could you help her without answering something that isn’t yours to answer?', model: '“I’m not the right person to answer that safely, but Dana at the pet care counter is trained on these. Let me take you to her.”' } },
+
+  { id: 'rely', n: 2, name: 'Reliability and responsibility', title: 'They can count on you, and you own it',
+    q: 'Can people count on me, and do I own it when something goes wrong?',
+    idea: [
+      'Reliability sounds like “show up on time,” and that matters. But it’s really three promises. One: you’re there when you’re expected, and you tell people early if that changes, even when the change isn’t your fault. A canceled bus isn’t your fault. Letting your team know right away is still your job.',
+      'Two: when you do a task, people can count on it being done to the agreed standard, every time. Not just done, done right.',
+      'Three: accountability. Everyone makes mistakes. The goal is never to cover one up or blame someone else. It’s to say, “Yep, that’s on me. I’ll fix it. What can I do?” Managers will tell you the most valuable people on a team are the ones who take accountability the fastest.'
+    ],
+    aha: { title: 'Same mistake, different trust', text: 'Two coworkers make the exact same mistake. One says, “That’s on me, I’ll fix it.” The other says, “Nobody told me.” Who would you want on your team tomorrow? The mistake was identical. The trust is completely different.' },
+    looks: ['Arrive when expected, and let someone know early if plans change.', 'Follow through on commitments and check the quality of your work.', 'Own mistakes, ask for help, and take steps to correct them.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'You work the drying station at a car wash. You rushed, and the last car left with soap streaks on the back window. The customer already drove off. What’s the best move?',
+        options: [{ id: 'a', text: 'Say nothing. They probably won’t notice.' }, { id: 'b', text: 'Tell your supervisor what happened so they can decide whether to contact the customer.' }, { id: 'c', text: 'Mention that the rinse station was going too fast.' }, { id: 'd', text: 'Quietly slow down from now on.' }],
+        answer: 'b', why: 'Owning it right away gives your supervisor a chance to fix it (maybe a call and a free wash) before it becomes a complaint. Slowing down is good too, but only after you’ve said what happened.' },
+      { id: 'q2', text: 'Your day-camp shift starts at 8:30. At 8:05 your ride’s car won’t start, and now you’ll get there around 8:50. It isn’t your fault. What should you do?',
+        options: [{ id: 'a', text: 'Nothing. It isn’t your fault, so you don’t owe an explanation.' }, { id: 'b', text: 'Text the camp director now: car trouble, arriving about 8:50.' }, { id: 'c', text: 'Text at 8:45 when you’re almost there.' }, { id: 'd', text: 'Call out for the whole day so you aren’t late.' }],
+        answer: 'b', why: 'Whose fault it is doesn’t change whose job it is to tell them. An early message with an arrival time lets the director cover your group for twenty minutes.' }
+    ] },
+    rewrite: { setup: 'You work at a bakery. This morning you put yesterday’s date on a tray of muffins by mistake. Your supervisor holds up the tray and asks, “Who labeled these?”', bad: '“Not sure, it was really busy this morning.”', prompt: 'Rewrite your answer so it owns the mistake and moves toward fixing it.', model: '“That was me. I used yesterday’s date by mistake. I’ll relabel them right now. Want me to check the other trays too?”' } },
+
+  { id: 'init', n: 3, name: 'Initiative and follow-through', title: 'You don’t need to be told twice',
+    q: 'Do I start what’s mine without reminders, and finish it all the way?',
+    idea: [
+      'Once you’ve been shown a task that’s yours, like something you do every day when you open, you don’t need to be told again. You see that it needs doing, it’s inside your area, and you just do it.',
+      'Follow-through means doing the whole thing, to completion, so it ends up where it’s supposed to be. Then you check your work and ask what’s next.',
+      'Initiative has a boundary: stay within your training. Initiative means doing what’s yours without waiting. It doesn’t mean guessing at things you were never trained or allowed to do. When it’s outside your training, ask.'
+    ],
+    aha: { title: 'The three-reminder test', text: 'If a supervisor has to remind you about the same task three times, they now have two jobs: theirs, and remembering yours. Initiative gives them that brain space back. That’s why people who don’t need reminders get trusted with more.' },
+    looks: ['Start agreed tasks without waiting for repeated reminders.', 'When you finish, check your work and ask what to do next.', 'Stay within your training and permission instead of guessing.'],
+    check: { type: 'sort', title: 'Do it, or ask first?', setting: 'You stock shelves at a grocery store. You’ve been trained to stock dairy and fix price tags in your aisles.',
+      buckets: [{ id: 'do', label: 'Just do it' }, { id: 'ask', label: 'Ask first' }, { id: 'next', label: 'Check it, then ask what’s next' }],
+      items: [
+        { id: 'i1', text: 'The milk cooler you stock every morning is half empty.', answer: 'do', why: 'It’s yours, you’re trained, it needs doing. No reminder needed.' },
+        { id: 'i2', text: 'A customer asks you to slice meat at the deli. You’ve never been trained on the slicer.', answer: 'ask', why: 'Outside your training, and a safety risk. Get someone who’s trained.' },
+        { id: 'i3', text: 'You finished your aisles 30 minutes early.', answer: 'next', why: 'Check your work, then ask what needs doing. Don’t just disappear.' },
+        { id: 'i4', text: 'A shelf bracket is broken and things might fall.', answer: 'ask', why: 'Clear the area if it’s safe to, and report it. Repairs aren’t your training.' }
+      ] },
+    rewrite: { setup: 'You were asked to clean the break room. You wiped the tables, but the trash is overflowing and a coffee spill is still on the floor. Your supervisor asks, “Is the break room done?”', bad: '“Yeah, it’s done.”', prompt: 'Write an honest answer, and a plan to actually finish.', model: '“Almost. The tables are done, but I still need to take out the trash and mop a coffee spill. Ten more minutes and I’ll let you know it’s finished.”' } },
+
+  { id: 'super', n: 4, name: 'Communicating with supervisors', title: 'Keep the brain informed',
+    q: 'Does my supervisor get the information they need, and do they know I understood them?',
+    idea: [
+      'In a workplace, the supervisor is the brain of the organism. There has to be one point where decisions get made. For that to work, the information needed for each decision has to reach the brain. Sometimes you’re the only person who knows that piece of information.',
+      'Give it to them concisely: enough to make a decision, not the whole story. What happened, what’s ready, what isn’t, and what you need them to decide.',
+      'When they give you an instruction or answer a question, use confirming language. Repeat back the key points: “Got it. Number one first, then the blue one.” It saves everyone from mistakes. The shortcut for this whole skill: always ask yourself, “How can I make my supervisor’s life easy?”'
+    ],
+    aha: { title: 'The hand and the hot stove', text: 'When your hand touches a hot stove, your hand has to send the signal, or your brain can’t pull it away. At work, you might be the hand that touches the problem first. If you don’t send the signal, the brain can’t act, no matter how smart it is.' },
+    looks: ['Ask specific questions when instructions are unclear.', 'Repeat back the main steps, deadline, or priority.', 'Give a short progress update and speak up early about obstacles.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'You’re loading a pallet at a warehouse for a 2:00 truck. At 1:20 you find that 4 of the 20 boxes are crushed. Which message helps your supervisor decide fastest?',
+        options: [{ id: 'a', text: 'A detailed story of how you found the boxes and what might have happened.' }, { id: 'b', text: '“Hey, do you have a minute later?”' }, { id: 'c', text: '“4 of the 20 boxes for the 2:00 truck are crushed. The other 16 are ready. Ship the 16, or wait for replacements?”' }, { id: 'd', text: 'Swap in some other boxes and say nothing.' }],
+        answer: 'c', why: 'What’s wrong, what’s ready, and the decision they need to make, in one breath. That’s what a brain can act on.' },
+      { id: 'q2', text: 'Your landscaping crew lead says: “Front beds first, mulch only, no trimming. Then the side yard by noon.” What’s the best response?',
+        options: [{ id: 'a', text: '“Okay.”' }, { id: 'b', text: '“Front beds first, mulch only, no trimming, then the side yard by noon. Got it.”' }, { id: 'c', text: '“Why no trimming?”' }, { id: 'd', text: 'Start working right away.' }],
+        answer: 'b', why: 'Repeating it back shows you heard all four parts. If you got one wrong, they can catch it now instead of at noon.' }
+    ] },
+    rewrite: { setup: 'You work at a store. A register kept freezing this morning, and a customer got upset. You text your supervisor:', bad: '“so like the register was acting weird earlier and then this lady was mad and idk it kept doing the thing”', prompt: 'Rewrite the text so your supervisor can make a decision from it.', model: '“Register 2 froze three times this morning on card payments. One customer had to pay cash and was frustrated. Should we close that register for now?”' } },
+
+  { id: 'team', n: 5, name: 'Teamwork and respectful communication', title: 'Solve the problem, not the blame',
+    q: 'Do I work with my teammates to solve problems, fairly and respectfully?',
+    idea: [
+      'Talking with teammates is different from talking with a supervisor. With teammates it’s about collaboration: being fair, splitting up tasks, and helping each other when there’s overflow. A good team is greater than the sum of its parts.',
+      'The big shift: teamwork conversations aren’t about who gets credit and who gets blame. They’re about solving problems. “Is that a problem? Okay, how do we fix it?”',
+      'Respect means listening, taking turns, and making room for people who communicate differently than you. And agree on who’s doing what before you start, so nothing falls through the cracks.'
+    ],
+    aha: { title: 'Two questions, opposite results', text: '“Whose fault is this?” looks backward. It makes people defensive and slows everything down. “How do we fix this?” looks forward and gets everyone working. Same problem, completely different results.' },
+    looks: ['Listen, take turns, and make space for different ways of communicating.', 'Agree on who is doing what, and share information the team needs.', 'Focus on solving the problem rather than blaming someone.'],
+    check: { type: 'sort', title: 'Fix talk or blame talk?', setting: 'You and a coworker are closing a snack bar at a pool. Something went wrong: the cooler was left open overnight.',
+      buckets: [{ id: 'fix', label: 'Fix talk' }, { id: 'blame', label: 'Blame talk' }],
+      items: [
+        { id: 'i1', text: '“You left the cooler open again.”', answer: 'blame', why: 'Points at a person and stops there. Nothing gets fixed.' },
+        { id: 'i2', text: '“The cooler was open. Want to add it to the closing checklist?”', answer: 'fix', why: 'Names the problem and offers a way to prevent it.' },
+        { id: 'i3', text: '“I’ll check what spoiled if you can let the manager know.”', answer: 'fix', why: 'Splits the work fairly and gets the right person informed.' },
+        { id: 'i4', text: '“Why am I always the one cleaning up after everyone?”', answer: 'blame', why: 'Fairness matters, but this starts a fight. Try: “Can we take turns closing so it’s even?”' }
+      ] },
+    rewrite: { setup: 'You work a stadium concession stand during a game. Your coworker snaps: “We’re out of cups, and you were supposed to restock!”', bad: '“No I wasn’t, that was your job.”', prompt: 'Rewrite your reply so it solves the problem first.', model: '“Let’s get cups out first. I’ll grab a sleeve from the back if you take the next orders. After the rush, let’s figure out who restocks so it doesn’t happen again.”' } },
+
+  { id: 'feedback', n: 6, name: 'Feedback and disagreements', title: 'Update to version 2.0',
+    q: 'Can I take a correction without taking it personally, and disagree the right way?',
+    idea: [
+      'This skill is mostly about being coachable. When someone says, “You’re doing that wrong, do it this way,” a coachable person doesn’t feel crushed, cover it up, or avoid the task. They take in the information, update how they do it, and roll forward. Version 2.0 of their process.',
+      'It’s information about the work, not a judgment about you. Supervisors love coachable people because they make the whole team better.',
+      'Sometimes you’ll genuinely disagree, or something will be unfair. That happens. The strategy: never argue in the middle of a rush in front of customers. It won’t help you, no matter how right you are. Find a suitable time and place, in private, after the rush. Stay calm, stick to verifiable facts, and don’t make assumptions: “I wanted to talk about this privately. Here’s the situation as I understand it: fact one, fact two, fact three.”'
+    ],
+    aha: { title: 'Software updates', text: 'Your phone doesn’t argue with a software update. It installs it and works better. Feedback is an update to how you do the job. The people who install updates fastest are the ones who get trusted, and promoted.' },
+    looks: ['Pause and listen before responding to a correction.', 'Ask what needs to change, and check that you understand.', 'Explain a different view calmly, using facts, at a suitable time and place.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'At a hotel, your housekeeping supervisor says to fold towels in thirds, not halves, so they fit the shelf. You learned halves at your last job. What’s the best response?',
+        options: [{ id: 'a', text: 'Keep folding in halves. It’s what you know.' }, { id: 'b', text: '“Thirds, got it,” and switch now.' }, { id: 'c', text: 'Explain at length how your last job did it.' }, { id: 'd', text: 'Fold in thirds only when the supervisor is watching.' }],
+        answer: 'b', why: 'Coachable: take it in, update, move on. If halves really were better, that’s a calm conversation for later, not a reason to ignore the instruction.' },
+      { id: 'q2', text: 'On a busy Saturday at an auto shop, your lead says in front of a customer that you did an oil change wrong. You’re sure you followed the checklist. What’s best?',
+        options: [{ id: 'a', text: 'Argue right there to prove you’re right.' }, { id: 'b', text: '“Okay, I’ll check it.” Later, in private, show the checklist and walk through what you did.' }, { id: 'c', text: 'Walk away without saying anything.' }, { id: 'd', text: 'Complain to coworkers about it all afternoon.' }],
+        answer: 'b', why: 'Right time, right place, facts. Arguing in front of a customer costs you, even if you’re right. A calm private conversation with the checklist can actually change things.' }
+    ] },
+    rewrite: { setup: 'Your schedule has you closing four nights in a row this week, while most coworkers close once. Closing late makes it hard to get to school on time. You want to talk to your manager.', bad: '“This schedule is so unfair, you always give me the worst shifts!”', prompt: 'Write how you’d open the conversation: right time, calm, facts.', model: '“Do you have a few minutes after the rush? I noticed I’m closing four nights this week and most people close once. Closing that late makes it hard to get to school on time. Could we look at spreading the closing shifts out?”' } },
+
+  { id: 'plan', n: 7, name: 'Planning and time management', title: 'Check halfway, not at the deadline',
+    q: 'Do I break work into steps, use tools that fit my brain, and know what comes first?',
+    idea: [
+      'Your team is counting on your time. Planning is how you make sure it gets spent on the right things.',
+      'Big tasks get done in small steps. “Set up the display” is a cloud. “Clean the case, set out trays, place items, add price tags, check it” is a plan. And your memory isn’t a calendar: use a checklist, a timer, a phone reminder, whatever actually works for your brain. Using tools isn’t a weakness. Professionals use them all day.',
+      'When two things compete, don’t guess which matters more. Ask: “Which one comes first?” Then check your progress halfway, while there’s still time to fix things.'
+    ],
+    aha: { title: 'The halfway check', text: 'A pilot doesn’t wait until landing to find out if they’re on course. If you check at the halfway mark, a problem is still fixable. If you check at the deadline, it’s just a problem.' },
+    looks: ['Break a large task into smaller steps.', 'Use a checklist, calendar, timer, or reminder that works for you.', 'Ask which task comes first when deadlines compete.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'In an office mailroom at 10:00, you have three tasks: sort today’s mail by 11:00, deliver packages (no deadline given), and restock printer paper (“whenever”). Which comes first?',
+        options: [{ id: 'a', text: 'Sort the mail. It has the deadline. (If you’re unsure, ask.)' }, { id: 'b', text: 'Restock paper. It’s quick.' }, { id: 'c', text: 'Whatever’s closest to you.' }, { id: 'd', text: 'Deliver packages, because people are waiting.' }],
+        answer: 'a', why: 'The task with a deadline usually comes first. When it isn’t clear, asking “which comes first?” takes ten seconds and saves the morning.' },
+      { id: 'q2', text: 'You’re told to set up the bakery display before the 7:00 opening. What’s the best first step?',
+        options: [{ id: 'a', text: 'Start putting pastries out right away.' }, { id: 'b', text: 'Make a quick list: clean case, trays, pastries, labels, prices, final check. Set a reminder for 6:30.' }, { id: 'c', text: 'Wait until someone tells you how.' }, { id: 'd', text: 'Do it the way it looked yesterday, from memory.' }],
+        answer: 'b', why: 'A two-minute list turns a big task into steps you can check off, and the 6:30 reminder is your halfway check.' }
+    ] },
+    rewrite: { setup: 'Think of one big thing you have to get done soon: a project, a shift task, an application, a room to clean.', bad: '“I’ll just get it done.”', prompt: 'Break it into 3 to 5 steps, and choose when you’ll do a halfway check.', model: 'Example, a science project due Friday: 1) Pick a topic (Mon). 2) Research and notes (Tue). 3) Make the poster (Wed). 4) Practice explaining it (Thu). Halfway check: Tuesday night. Is research done? If not, ask for help Wednesday.' } },
+
+  { id: 'problem', n: 8, name: 'Problem-solving and flexibility', title: 'Name the problem, then update the plan',
+    q: 'Do I figure out what’s actually wrong, and adjust when plans change?',
+    idea: [
+      'When something goes wrong, the first move isn’t fixing it. It’s describing it. What exactly is happening? Who needs to know? Is anyone in danger? Jumping straight to a fix is how people end up solving the wrong problem.',
+      'Then take a safe next step, or get the right person. A safe next step is something inside your training that doesn’t make things worse.',
+      'Flexibility isn’t about liking change. Plenty of people hate change. It’s about updating your plan quickly when things shift: “Okay, what’s the new plan, and what do I do first?”'
+    ],
+    aha: { title: 'The doctor rule', text: 'A good doctor doesn’t write a prescription before figuring out what’s wrong. At work, describing the problem first is the same move, and it’s what lets the right person help you fast.' },
+    looks: ['Describe the problem before choosing a solution.', 'Try a safe next step, or ask the right person for help.', 'When plans change, clarify the new expectations and adjust your plan.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'You’re new at a bike shop. A customer says their bike makes a clicking noise. What should you do first?',
+        options: [{ id: 'a', text: 'Replace the chain. That’s usually it.' }, { id: 'b', text: 'Ask when it clicks (pedaling? braking? shifting?), write it down, and bring it to the mechanic.' }, { id: 'c', text: 'Tell them it’s probably nothing.' }, { id: 'd', text: 'Oil everything and hope.' }],
+        answer: 'b', why: 'Describe it before fixing it. Those details help the mechanic find the real problem fast, and you stay within your training.' },
+      { id: 'q2', text: 'At a summer camp, a thunderstorm cancels your outdoor kickball game. The director moves your group to the gym for 40 minutes. What’s best?',
+        options: [{ id: 'a', text: 'Insist on playing outside once the rain lightens.' }, { id: 'b', text: 'Ask what equipment the gym has, then pick an indoor game and get the group going.' }, { id: 'c', text: 'Wait for someone to tell you what to play.' }, { id: 'd', text: 'Let the kids do whatever they want.' }],
+        answer: 'b', why: 'Clarify the new situation, then adjust the plan. That’s flexibility in action.' }
+    ] },
+    rewrite: { setup: 'You run check-in at an after-school program. The sign-in computer just showed an error and won’t restart. Kids arrive in 15 minutes. You message the front desk:', bad: '“the computer is broken”', prompt: 'Rewrite it so it describes the problem and the urgency.', model: '“The check-in computer in Room 3 shows a blue error screen and won’t restart. Kids start arriving at 3:30. Is there a paper sign-in sheet I can use for now?”' } },
+
+  { id: 'stress', n: 9, name: 'Managing stress and getting support', title: 'Ask at the first warning light',
+    q: 'Do I notice when I’m getting overwhelmed, and ask for what helps?',
+    idea: [
+      'Everyone gets overwhelmed sometimes. Loud rooms, fast instructions, too many things at once. The skill isn’t never feeling it. It’s noticing it early: rereading the same line, losing track of where you were, nodding when you didn’t actually understand, feeling your heart speed up.',
+      'Know what helps you. Written steps? Someone showing you once? A quieter spot? A planned short break? Headphones? Knowing your own list is a real work skill.',
+      'Then ask clearly. Needing support is not failure. Good workplaces want to know, because a clear ask (“Could you write that down?”) costs ten seconds, and a hidden struggle costs a lot more later.'
+    ],
+    aha: { title: 'The gas light', text: 'You don’t wait for the car to stop on the highway before getting gas. Overwhelm has a warning light too. Asking at the first light is a small fix. Waiting until you’ve stalled is a big one.' },
+    looks: ['Notice early signs that a task or setting is becoming overwhelming.', 'Know what helps: written steps, a demonstration, a quieter space, or a planned break.', 'Ask clearly for the support you need. Needing support is not failure.'],
+    check: { type: 'sort', title: 'Clear ask, or not yet?', setting: 'Your trainer at a coffee shop just showed you six drink recipes quickly, during a rush. You’re losing track.',
+      buckets: [{ id: 'clear', label: 'Clear ask' }, { id: 'unclear', label: 'Not a clear ask yet' }],
+      items: [
+        { id: 'i1', text: '“Could you show me once more, then watch me make one?”', answer: 'clear', why: 'Specific, and tells the trainer exactly how to help.' },
+        { id: 'i2', text: '“I’m just bad at this.”', answer: 'unclear', why: 'An honest feeling, but nobody knows what would help. Try naming the support.' },
+        { id: 'i3', text: '“Can I write the recipes on a card to keep by the machine?”', answer: 'clear', why: 'Names exactly what would help you keep track.' },
+        { id: 'i4', text: 'Nodding and saying “yep, got it.”', answer: 'unclear', why: 'Common, and it hides the problem until something goes wrong.' }
+      ] },
+    pick: { title: 'What helps you?', prompt: 'Tap anything that helps you when a task or place gets to be too much. This helps your coach, and it’s something you can tell an employer.',
+      options: [{ id: 'written', label: 'Written steps' }, { id: 'demo', label: 'Someone showing me once' }, { id: 'quiet', label: 'A quieter space' }, { id: 'break', label: 'A planned short break' }, { id: 'headphones', label: 'Headphones' }, { id: 'checklist', label: 'A checklist' }, { id: 'time', label: 'A little more time' }, { id: 'one', label: 'One instruction at a time' }] },
+    rewrite: { setup: 'You’re sorting returns at a busy store. The room is loud, a coworker is calling out bin numbers, and you’ve lost track of which bin is which.', bad: '(saying nothing and guessing)', prompt: 'Write what you could say, right at that moment.', model: '“I’m losing track with all the noise. Could you tape a label on each bin? Then I can keep going on my own.”' } },
+
+  { id: 'safety', n: 10, name: 'Boundaries, safety, and privacy', title: 'Access is a responsibility, not permission',
+    q: 'Do I protect people’s safety and private information, and say no when something feels wrong?',
+    idea: [
+      'Work gives you access to things: the stockroom, equipment, a contact sheet, customers’ names and addresses. Being able to see something doesn’t mean you’re allowed to share it or use it however you want.',
+      'Safety: follow the safety instructions, and report hazards and injuries right away, even small ones. A wet floor you mention now is better than a fall you explain later.',
+      'Boundaries: respect people’s personal space, belongings, and private information. And if someone asks you to do something that feels unsafe or inappropriate, even a boss or a friendly coworker, you can pause, not do it, and get help from a supervisor or a trusted adult.'
+    ],
+    aha: { title: 'Keys and badges', text: 'A badge that opens the stockroom door doesn’t mean you can take things home. Your job gives you keys to information, too. Every key comes with trust that you’ll only use it for the job.' },
+    looks: ['Respect personal space, belongings, and private information.', 'Follow safety instructions, and report hazards or injuries promptly.', 'If a request feels unsafe or inappropriate, pause and get help.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'You’re a cashier at a drugstore. A woman in line asks if her friend already picked up her prescription today. What do you say?',
+        options: [{ id: 'a', text: 'Look it up and tell her. She’s just trying to help.' }, { id: 'b', text: '“I can’t share anyone’s information, but your friend can call the pharmacy directly.”' }, { id: 'c', text: 'Hint at the answer without saying it.' }, { id: 'd', text: 'Ask a coworker to look it up for her.' }],
+        answer: 'b', why: 'Health and customer information is private, even if the person seems kind. Point her to the right way instead.' },
+      { id: 'q2', text: 'At a warehouse, a coworker asks you to move a pallet with the forklift. You’re not certified. He says, “It’s quick, nobody will care.” What do you do?',
+        options: [{ id: 'a', text: 'Do it carefully. It’s just one pallet.' }, { id: 'b', text: 'Say you’re not certified, and find a certified person or a supervisor.' }, { id: 'c', text: 'Do it only if nobody is around.' }, { id: 'd', text: 'Let him show you quickly, then do it.' }],
+        answer: 'b', why: 'Unsafe requests are a real “no,” even from friendly coworkers. Certification rules exist because people get hurt.' }
+    ] },
+    rewrite: { setup: 'Your shift lead asks you to climb on stacked crates to reach a box on a high shelf, because the ladder is being used in another aisle.', bad: '“Uh, okay…” (and climbing)', prompt: 'Write how you’d say no safely and still help get it done.', model: '“I don’t feel safe climbing the crates. Can I grab the ladder from the other aisle when they’re done, or ask someone to bring it over?”' } },
+
+  { id: 'money', n: 11, name: 'Everyday routines and money', title: 'The job starts before you clock in',
+    q: 'Do I plan my routine so I’m ready, and understand what I actually get paid?',
+    idea: [
+      'Being ready for work starts the night before: check the schedule (schedules change!), plan how you’re getting there plus a backup if the bus is late, and lay out your clothes, badge, and anything you need. A routine you repeat makes it automatic.',
+      'Money: your pay rate times the hours you actually worked is your gross pay. Then deductions come out (taxes and sometimes other things). What lands in your account is take-home pay, or net pay.',
+      'So plan your spending with take-home pay, not with your hourly rate times your scheduled hours. And check your pay stub against your own record of hours. If something doesn’t match, ask payroll. That’s normal and expected.'
+    ],
+    aha: { title: 'The paycheck shrink', text: 'You earn $15 an hour and work 20 hours: $300. But your deposit might be closer to $270, after taxes and other deductions. That isn’t a mistake. It’s how pay works. People who plan with the $300 come up short every time.' },
+    looks: ['Plan transportation, supplies, clothing, and a backup for delays.', 'Check schedules and practice a routine that helps you be ready.', 'Understand hours worked, pay rate, deductions, take-home pay, and a simple budget.'],
+    check: { type: 'mcq', questions: [
+      { id: 'q1', text: 'You make $16 an hour. You were scheduled for 20 hours but left early once and actually worked 18. What’s your gross pay (before deductions)?',
+        options: [{ id: 'a', text: '$320' }, { id: 'b', text: '$288' }, { id: 'c', text: '$304' }, { id: 'd', text: '$16' }],
+        answer: 'b', why: '$16 × 18 hours actually worked = $288. Scheduled hours don’t count. Worked hours do.' },
+      { id: 'q2', text: 'Which number should you use to plan what you can spend this week?',
+        options: [{ id: 'a', text: 'Gross pay' }, { id: 'b', text: 'Take-home (net) pay, the amount that actually lands in your account' }, { id: 'c', text: 'Hourly rate × scheduled hours' }, { id: 'd', text: 'Whatever you got last time' }],
+        answer: 'b', why: 'Only take-home pay is money you can actually spend.' }
+    ] },
+    rewrite: { setup: 'Picture a workday (or school day) tomorrow that starts an hour earlier than usual.', bad: '“I’ll figure it out in the morning.”', prompt: 'Write your night-before checklist.', model: 'Example: 1) Check the schedule and start time. 2) Look up the bus and the one before it. 3) Lay out work shirt, badge, and keys. 4) Pack lunch and charge phone. 5) Set two alarms.' } },
+
+  { id: 'digital', n: 12, name: 'Digital skills and professional habits', title: 'The five-second reread',
+    q: 'Are my work messages clear and checked, and do I protect information?',
+    idea: [
+      'Work messages are different from texting friends. A good one says what’s needed, by when, and why, in a few clear sentences.',
+      'Before you send, check the details: the right person, the right attachment (open it!), the right date and numbers. Most digital mistakes at work aren’t about not knowing the technology. They’re about not checking.',
+      'Protect passwords and logins. Never share them, even with a coworker who “just needs to clock in.” Follow the workplace’s tech rules, and ask before sharing information outside the team.'
+    ],
+    aha: { title: 'Read it as them', text: 'Before you hit send, read your message as if you’re the person getting it. Would they know what you need, by when, and what’s attached? Five seconds of rereading can save five hours of fixing.' },
+    looks: ['Use work messages to say what is needed, by when, and why.', 'Check names, attachments, and details before sending.', 'Protect passwords, follow technology rules, and ask before sharing information.'],
+    check: { type: 'sort', title: 'Ready to send?', setting: 'You work at a community center office. Here are some messages and actions.',
+      buckets: [{ id: 'ok', label: 'Ready / okay' }, { id: 'fix', label: 'Fix it first' }],
+      items: [
+        { id: 'i1', text: 'A text to your supervisor that just says: “hey”', answer: 'fix', why: 'Say what you need in the first message.' },
+        { id: 'i2', text: '“Hi Ms. Lee, attached is today’s sign-in sheet for the 3:00 meeting. Two people haven’t signed in yet.”', answer: 'ok', why: 'Who, what, why, and what’s attached. Ready.' },
+        { id: 'i3', text: 'Attaching a file called “final_final2” without opening it.', answer: 'fix', why: 'Open it first. It might be last week’s version.' },
+        { id: 'i4', text: 'Giving a coworker your login so they can clock in for you.', answer: 'fix', why: 'Never share logins. It’s a security problem and can be treated as fraud.' }
+      ] },
+    rewrite: { setup: 'You’re sick and can’t make your 10:00 shift tomorrow. You text your supervisor:', bad: '“cant come tmrw”', prompt: 'Rewrite it as a professional message.', model: '“Hi Mr. Ortiz, I’m sick and won’t be able to work my 10:00 shift tomorrow. I’m sorry for the short notice. Let me know if you need anything from me.”' } }
+];
+const SELF = [{ id: 'notyet', label: 'Not yet' }, { id: 'getting', label: 'Getting there' }, { id: 'mostly', label: 'Mostly' }, { id: 'solid', label: 'Solid' }];
+const COACH_RATE = [{ id: 'focus', label: 'Focus area' }, { id: 'developing', label: 'Developing' }, { id: 'strong', label: 'Strong' }];
+
+/* ========================= storage helpers ========================= */
+const APP = 'wrt';  // localStorage namespace; must differ from other tools on the same site
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(APP + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(APP + '.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(APP + '.' + k); } catch (e) {} }
+};
+const Cfg = {
+  url() { return (SCRIPT_URL || LS.get('url', '') || '').trim(); },
+  pass() { return LS.get('pass', ''); },
+  who() { return LS.get('who', ''); },
+  ok() { return !!(this.url() && this.pass()); }
+};
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function cacheId() { return hash(Cfg.url() + '|' + Cfg.pass()); }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fmtTime = iso => { try { const d = new Date(iso); return d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+
+/* ========================= Store ========================= */
+const Store = {
+  data: {}, meta: {}, pending: {}, ver: {}, role: null, sid: null, me: null, stu: null,
+  load() {
+    const c = LS.get('cache.' + cacheId(), null) || {};
+    this.data = c.data || {}; this.meta = c.meta || {}; this.pending = c.pending || {};
+    this.role = c.role || null; this.sid = c.sid || null; this.me = c.me || null; this.stu = c.stu || null; this.ver = {};
+  },
+  save() { LS.set('cache.' + cacheId(), { data: this.data, meta: this.meta, pending: this.pending, role: this.role, sid: this.sid, me: this.me, stu: this.stu }); },
+  get(k, d) { return Object.prototype.hasOwnProperty.call(this.data, k) ? this.data[k] : d; },
+  set(k, v) {
+    const empty = v === null || v === undefined || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length) || v === false;
+    if (empty) delete this.data[k]; else this.data[k] = v;
+    this.meta[k] = [new Date().toISOString(), Cfg.who()];
+    this.pending[k] = true;
+    this.ver[k] = (this.ver[k] || 0) + 1;
+    this.save();
+    Sync.schedule();
+  },
+  merge(items, meta) {
+    const nd = Object.assign({}, items || {}), nm = Object.assign({}, meta || {});
+    for (const k in this.pending) {           // unsent local changes win
+      if (k in this.data) nd[k] = this.data[k]; else delete nd[k];
+      if (this.meta[k]) nm[k] = this.meta[k];
+    }
+    this.data = nd; this.meta = nm; this.save();
+  }
+};
+
+/* ========================= Sync ========================= */
+const Sync = {
+  t: null, rt: null, inflight: false, again: false, retry: 0, gen: 0, state: 'idle', last: null,
+  schedule(ms) {
+    clearTimeout(this.t);
+    this.t = setTimeout(() => this.push(), ms == null ? 700 : ms);
+    if (this.state !== 'auth') setStatus('saving');
+  },
+  async push() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) { this.again = true; return; }
+    const keys = Object.keys(Store.pending);
+    if (!keys.length) { setStatus('synced'); return; }
+    const sent = {};
+    const items = keys.map(k => { sent[k] = Store.ver[k] || 0; return { k, v: k in Store.data ? Store.data[k] : null }; });
+    this.inflight = true; setStatus('saving');
+    let ok = false;
+    try {
+      const res = await fetch(Cfg.url(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pass: Cfg.pass(), who: Cfg.who(), items }) });
+      const j = await res.json();
+      if (!j.ok) {
+        if (j.error === 'noaccess') { this.inflight = false; this.noaccess = true; setStatus('noaccess'); render(); return; }
+        if (j.error === 'auth') { this.inflight = false; setStatus('auth'); return; }
+        throw new Error(j.error || 'error');
+      }
+      keys.forEach(k => { if ((Store.ver[k] || 0) === sent[k]) delete Store.pending[k]; });
+      (j.rejected || []).forEach(k => delete Store.pending[k]);
+      if (this.watch && this.watch.keys.some(k => keys.includes(k))) {
+        if ((j.rejected || []).some(k => this.watch.keys.includes(k))) toast(this.watch.msg);
+        this.watch = null;
+      }
+      this.gen++;
+      applyServer(j);
+      this.retry = 0; ok = true;
+    } catch (e) {
+      this.fail();
+    } finally {
+      this.inflight = false;
+    }
+    if (ok) {
+      if (this.again || Object.keys(Store.pending).length) { this.again = false; this.schedule(300); }
+      else setStatus('synced');
+    }
+  },
+  fail() {
+    setStatus('offline');
+    clearTimeout(this.rt);
+    const wait = Math.min(60000, 4000 * Math.pow(2, this.retry++));
+    this.rt = setTimeout(() => { Object.keys(Store.pending).length ? this.push() : this.pull(); }, wait);
+  },
+  async pull() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) return;
+    const g = this.gen;
+    try {
+      const u = Cfg.url() + (Cfg.url().includes('?') ? '&' : '?') + 'pass=' + encodeURIComponent(Cfg.pass()) + '&t=' + Date.now();
+      const j = await (await fetch(u)).json();
+      if (!j.ok) { if (j.error === 'noaccess') { this.noaccess = true; setStatus('noaccess'); render(); return; } if (j.error === 'auth') { setStatus('auth'); if ($('#settings').hidden) openSettings('That passcode didn’t work. Check it and try again.'); return; } throw new Error(j.error); }
+      if (g !== this.gen || this.inflight) return;   // a save finished meanwhile; its reply is newer
+      applyServer(j);
+      this.retry = 0;
+      if (Object.keys(Store.pending).length) this.schedule(100); else setStatus('synced');
+    } catch (e) {
+      this.fail();
+    }
+  }
+};
+
+function applyServer(j) {
+  const wasRole = Store.role;
+  Store.role = j.role || null; Store.sid = j.sid || null; Store.me = j.me || null; Store.stu = j.student || null; Sync.noaccess = false;
+  Store.merge(j.items, j.meta);
+  Sync.last = new Date();
+  if (wasRole !== Store.role) needsFull = true;
+  requestRender();
+}
+
+function setStatus(s) {
+  Sync.state = s;
+  const el = $('#status');
+  el.className = 'status';
+  if (s === 'synced') el.textContent = 'Synced ' + (Sync.last || new Date()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  else if (s === 'saving') el.textContent = 'Saving…';
+  else if (s === 'offline') { el.textContent = 'Offline: will retry'; el.classList.add('warn'); }
+  else if (s === 'auth') { el.textContent = 'Wrong passcode'; el.classList.add('err'); }
+  else if (s === 'loading') el.textContent = 'Connecting…';
+  else if (s === 'noaccess') { el.textContent = 'Not turned on'; el.classList.add('warn'); }
+  else el.textContent = 'Not connected';
+}
+
+/* ========================= roles & coaches (shared by all tools) ========================= */
+const isAdmin = () => !!Store.role && Store.role !== 'student';            // any staff member
+const isLeader = () => ['owner', 'managing', 'admin'].includes(Store.role);
+const isOwner = () => Store.role === 'owner' || Store.role === 'admin';
+const me = () => Store.me || { id: 'brett', name: 'Coach', ownerId: 'brett', ownerName: 'Coach' };
+const ROLE_LABEL = { owner: 'Owner', admin: 'Owner', managing: 'Managing coach', coach: 'Coach' };
+
+function coaches() {             // coaches this person can see: {id: {name, role, code}}
+  const out = {};
+  const m = me();
+  out[m.ownerId] = { name: m.ownerName, role: 'owner', code: '' };
+  Object.keys(Store.data).filter(k => k.indexOf('admin.co.') === 0).forEach(k => {
+    const v = Store.data[k] || {};
+    out[k.slice(9)] = { name: v.name || k.slice(9), role: v.role === 'managing' ? 'managing' : 'coach', code: v.code || '' };
+  });
+  if (!out[m.id]) out[m.id] = { name: m.name, role: Store.role === 'managing' ? 'managing' : 'coach', code: '' };
+  return out;
+}
+const coachName = id => (coaches()[id] || {}).name || (me().names || {})[id] || id;
+function studentCoaches(v) {
+  const list = Array.isArray(v.coaches) ? v.coaches : v.coach ? [v.coach] : [];
+  return list.length ? list : [me().ownerId];
+}
+function students() {
+  return Object.keys(Store.data).filter(k => k.indexOf('admin.st.') === 0).map(k => {
+    const v = Store.data[k] || {};
+    return { id: k.slice(9), name: v.name || k.slice(9), first: v.first || '', code: v.code || '', coaches: studentCoaches(v), areas: v.areas || null };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+/** Coaches this person may add to or remove from a student (owner: anyone; managing: self + regular coaches). */
+function assignable() {
+  const c = coaches(), m = me();
+  return Object.keys(c).filter(id => isOwner() || id === m.id || c[id].role === 'coach')
+    .filter(id => isOwner() || Store.role === 'managing');
+}
+/** Who wrote a key (the server sets staff names, so this is reliable). */
+const byName = k => (Store.meta[k] || [])[1] || 'Coach';
+
+/* ---- per-coach free-text fields: base key (legacy, owner's) or base.<coachId> ---- */
+function notesFor(base) {
+  const out = [], p = base + '.';
+  const v = Store.get(base, '');
+  if (v && typeof v === 'string') out.push({ k: base, cid: me().ownerId, name: byName(base), text: v });
+  Object.keys(Store.data).forEach(k => {
+    if (k.indexOf(p) !== 0) return;
+    const rest = k.slice(p.length);
+    if (rest.indexOf('.') >= 0 || typeof Store.data[k] !== 'string' || !Store.data[k]) return;
+    out.push({ k, cid: rest, name: byName(k), text: Store.data[k] });
+  });
+  return out;
+}
+function myKey(base) {
+  const m = me();
+  return m.id === m.ownerId && Store.get(base, '') ? base : base + '.' + m.id;
+}
+/** Staff: colleagues' notes read-only + your own editable box. Student: everyone's notes, read-only. */
+function coachBlock(base, ph, rows) {
+  const list = notesFor(base);
+  let h = '';
+  if (isAdmin()) {
+    const mk = myKey(base);
+    list.filter(n => n.k !== mk).forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+    h += `<textarea data-k="${esc(mk)}" rows="${rows || 2}" maxlength="6000" placeholder="${esc(ph || '')}" style="margin-top:6px">${esc(Store.get(mk, ''))}</textarea>`;
+  } else {
+    list.forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+  }
+  return h;
+}
+const hasCoachNotes = base => notesFor(base).length > 0;
+
+/** "New" means: written by the other side (student work for staff, coach work for students) or by a colleague. */
+function isOtherSide(k) {
+  if (!isAdmin()) return k.indexOf(key('c') + '.') === 0;
+  if (k.indexOf(key('a') + '.') === 0) return true;
+  return k.indexOf(key('c') + '.') === 0 && byName(k) !== me().name;
+}
+
+/* ---- dashboard: student picker ---- */
+function studentPicker(list) {
+  if (!list.length) return '';
+  const mine = list.filter(s => s.coaches.includes(me().id)), others = list.filter(s => !s.coaches.includes(me().id));
+  const opt = s => `<option value="${esc(s.id)}" ${s.id === S ? 'selected' : ''}>${esc(s.name)} · ${esc(s.coaches.map(coachName).join(' & '))}</option>`;
+  return `<label class="q" for="pickStudent">Student</label><select id="pickStudent" data-act="pickstudent">
+    ${mine.length ? `<optgroup label="My students">${mine.map(opt).join('')}</optgroup>` : ''}
+    ${others.length ? `<optgroup label="Other coaches' students">${others.map(opt).join('')}</optgroup>` : ''}</select>`;
+}
+
+/* ---- private notes: admin.n.<sid>.<author>.<id> ---- */
+
+/* ---- dashboard: students & coaches ---- */
+function privateNotes() {
+  const p = 'admin.n.' + S + '.';
+  const notes = Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && Store.data[k]).map(k => {
+    const rest = k.slice(p.length).split('.');
+    const author = rest.length === 2 ? rest[0] : me().ownerId;
+    return { k, author, ...Store.data[k] };
+  }).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  let h = `<details class="box"><summary>Session notes (${notes.length})</summary><div>
+    <p class="muted small" style="margin-top:0">Never shown to ${esc(firstName())}. Your notes are visible to ${esc(firstName())}'s other coaches${isLeader() ? '' : ' and to ACV leadership'}.</p>`;
+  notes.forEach(n => {
+    h += `<div class="item"><div class="meta">${esc(n.date || '')} · ${esc(coachName(n.author))}</div><div style="white-space:pre-wrap">${esc(n.text || '')}</div>
+      ${n.author === me().id ? `<div class="row" style="margin-top:8px">${delBtn('delnote', n.k)}</div>` : ''}</div>`;
+  });
+  return h + `<div class="row"><input type="date" id="dnd" data-draft="nd" value="${esc(drafts.nd || today)}" style="max-width:190px"></div>
+    <textarea id="dn" data-draft="n" rows="3" placeholder="What happened in session, what to follow up on…" style="margin-top:8px">${esc(drafts.n || '')}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn coachbtn" data-act="addnote">Save note</button></div></div></details>`;
+}
+
+/* ---- staff actions ---- */
+function watchRejected(keys, msg) { Sync.watch = { keys, msg }; }
+const staffActions = {
+  showcodes() { drafts.showCodes = !drafts.showCodes; render(); },
+  addnote() {
+    const t = (drafts.n || '').trim(); if (!t) return toast('Write a note first.');
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    Store.set('admin.n.' + S + '.' + me().id + '.' + uid(), { date: drafts.nd || today, text: t }); drafts.n = ''; render(); toast('Note saved.');
+  },
+  delnote(b) { arm('delnote', b.dataset.id, () => Store.set(b.dataset.id, null)); },
+  addstudent() {
+    const id = (drafts.sid || '').trim().toLowerCase(), name = (drafts.sname || '').trim(), first = (drafts.sfirst || '').trim() || name.split(' ')[0], code = (drafts.scode || '').trim();
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass()) return toast("A student's code can't be your passcode.");
+    if (students().some(s => s.id === id)) return toast('That id is already used.');
+    if (students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.st.' + id, { name, code, coaches: [me().id] }); Store.set('s.' + id + '.profile', { first });
+    watchRejected(['admin.st.' + id], 'That id or code is already taken (possibly by another coach’s student). Try a different one.');
+    ['sid', 'sname', 'sfirst', 'scode'].forEach(k => drafts[k] = '');
+    LS.set('sel', id); render(); toast('Student added.');
+  },
+  togglecoach(b) {
+    const k = 'admin.st.' + b.dataset.sid, v = Object.assign({}, Store.get(k, {}));
+    const list = studentCoaches(v).slice(), i = list.indexOf(b.dataset.cid);
+    if (i >= 0) { if (list.length === 1) return toast('A student needs at least one coach.'); list.splice(i, 1); } else list.push(b.dataset.cid);
+    v.coaches = list; delete v.coach;
+    Store.set(k, v); watchRejected([k], 'That change isn’t allowed for your role.'); render();
+  },
+  addcoach() {
+    const id = (drafts.cid || '').trim().toLowerCase(), name = (drafts.cname || '').trim(), code = (drafts.ccode || '').trim();
+    const role = isOwner() && drafts.crole === 'managing' ? 'managing' : 'coach';
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (coaches()[id]) return toast('That id is already used.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.co.' + id, { name, code, role });
+    watchRejected(['admin.co.' + id], 'Couldn’t add that coach: the id or code is already taken.');
+    ['cid', 'cname', 'ccode'].forEach(k => drafts[k] = ''); render(); toast('Coach added. Give them the link and their code.');
+  },
+  setcode(b) {
+    const id = b.dataset.cid, code = (drafts['cc_' + id] || '').trim(), k = 'admin.co.' + id;
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set(k, Object.assign({}, Store.get(k, {}), { code })); drafts['cc_' + id] = '';
+    watchRejected([k], 'That code is already taken.'); render(); toast('Code updated.');
+  },
+  coachoff(b) { const k = 'admin.co.' + b.dataset.id; arm('coachoff', b.dataset.id, () => Store.set(k, Object.assign({}, Store.get(k, {}), { code: '' }))); }
+};
+
+const THIS_AREA = 'wrt';
+/* ========================= G2G Studio: shared sign-in & area tabs ========================= */
+/* Every area lives on the same site, so one sign-in on a device works everywhere. Older
+   per-area sign-ins (jec.pass, sa.pass, …) are still honored, so nobody has to sign in again. */
+const G2G_AREAS = [
+  { id: 'jec', label: 'Career', path: 'JEC/', ready: true },
+  { id: 'sa', label: 'Self-Advocacy', path: 'SA/', ready: true },
+  { id: 'wrt', label: 'Workplace Readiness', path: 'WRT/', ready: true },
+  { id: 'ihe', label: 'College & Training', path: 'IHE/', ready: false },
+  { id: 'wbl', label: 'Work-Based Learning', path: 'WBL/', ready: false }
+];
+const SHARED = {
+  get(k) { try { const v = localStorage.getItem('g2g.' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('g2g.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('g2g.' + k); } catch (e) {} }
+};
+function rawLS(k) { try { const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } }
+function anySaved(field) {
+  return SHARED.get(field) || LS.get(field, '') || G2G_AREAS.map(a => rawLS(a.id + '.' + field)).find(Boolean) || '';
+}
+Cfg.pass = () => anySaved('pass');
+Cfg.who = () => anySaved('who');
+function saveSignIn(pass, who) { SHARED.set('pass', pass); SHARED.set('who', who); LS.set('pass', pass); LS.set('who', who); }
+function clearSignIn() { SHARED.del('pass'); G2G_AREAS.forEach(a => { try { localStorage.removeItem(a.id + '.pass'); } catch (e) {} }); }
+const siteBase = () => location.pathname.replace(/[^/]*$/, '').replace(/(JEC|SA|WRT|IHE|WBL)\/$/i, '');
+
+function myAreas() {
+  if (!Store.role) return [THIS_AREA];
+  if (isAdmin()) return (Store.me && Store.me.areas) || G2G_AREAS.map(a => a.id);
+  return Store.stu && Store.stu.areas && Store.stu.areas.length ? Store.stu.areas : [THIS_AREA];
+}
+function renderAreaTabs() {
+  const el = $('#areaTabs'); if (!el) return;
+  const mine = myAreas(), base = siteBase();
+  el.innerHTML = `<a href="${esc(base)}">⌂ Home</a>` + G2G_AREAS.filter(a => a.ready && (mine.includes(a.id) || a.id === THIS_AREA))
+    .map(a => `<a href="${esc(base + a.path)}" class="${a.id === THIS_AREA ? 'on' : ''}">${esc(a.label)}</a>`).join('');
+}
+function signedOutCard() {
+  return `<div class="card" style="margin-top:20px"><h2 style="font-size:22px;margin-bottom:6px">Welcome</h2>
+    <p>Sign in once with the passcode your coach gave you. After that, this device remembers you in every G2G Studio area.</p>
+    <div class="row"><button class="btn" data-act="openset">Sign in</button><a class="btn ghost" href="${esc(siteBase())}">Go to Home</a></div></div>`;
+}
+function noAccessCard() {
+  const label = (G2G_AREAS.find(a => a.id === THIS_AREA) || {}).label || 'This area';
+  return `<div class="card" style="margin-top:20px"><h2 style="font-size:22px;margin-bottom:6px">${esc(label)} isn’t turned on for you yet</h2>
+    <p>Your passcode works, but this area hasn’t been turned on for you. Your coach can turn it on. Meanwhile, your other areas are on the Home page.</p>
+    <div class="row"><a class="btn" href="${esc(siteBase())}">Go to Home</a><button class="btn ghost" data-act="openset">Use a different passcode</button></div></div>`;
+}
+function firstName() {
+  if (!isAdmin() && Store.stu && Store.stu.first) return Store.stu.first;
+  const p = Store.get(key('profile'), null);
+  if (p && p.first) return p.first;
+  const st = students().find(s => s.id === S);
+  return st ? (st.first || st.name.split(' ')[0]) : 'Student';
+}
+/* People are managed on the Home page now (one list for every area). */
+function manageStudents() {
+  return `<details class="box"><summary>Students, coaches, and codes</summary><div>
+    <p style="margin-top:0">Add students, change codes, assign coaches, and turn areas on or off on the <b>Home</b> page. One list covers every area.</p>
+    <a class="btn coachbtn sm" href="${esc(siteBase())}#people">Open People on Home</a></div></details>`;
+}
+/* Keep open/closed sections the way the person left them when the page refreshes its content. */
+const OPEN_BOXES = new Set();
+const boxKey = d => d.dataset.job ? 'job:' + d.dataset.job : ((d.querySelector('summary') || {}).textContent || '').replace(/\(\d+\)|\d+/g, '').trim();
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.tagName !== 'DETAILS' || !d.closest('#app')) return;
+  if (d.open) OPEN_BOXES.add(boxKey(d)); else OPEN_BOXES.delete(boxKey(d));
+}, true);
+new MutationObserver(() => {
+  document.querySelectorAll('#app details').forEach(d => { if (!d.open && OPEN_BOXES.has(boxKey(d))) d.open = true; });
+}).observe(document.getElementById('app'), { childList: true, subtree: true });
+
+/* ========================= view state ========================= */
+let S = null;
+let needsRender = false, needsFull = false, renderTimer = null;
+const drafts = {};
+const armed = {};
+const key = (...p) => ['s', S].concat(p).join('.');
+const skillById = id => SKILLS.find(s => s.id === id);
+function currentSid() {
+  if (Store.role === 'student') return Store.sid;
+  if (!isAdmin()) return null;
+  const list = students(); let sel = LS.get('sel', null);
+  if (!list.some(s => s.id === sel)) sel = list.length ? list[0].id : null;
+  return sel;
+}
+const seenKey = () => 'seen.' + cacheId() + '.' + S;
+function isNew(k) {
+  if (Store.pending[k] || !Store.meta[k] || !isOtherSide(k) || !Store.get(k, null)) return false;
+  return Store.meta[k][0] > LS.get(seenKey(), '');
+}
+const newDot = k => isNew(k) ? '<span class="newdot">New</span>' : '';
+function newKeys(prefix) { const p = 's.' + S + '.' + (prefix || ''); return Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && isNew(k)); }
+function newInSkill(id) { return newKeys('a.' + id + '.').length + newKeys('c.re.' + id + '.').length + newKeys('c.note.' + id).length + newKeys('c.rate.' + id).length; }
+function markSeen() {
+  let max = new Date().toISOString();
+  for (const k in Store.meta) if (k.indexOf('s.' + S + '.') === 0 && Store.meta[k] && Store.meta[k][0] > max) max = Store.meta[k][0];
+  LS.set(seenKey(), max);
+}
+function isTyping() { const a = document.activeElement; return a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) && !!a.closest('#app'); }
+function requestRender() { if (isTyping()) { needsRender = true; return; } render(); }
+document.addEventListener('focusout', () => {
+  if (!needsRender) return;
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => { if (!isTyping() && needsRender) render(); }, 300);
+});
+function route() { const m = location.hash.match(/^#\/skill\/([a-z]+)/); return m && skillById(m[1]) ? m[1] : null; }
+
+/* ---- scoring ---- */
+function checkItems(s) { return s.check.type === 'mcq' ? s.check.questions.map(q => ({ id: q.id, answer: q.answer })) : s.check.items.map(i => ({ id: i.id, answer: i.answer })); }
+function checkScore(id) {
+  const s = skillById(id), items = checkItems(s);
+  const answered = items.filter(i => Store.get(key('a', id, 'chk', i.id), ''));
+  return { total: items.length, answered: answered.length, right: answered.filter(i => Store.get(key('a', id, 'chk', i.id)) === i.answer).length };
+}
+function progress(id) {
+  const c = checkScore(id);
+  const parts = [c.answered === c.total, !!Store.get(key('a', id, 'rw'), ''), !!Store.get(key('a', id, 'self'), '')];
+  const filled = parts.filter(Boolean).length;
+  const any = filled || c.answered || Store.get(key('a', id, 'where'), '');
+  return { filled, total: parts.length, state: filled === parts.length ? 'done' : any ? 'prog' : 'none' };
+}
+const stateLabel = { none: 'Not started', prog: 'In progress', done: 'Done' };
+const selfLabel = id => (SELF.find(x => x.id === id) || {}).label || '';
+function focusSuggestions() {
+  return SKILLS.filter(s => {
+    const c = checkScore(s.id), self = Store.get(key('a', s.id, 'self'), ''), rate = Store.get(key('c', 'rate', s.id), '');
+    if (rate === 'strong') return false;
+    return rate === 'focus' || self === 'notyet' || self === 'getting' || (c.answered && c.right < c.answered);
+  });
+}
+
+/* ========================= rendering ========================= */
+function render() {
+  needsRender = false; needsFull = false;
+  const app = $('#app');
+  renderAreaTabs();
+  if (!Cfg.ok()) {
+    $('#nav').hidden = true; $('#sub').textContent = 'Workplace readiness';
+    app.innerHTML = signedOutCard();
+    return;
+  }
+  if (Sync.noaccess) { $('#nav').hidden = true; app.innerHTML = noAccessCard(); return; }
+  if (!Store.role) {
+    $('#nav').hidden = true;
+    app.innerHTML = `<div class="card" style="margin-top:20px"><p>Connecting… If this doesn't finish, check your passcode in Settings.</p></div>`;
+    return;
+  }
+  S = currentSid();
+  if (isAdmin() && !S) { $('#nav').hidden = true; app.innerHTML = dashboard(true); return; }
+  const fn = firstName(), r = route();
+  $('#sub').textContent = isAdmin() ? 'Coach view · ' + fn : fn + '’s workplace skills';
+  renderNav(r);
+  app.innerHTML = r ? skillView(skillById(r)) : home();
+  app.querySelectorAll('textarea').forEach(autosize);
+}
+function renderNav(r) {
+  const items = [['', 'All 12', !r]].concat(SKILLS.map(s => ['skill/' + s.id, s.n + ' ' + s.name, r === s.id]));
+  $('#navInner').innerHTML = items.map(([h, t, on]) => {
+    const n = h ? newInSkill(h.slice(6)) : 0;
+    return `<a href="#/${h}" class="${on ? 'on' : ''}">${esc(t)}${n ? ' <span class="newdot">' + n + '</span>' : ''}</a>`;
+  }).join('');
+  $('#nav').hidden = false;
+  const on = $('#navInner a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+/* student writing box + per-coach replies */
+function answer(sec, fid, ph, opts = {}) {
+  const k = key('a', sec, fid), v = Store.get(k, ''), rk = key('c', 're', sec, fid), has = hasCoachNotes(rk);
+  let h = '';
+  if (!isAdmin()) {
+    h += `<textarea data-k="${esc(k)}" rows="${opts.rows || 3}" maxlength="6000" placeholder="${esc(ph || 'Type here')}" aria-label="${esc(opts.label || ph || '')}">${esc(v)}</textarea>`;
+    if (has) h += coachBlock(rk);
+  } else {
+    h += v ? `<div class="said stu"><span class="who">${esc(firstName())} wrote${newDot(k)}</span>${esc(v)}</div>` : `<div class="empty">No answer yet.</div>`;
+    if (v || has) h += `<div class="reply"><span class="who">Replies (${esc(firstName())} sees them with your name)</span>${coachBlock(rk, 'Comment, nudge, or ask a follow-up…')}</div>`;
+  }
+  return h;
+}
+
+function home() {
+  let h = '';
+  if (isAdmin()) h += dashboard(false);
+  const n = newKeys('c.').length;
+  if (!isAdmin() && n) h += `<div class="banner"><div class="grow"><b>Your coach replied or added something</b> (${n}). Look for the orange <span class="newdot">New</span> tags.</div><button class="btn coachbtn sm" data-act="seen">Got it</button></div>`;
+  h += `<section><div class="card"><h2 style="font-size:23px;margin-bottom:8px">The skills that keep a job</h2>
+    <p style="margin:0 0 8px">Every job has <b>hard skills</b>: the specific tasks of that job. If you’re a line cook at a burger place, the hard skill is making burgers.</p>
+    <p style="margin:0 0 8px">Then there are <b>soft skills</b>: taking a customer’s order without offending them, teaming up with coworkers on a big order, talking to your supervisor, understanding your paycheck. These are what decide whether you <i>keep</i> a job, more than the burgers do. Someone who makes pretty-okay burgers but is a great employee in every other way keeps the job, and the one who’s great at both gets the raises and promotions.</p>
+    <p style="margin:0">Here are the 12 soft skills. For each one: read the big idea, try a quick check, rewrite something that went wrong, and say honestly how solid it is for you right now. There are no grades.</p>`;
+  if (isAdmin()) h += `<div class="reply" style="margin-top:12px"><span class="who">Welcome message for ${esc(firstName())} (shows here, with your name)</span>${coachBlock(key('c', 'welcome'), 'Optional: which skills to start with before next session')}</div>`;
+  else if (hasCoachNotes(key('c', 'welcome'))) h += `<div style="margin-top:10px"><b class="small muted">From your coach</b>${coachBlock(key('c', 'welcome'))}</div>`;
+  h += `</div></section><section><h2 style="font-size:24px;margin-bottom:10px">The 12 skills</h2><div class="grid">`;
+  SKILLS.forEach(s => {
+    const p = progress(s.id), self = Store.get(key('a', s.id, 'self'), ''), rate = Store.get(key('c', 'rate', s.id), ''), nn = newInSkill(s.id);
+    h += `<a class="skill" href="#/skill/${s.id}"><div class="hd"><span class="n">${s.n}</span><h3>${esc(s.name)}</h3></div>
+      <div class="q">${esc(s.q)}</div><div class="tags"><span class="st ${p.state}">${stateLabel[p.state]}${p.state === 'prog' ? ' · ' + p.filled + '/' + p.total : ''}</span>
+      ${self ? `<span class="st">Self: ${esc(selfLabel(self))}</span>` : ''}${rate === 'focus' ? '<span class="tag coach">Coach: focus here</span>' : ''}${isAdmin() && rate && rate !== 'focus' ? `<span class="tag coach">Coach: ${esc((COACH_RATE.find(x => x.id === rate) || {}).label)}</span>` : ''}${nn ? `<span class="newdot">${nn} new</span>` : ''}</div></a>`;
+  });
+  return h + `</div></section>` + coachQuestions();
+}
+
+function skillView(s) {
+  const i = SKILLS.indexOf(s), prev = SKILLS[i - 1], next = SKILLS[i + 1];
+  const rk = key('c', 'rate', s.id), rate = Store.get(rk, '');
+  let h = `<div class="sechead"><div class="kicker">Skill ${s.n} of 12 · ${esc(s.name)}</div><h2>${esc(s.title)}</h2><div class="q">${esc(s.q)}</div>
+    ${rate === 'focus' && !isAdmin() ? `<div style="margin-top:8px"><span class="tag coach">Your coach suggests focusing here${newDot(rk)}</span></div>` : ''}</div>`;
+  if (isAdmin()) {
+    h += `<div class="card" style="border-color:#cdb6ea"><b class="small" style="color:var(--coach)">Your read on ${esc(firstName())} for this skill</b>
+      <div class="toggles">${COACH_RATE.map(o => `<button class="tbtn ${rate === o.id ? 'on' : ''}" data-act="rate" data-s="${s.id}" data-v="${o.id}" aria-pressed="${rate === o.id}">${esc(o.label)}</button>`).join('')}</div>
+      <p class="muted small" style="margin:4px 0 0">${esc(firstName())} only sees “Focus area” (as “your coach suggests focusing here”). The others are for you and the Deep Dive later.</p>
+      <div class="reply"><span class="who">Note at the top of this skill (${esc(firstName())} sees it, with your name)</span>${coachBlock(key('c', 'note', s.id), 'Optional: why this one matters for them, what to watch for…')}</div></div>`;
+  } else if (hasCoachNotes(key('c', 'note', s.id))) {
+    h += `<div style="margin-bottom:14px">${coachBlock(key('c', 'note', s.id))}</div>`;
+  }
+  h += `<div class="card step"><div class="lbl">The big idea</div>${s.idea.map(p => `<p style="margin:0 0 10px">${esc(p)}</p>`).join('')}</div>
+    <div class="card step aha"><div class="lbl">Aha</div><h3 style="font-size:19px;margin-bottom:6px">${esc(s.aha.title)}</h3><p style="margin:0">${esc(s.aha.text)}</p></div>
+    <div class="card step"><div class="lbl">What it looks like</div><ul class="looks">${s.looks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="card step"><div class="lbl">Quick check</div>${s.check.type === 'sort' ? sortWidget(s) : mcqWidget(s)}</div>`;
+  if (s.pick) h += `<div class="card step"><div class="lbl">${esc(s.pick.title)}</div><p style="margin:0 0 6px">${esc(s.pick.prompt)}</p>${pickWidget(s)}</div>`;
+  h += `<div class="card step"><div class="lbl">Rewrite it</div>${rewriteWidget(s)}</div>
+    <div class="card step"><div class="lbl">Check in</div><label class="prompt" style="margin-top:0">Right now, how solid is this skill for you?<span class="hint">Not a grade. It helps you and your coach decide where to spend time.</span></label>${selfWidget(s)}
+    <label class="prompt">Where would this be hardest for you? Or when have you seen it matter?<span class="hint">At a job, school, a team, home. A sentence or two is plenty.</span></label>${answer(s.id, 'where', 'Your thoughts', { rows: 3 })}</div>
+    <div class="pager">${prev ? `<a class="btn ghost" href="#/skill/${prev.id}">← ${prev.n}. ${esc(prev.name)}</a>` : '<a class="btn ghost" href="#/">← All 12</a>'}
+    ${next ? `<a class="btn" href="#/skill/${next.id}">${next.n}. ${esc(next.name)} →</a>` : '<a class="btn" href="#/">Back to all 12</a>'}</div>`;
+  return h;
+}
+
+function resultLine(ok, why) { return `<div class="result ${ok ? 'ok' : 'no'}"><b>${ok ? 'Yes.' : 'Not quite.'}</b> ${esc(why)}</div>`; }
+
+function sortWidget(s) {
+  const c = s.check;
+  let h = `<h3 style="font-size:18px;margin-bottom:4px">${esc(c.title)}</h3><p class="muted" style="margin:0 0 8px">${esc(c.setting)}</p>`;
+  c.items.forEach(it => {
+    const k = key('a', s.id, 'chk', it.id), v = Store.get(k, '');
+    h += `<div class="item"><div style="font-weight:700">${esc(it.text)}${isAdmin() ? newDot(k) : ''}</div><div class="toggles">${c.buckets.map(b => {
+      const cls = v ? (b.id === it.answer ? 'right' : b.id === v ? 'wrong' : '') : '';
+      return `<button class="tbtn ${cls} ${v === b.id ? 'on' : ''}" data-act="chk" data-k="${esc(k)}" data-v="${esc(b.id)}" ${v || isAdmin() ? 'disabled' : ''}>${esc(b.label)}</button>`;
+    }).join('')}</div>${v ? resultLine(v === it.answer, it.why) : isAdmin() ? '<div class="empty">Not answered yet.</div>' : ''}</div>`;
+  });
+  return h;
+}
+function mcqWidget(s) {
+  let h = '';
+  s.check.questions.forEach((q, qi) => {
+    const k = key('a', s.id, 'chk', q.id), v = Store.get(k, '');
+    h += `<div class="item"><div style="font-weight:700;margin-bottom:6px">${qi + 1}. ${esc(q.text)}${isAdmin() ? newDot(k) : ''}</div>`;
+    q.options.forEach(o => {
+      const cls = v ? (o.id === q.answer ? 'right' : o.id === v ? 'wrong' : '') : '';
+      h += `<button class="radio ${cls} ${v === o.id ? 'on' : ''}" data-act="chk" data-k="${esc(k)}" data-v="${esc(o.id)}" ${v || isAdmin() ? 'disabled' : ''}><span class="dot"></span><span>${esc(o.text)}</span></button>`;
+    });
+    h += (v ? resultLine(v === q.answer, q.why) : isAdmin() ? '<div class="empty">Not answered yet.</div>' : '') + `</div>`;
+  });
+  return h;
+}
+function rewriteWidget(s) {
+  const rw = s.rewrite, k = key('a', s.id, 'rw'), sk = key('a', s.id, 'rwShown'), shown = Store.get(sk, null), v = Store.get(k, '');
+  let h = `<p style="margin:0 0 6px">${esc(rw.setup)}</p><div class="badline"><span class="small muted">What happened:</span> ${esc(rw.bad)}</div>
+    <label class="prompt">${esc(rw.prompt)}</label>${answer(s.id, 'rw', 'Your version', { rows: 3, label: rw.prompt })}`;
+  if (shown || isAdmin()) {
+    h += `<div class="model"><span class="who">One good way to say it</span>${esc(rw.model)}</div>`;
+    if (isAdmin()) h += shown ? `<div class="flag">${shown.wrote ? 'Wrote their version, then compared' : 'Looked at the example before writing'}</div>` : `<div class="flag">Hasn’t compared with the example yet</div>`;
+    else h += `<p class="muted small" style="margin:6px 0 0">Yours doesn’t have to match. Did it do the same job?</p>`;
+  } else {
+    h += `<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="showmodel" data-s="${s.id}">${v ? 'Compare with an example' : 'Show me an example'}</button></div>`;
+  }
+  return h;
+}
+function pickWidget(s) {
+  const k = key('a', s.id, 'helps'), cur = Store.get(k, []) || [];
+  const dis = isAdmin() ? 'disabled' : '';
+  return `<div class="toggles">${s.pick.options.map(o => `<button class="tbtn ${cur.includes(o.id) ? 'on' : ''}" data-act="pick" data-k="${esc(k)}" data-v="${esc(o.id)}" aria-pressed="${cur.includes(o.id)}" ${dis}>${esc(o.label)}</button>`).join('')}</div>
+    <label class="prompt">Anything else that helps you?</label>${answer(s.id, 'helpsOther', 'Something not on the list', { rows: 2 })}`;
+}
+function selfWidget(s) {
+  const k = key('a', s.id, 'self'), cur = Store.get(k, '');
+  return `<div class="scale" role="group">${SELF.map(c => `<button class="sbtn ${cur === c.id ? 'on' : ''}" data-act="self" data-s="${s.id}" data-v="${c.id}" aria-pressed="${cur === c.id}" ${isAdmin() ? 'disabled' : ''}>${esc(c.label)}</button>`).join('')}</div>${isAdmin() ? newDot(k) : ''}`;
+}
+
+function coachList(prefix) {
+  const p = key('c', prefix) + '.';
+  return Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && Store.data[k] && Store.data[k].text)
+    .map(k => ({ id: k.slice(p.length), k, text: Store.data[k].text, at: Store.data[k].at || '' })).sort((a, b) => (a.at > b.at ? 1 : -1));
+}
+function delBtn(act, id) { return `<button class="btn danger sm" data-act="${act}" data-id="${esc(id)}">${armed[act + id] ? 'Tap again to remove' : 'Remove'}</button>`; }
+function coachQuestions() {
+  const qs = coachList('q');
+  if (!qs.length && !isAdmin()) return '';
+  let h = `<section><div class="card"><h3>Questions from Coach</h3>`;
+  if (!qs.length) h += `<div class="empty">No questions yet. Questions you add here appear on ${esc(firstName())}'s home page.</div>`;
+  qs.forEach(q => {
+    const ak = key('a', 'cq', q.id), av = Store.get(ak, '');
+    h += `<div class="item"><div style="font-weight:700">${esc(q.text)}${newDot(q.k)}</div>${!isAdmin() ? `<div class="small muted">from ${esc(byName(q.k))}</div>` : ''}`;
+    if (isAdmin()) h += (av ? `<div class="said stu"><span class="who">${esc(firstName())} wrote${newDot(ak)}</span>${esc(av)}</div>` : '<div class="empty">No answer yet.</div>') + `<div class="row" style="margin-top:8px"><span class="meta grow">Asked by ${esc(byName(q.k))} · ${esc(fmtTime(q.at))}</span>${delBtn('delq', q.id)}</div>`;
+    else h += `<textarea data-k="${esc(ak)}" rows="2" maxlength="6000" placeholder="Your answer">${esc(av)}</textarea>`;
+    h += `</div>`;
+  });
+  if (isAdmin()) h += `<label class="q" for="dq">Ask ${esc(firstName())} something</label><div class="row"><input class="grow" type="text" id="dq" data-draft="q" maxlength="400" value="${esc(drafts.q || '')}" placeholder="e.g. Which of the 12 do you think your last job needed most?"><button class="btn coachbtn" data-act="addq">Add question</button></div>`;
+  return h + `</div></section>`;
+}
+
+/* ---------- coach dashboard ---------- */
+function short(s, n = 110) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function describe(k) {
+  const pre = 's.' + S + '.';
+  if (k.indexOf(pre) !== 0) return null;
+  const p = k.slice(pre.length).split('.'), v = Store.get(k, null);
+  if (v == null) return null;
+  const sk = skillById(p[1]);
+  const link = sk ? `<a href="#/skill/${sk.id}">${sk.n}. ${esc(sk.name)}</a>` : '';
+  if (p[0] === 'a') {
+    if (p[1] === 'cq') { const q = Store.get(key('c', 'q', p[2]), null); return { side: firstName(), what: `Answered “${esc(short(q && q.text, 60))}”: “${esc(short(v))}”` }; }
+    if (!sk) return null;
+    if (p[2] === 'chk') {
+      const c = sk.check, ans = c.type === 'mcq' ? (c.questions.find(q => q.id === p[3]) || {}).answer : (c.items.find(i => i.id === p[3]) || {}).answer;
+      return { side: firstName(), what: `${link}: quick check ${v === ans ? '<b>right</b>' : '<b>missed one</b>'}` };
+    }
+    if (p[2] === 'self') return { side: firstName(), what: `${link}: self-check <b>${esc(selfLabel(v))}</b>` };
+    if (p[2] === 'rw') return { side: firstName(), what: `${link} · rewrite: “${esc(short(v))}”` };
+    if (p[2] === 'rwShown') return { side: firstName(), what: `${link}: ${v.wrote ? 'compared with the example' : 'looked at the example before writing'}` };
+    if (p[2] === 'where') return { side: firstName(), what: `${link} · where it’s hardest: “${esc(short(v))}”` };
+    if (p[2] === 'helps') return { side: firstName(), what: `${link}: what helps → ${esc(v.map(id => ((sk.pick.options.find(o => o.id === id) || {}).label || id)).join(', '))}` };
+    if (p[2] === 'helpsOther') return { side: firstName(), what: `${link} · also helps: “${esc(short(v))}”` };
+    return null;
+  }
+  if (p[0] === 'c') {
+    if (p[1] === 're') { const s2 = skillById(p[2]); return { side: byName(k), what: `Replied${s2 ? ' on ' + s2.n + '. ' + esc(s2.name) : ''}: “${esc(short(v))}”` }; }
+    if (p[1] === 'q') return { side: byName(k), what: `Asked: “${esc(short(v.text))}”` };
+    if (p[1] === 'rate' && sk) return { side: byName(k), what: `Rated ${sk.n}. ${esc(sk.name)}: ${esc((COACH_RATE.find(x => x.id === v) || {}).label || v)}` };
+    if (p[1] === 'note' && sk) return { side: byName(k), what: `Note on ${sk.n}. ${esc(sk.name)}` };
+    if (p[1] === 'welcome') return { side: byName(k), what: 'Updated the welcome message' };
+  }
+  return null;
+}
+function dashboard(noStudents) {
+  const list = students();
+  let h = `<section><div class="card dash"><h2>Coach dashboard</h2><div class="muted small">Signed in as ${esc(me().name)} · ${esc(ROLE_LABEL[Store.role] || 'Coach')}</div>`;
+  if (list.length) h += studentPicker(list);
+  else h += `<p>No students have Workplace Readiness turned on yet. Turn it on for a student on the <a href="${esc(siteBase())}">Home page</a>.</p>`;
+  if (!noStudents && S) {
+    const feed = Object.keys(Store.meta).filter(k => k.indexOf('s.' + S + '.') === 0 && Store.meta[k])
+      .sort((a, b) => (Store.meta[b][0] > Store.meta[a][0] ? 1 : -1)).slice(0, 40)
+      .map(k => ({ k, d: describe(k), at: Store.meta[k][0] })).filter(x => x.d);
+    const n = newKeys('a.').length, focus = focusSuggestions();
+    h += `<div class="grid2" style="margin-top:14px"><div><h3 style="font-size:18px">Recent activity ${n ? `<span class="newdot">${n} new</span>` : ''}</h3>
+      <ul class="feed">${feed.length ? feed.map(x => `<li><span class="when">${esc(fmtTime(x.at))} · ${esc(x.d.side)}</span>${isNew(x.k) ? '<span class="newdot">New</span>' : ''}<br>${x.d.what}</li>`).join('') : '<li class="muted">Nothing yet.</li>'}</ul>
+      ${n ? `<button class="btn coachbtn ghost sm" data-act="seen" style="margin-top:8px">Mark all as seen</button>` : ''}</div>
+      <div><h3 style="font-size:18px">Snapshot</h3>${snapshot()}
+      <h3 style="font-size:16px;margin-top:12px">Possible focus areas</h3><p class="small muted" style="margin:2px 0 6px">From ${esc(firstName())}’s self-checks, missed quick checks, and your “Focus area” ratings.</p>
+      ${focus.length ? focus.map(s => `<span class="pill focus">${s.n}. ${esc(s.name)}</span>`).join('') : '<span class="muted small">None yet.</span>'}</div></div>
+      <div class="row" style="margin-top:14px"><button class="btn coachbtn" data-act="copy">Copy summary for session notes</button>
+      <span class="muted small grow">Plain text, with what ${esc(firstName())} wrote kept separate from coach replies.</span></div>${privateNotes()}`;
+  }
+  return h + manageStudents(list) + `</div></section>`;
+}
+function snapshot() {
+  return `<table class="snap"><tr><th>Skill</th><th>Check</th><th>Self</th><th>Coach</th></tr>${SKILLS.map(s => {
+    const c = checkScore(s.id), self = Store.get(key('a', s.id, 'self'), ''), rate = Store.get(key('c', 'rate', s.id), '');
+    return `<tr><td><a href="#/skill/${s.id}">${s.n}. ${esc(s.name)}</a></td>
+      <td>${c.answered ? `<span class="st ${c.right === c.answered ? 'done' : 'prog'}">${c.right}/${c.total}</span>` : '<span class="muted">—</span>'}</td>
+      <td>${self ? esc(selfLabel(self)) : '<span class="muted">—</span>'}</td><td>${rate ? esc((COACH_RATE.find(x => x.id === rate) || {}).label) : '<span class="muted">—</span>'}</td></tr>`;
+  }).join('')}</table>`;
+}
+function summaryText() {
+  const fn = firstName(), L = [], g = (...p) => Store.get(key(...p), '');
+  L.push(`Workplace Readiness: ${fn}`, `Summary as of ${new Date().toLocaleString()}`, '');
+  SKILLS.forEach(s => {
+    const p = progress(s.id), c = checkScore(s.id), self = g('a', s.id, 'self'), rate = g('c', 'rate', s.id);
+    if (p.state === 'none' && !rate) { L.push(`${s.n}. ${s.name}: not started`, ''); return; }
+    L.push(`${s.n}. ${s.name.toUpperCase()}`);
+    L.push(`   Quick check: ${c.answered ? c.right + ' of ' + c.total + ' right' + (c.answered < c.total ? ' (' + c.answered + ' answered)' : '') : 'not done'} · Self-check: ${self ? selfLabel(self) : '-'} · Coach: ${rate ? (COACH_RATE.find(x => x.id === rate) || {}).label : '-'}`);
+    L.push(`   ${fn.toUpperCase()} WROTE:`);
+    if (g('a', s.id, 'rw')) L.push(`   - Rewrite: ${g('a', s.id, 'rw').replace(/\n+/g, ' / ')}`);
+    if (g('a', s.id, 'where')) L.push(`   - Where it’s hardest / where it mattered: ${g('a', s.id, 'where').replace(/\n+/g, ' / ')}`);
+    if (s.pick && (Store.get(key('a', s.id, 'helps'), []) || []).length) L.push(`   - What helps: ${(Store.get(key('a', s.id, 'helps'), []) || []).map(id => (s.pick.options.find(o => o.id === id) || {}).label || id).join(', ')}${g('a', s.id, 'helpsOther') ? '; ' + g('a', s.id, 'helpsOther') : ''}`);
+    const notes = notesFor(key('c', 'note', s.id)), reps = [];
+    ['rw', 'where', 'helpsOther'].forEach(f => notesFor(key('c', 're', s.id, f)).forEach(n => reps.push({ f, n })));
+    if (notes.length || reps.length) {
+      L.push('   COACHES:');
+      notes.forEach(n => L.push(`   - Note (${n.name}): ${n.text.replace(/\n+/g, ' / ')}`));
+      reps.forEach(r => L.push(`   - ${r.n.name}, reply: ${r.n.text.replace(/\n+/g, ' / ')}`));
+    }
+    L.push('');
+  });
+  const focus = focusSuggestions();
+  L.push(`Possible focus areas: ${focus.length ? focus.map(s => s.name).join('; ') : '-'}`);
+  const qs = coachList('q');
+  if (qs.length) { L.push('', "Coach's questions:"); qs.forEach(q => L.push(`  Q: ${q.text}`, `  A: ${g('a', 'cq', q.id) || '-'}`)); }
+  return L.join('\n');
+}
+
+/* ========================= events ========================= */
+function autosize(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 700) + 'px'; }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+$('#app').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.k) { Store.set(t.dataset.k, t.value.trim() ? t.value : ''); if (t.tagName === 'TEXTAREA') autosize(t); }
+  else if (t.dataset.draft) drafts[t.dataset.draft] = t.value;
+});
+$('#app').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.act === 'pickstudent') { LS.set('sel', t.value); t.blur(); render(); window.scrollTo(0, 0); }
+  else if (t.dataset.draft) drafts[t.dataset.draft] = t.value;
+});
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || b.tagName === 'SELECT') return;
+  const fn = actions[b.dataset.act];
+  if (fn) { e.preventDefault(); fn(b); }
+});
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+function arm(act, id, doIt) {
+  const k = act + id;
+  if (armed[k]) { delete armed[k]; doIt(); render(); return; }
+  armed[k] = true; render();
+  setTimeout(() => { if (armed[k]) { delete armed[k]; render(); } }, 3500);
+}
+const actions = {
+  openset: () => openSettings(),
+  chk(b) { if (Store.get(b.dataset.k, '')) return; Store.set(b.dataset.k, b.dataset.v); render(); },
+  showmodel(b) { Store.set(key('a', b.dataset.s, 'rwShown'), { wrote: !!Store.get(key('a', b.dataset.s, 'rw'), ''), at: new Date().toISOString() }); render(); },
+  self(b) { const k = key('a', b.dataset.s, 'self'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
+  pick(b) { const k = b.dataset.k, cur = (Store.get(k, []) || []).slice(), i = cur.indexOf(b.dataset.v); if (i >= 0) cur.splice(i, 1); else cur.push(b.dataset.v); Store.set(k, cur); render(); },
+  rate(b) { const k = key('c', 'rate', b.dataset.s); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
+  seen() { markSeen(); render(); },
+  addq() { const t = (drafts.q || '').trim(); if (!t) return toast('Type a question first.'); Store.set(key('c', 'q', uid()), { text: t, at: new Date().toISOString() }); drafts.q = ''; render(); toast('Question added.'); },
+  delq(b) { arm('delq', b.dataset.id, () => Store.set(key('c', 'q', b.dataset.id), null)); },
+  async copy() {
+    const txt = summaryText();
+    try { await navigator.clipboard.writeText(txt); toast('Summary copied.'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('Summary copied.'); } catch (e2) { toast('Could not copy on this device.'); }
+      t.remove();
+    }
+  }
+};
+Object.assign(actions, staffActions);
+
+/* ========================= settings ========================= */
+function openSettings(msg, cls) {
+  $('#urlWrap').hidden = !!SCRIPT_URL;
+  $('#setUrl').value = LS.get('url', '');
+  $('#setPass').value = Cfg.pass();
+  $('#setWho').value = Cfg.who();
+  $('#setMsg').innerHTML = msg ? `<div class="msg ${cls || 'err'}">${esc(msg)}</div>` : '';
+  $('#settings').hidden = false;
+  setTimeout(() => (!Cfg.pass() ? $('#setPass') : $('#setWho')).focus(), 50);
+}
+function closeSettings() { $('#settings').hidden = true; }
+$('#settingsBtn').onclick = () => openSettings();
+$('#closeSet').onclick = closeSettings;
+$('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#settings').hidden) closeSettings(); });
+$('#showPass').onclick = () => { const p = $('#setPass'); p.type = p.type === 'password' ? 'text' : 'password'; $('#showPass').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
+$('#connectBtn').onclick = async () => {
+  const url = $('#setUrl').value.trim(), pass = $('#setPass').value.trim(), who = $('#setWho').value.trim();
+  if (!SCRIPT_URL) {
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(url)) return openSettings('That doesn’t look like an Apps Script web-app URL (it should end in /exec).');
+    LS.set('url', url);
+  }
+  if (!pass) return openSettings('Enter your passcode.');
+  if (!who) return openSettings('Enter your name so your coach knows who made each change.');
+  saveSignIn(pass, who); Sync.noaccess = false;
+  Store.load(); setStatus('loading'); render();
+  await Sync.pull();
+  if (Sync.state === 'noaccess') { closeSettings(); render(); return; }
+  if (Sync.state === 'auth') return openSettings('That passcode didn’t work. Check it and try again.');
+  if (Sync.state === 'offline') return openSettings('Couldn’t reach the server. Check the URL and your connection.');
+  closeSettings(); toast(isAdmin() ? 'Connected as ' + me().name + '.' : 'Connected. Welcome!'); render();
+};
+$('#forgetBtn').onclick = () => {
+  if (Object.keys(Store.pending).length && !$('#forgetBtn').dataset.armed) {
+    $('#forgetBtn').dataset.armed = '1'; $('#forgetBtn').textContent = 'Unsaved changes. Tap again';
+    return;
+  }
+  LS.del('cache.' + cacheId()); clearSignIn(); Sync.noaccess = false; delete $('#forgetBtn').dataset.armed; $('#forgetBtn').textContent = 'Sign out on this device';
+  Store.load(); Store.role = null; setStatus('nocfg'); closeSettings(); render();
+};
+$('#refreshBtn').onclick = () => { if (!Cfg.ok()) return openSettings(); setStatus('loading'); Sync.push().then(() => Sync.pull()); };
+
+/* ========================= start ========================= */
+Store.load();
+render();
+if (Cfg.ok()) {
+  setStatus(Store.role ? 'saving' : 'loading');
+  if (Object.keys(Store.pending).length) Sync.push().then(() => Sync.pull()); else Sync.pull();
+} else {
+  setStatus('nocfg');
+  openSettings();
+}
+setInterval(() => { if (!document.hidden && Cfg.ok()) Sync.pull(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Cfg.ok()) Sync.pull(); });
+window.addEventListener('focus', () => { if (Cfg.ok()) Sync.pull(); });
+window.addEventListener('online', () => { if (Cfg.ok()) { Object.keys(Store.pending).length ? Sync.push() : Sync.pull(); } });
+setInterval(() => { if (Sync.state === 'synced') setStatus('synced'); }, 60000);
+</script>
+</body>
+</html>

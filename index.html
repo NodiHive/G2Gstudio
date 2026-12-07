@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>G2G Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#fff; --ink:#1c2230; --muted:#596274; --line:#dfdad0;
+  --accent:#2a5d6e; --accent-soft:#e3eff2;
+  --well:#17704a; --well-bg:#e3f3ea;
+  --notwell:#9a3b1c; --notwell-bg:#fbebe4;
+  --coach:#673c9b; --coach-bg:#f1eaf8;
+  --new:#c2410c; --warn:#8f5400; --warn-bg:#fbefd9;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;font-family:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;min-height:60px;padding-top:6px;padding-bottom:6px}
+.brand{flex:1;min-width:0}
+.brand h1{font-size:19px}
+.brand .sub{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.status.err{color:#9b1c1c;border-color:#f0c4c4;background:#fdf1f1}
+.status.warn{color:var(--warn);border-color:#efd9b0;background:var(--warn-bg)}
+.iconbtn{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+
+.nav{position:sticky;top:61px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;gap:6px}
+.nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+main{padding:18px 0 90px}
+section{margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.card h3{font-size:20px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.lead{color:var(--muted);margin:0 0 14px}
+
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tbtn{min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-size:15px}
+.tbtn.on{border-color:var(--coach);background:var(--coach-bg);color:var(--coach);font-weight:700}
+.tbtn.on::before{content:"✓ "}
+.coachbox{background:var(--coach-bg);border:1px solid #ddcdef;border-radius:10px;padding:10px 12px;margin-top:10px}
+/* home grid */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.skill{display:block;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px;min-height:44px}
+.skill:hover{border-color:var(--accent)}
+.skill .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;align-items:center;justify-content:center;margin-right:8px;flex:none}
+.skill .hd{display:flex;align-items:center}
+.skill h3{font-size:18px}
+.skill .q{color:var(--muted);margin:6px 0 8px;font-size:15px}
+.skill .tags{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:#efece5;color:var(--muted)}
+.st.prog{background:var(--warn-bg);color:var(--warn)}
+.st.done{background:var(--well-bg);color:var(--well)}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.tag.coach{background:var(--coach-bg);color:var(--coach)}
+.newdot{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--new);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+
+/* section view */
+.sechead{margin:4px 0 14px}
+.sechead .kicker{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.sechead h2{font-size:27px;margin-top:2px}
+.sechead .q{font-size:18px;color:var(--muted);margin-top:4px}
+.step{position:relative}
+.step > .lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:4px}
+.move{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:16px}
+.story{font-size:17px}
+.prompt{font-weight:700;margin:12px 0 6px;display:block}
+.prompt .hint{font-weight:400;color:var(--muted);display:block;font-size:15px}
+textarea,input[type=text],input[type=password],input[type=url],input[type=date],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;min-height:72px;line-height:1.45}
+textarea:focus,input:focus,select:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.pane{border-radius:12px;padding:12px;border:1.5px solid var(--line)}
+.pane.well{border-color:#b9dcc8;background:#f6fbf8}
+.pane.notwell{border-color:#efc9b8;background:#fdf7f4}
+.pane h4{font-size:16px;margin-bottom:6px}
+.pane.well h4{color:var(--well)}
+.pane.notwell h4{color:var(--notwell)}
+.locked{text-align:center;border:2px dashed var(--line);border-radius:12px;padding:18px 14px;margin-top:14px;background:#faf9f6}
+.said{border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;word-wrap:break-word}
+.said .who{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.said.stu{background:#f3f7fb;border:1px solid #d6e3ef}
+.said.stu .who{color:var(--accent)}
+.said.coach{background:var(--coach-bg);border:1px solid #ddcdef}
+.said.coach .who{color:var(--coach)}
+.reply{background:var(--coach-bg);border:1px solid #ddcdef;border-radius:10px;padding:8px 10px;margin-top:8px}
+.reply .who{display:block;font-size:13px;font-weight:700;color:var(--coach);margin-bottom:4px}
+.reply textarea{min-height:52px;background:#fff}
+.empty{color:var(--muted);font-style:italic;font-size:15px;margin-top:6px}
+.flag{display:inline-block;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:2px 8px;margin-top:6px}
+.private{font-size:14px;color:var(--muted);margin:0 0 6px}
+.safety{background:var(--warn-bg);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media (min-width:640px){.scale{grid-template-columns:repeat(4,1fr)}}
+.sbtn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px}
+.sbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.sbtn.on::before{content:"✓ "}
+.sbtn:disabled{cursor:default}
+.sbtn:disabled:not(.on){opacity:.55}
+
+.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;padding:0 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.coachbtn{background:var(--coach);border-color:var(--coach)}
+.btn.coachbtn.ghost{background:#fff;color:var(--coach)}
+.btn.danger{background:#fff;color:#9b1c1c;border-color:#e6b9b9}
+.btn.sm{padding:0 12px;font-weight:400;font-size:15px}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 6px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > .grow{flex:1;min-width:180px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+
+.banner{background:var(--coach-bg);border:1.5px solid #cdb6ea;border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.banner .grow{flex:1;min-width:200px}
+
+.dash{border:2px solid #cdb6ea;background:#fcfaff}
+.dash h2{font-size:22px;color:var(--coach)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed .when{color:var(--muted);font-size:13px}
+.feed a{color:inherit}
+table.snap{width:100%;border-collapse:collapse;font-size:15px}
+table.snap td,table.snap th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.snap th{font-size:13px;color:var(--muted);font-weight:700}
+details.box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;margin-top:12px}
+details.box > summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+details.box > summary::-webkit-details-marker{display:none}
+details.box > summary::before{content:"▸";margin-right:8px;color:var(--muted)}
+details.box[open] > summary::before{content:"▾"}
+details.box > div{padding-bottom:14px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.item .meta{font-size:13px;color:var(--muted)}
+.radio{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;width:100%;text-align:left}
+.radio.on{border-color:var(--accent);background:var(--accent-soft)}
+.radio .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.radio.on .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.radio:disabled{cursor:default}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#f3f1eb;padding:2px 6px;border-radius:6px}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(20,24,34,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .panel{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media (min-width:600px){.sheet{align-items:center}.sheet .panel{border-radius:18px}}
+.panel h2{font-size:22px;margin-bottom:6px}
+label.q{display:block;font-weight:700;margin:12px 0 6px}
+.msg{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.err{background:#fdf1f1;color:#9b1c1c}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:90vw}
+.toast[hidden]{display:none}
+
+.skill.area{padding:18px}
+.skill.area .n{background:var(--accent-soft);font-size:18px}
+.skill.area h3{font-size:20px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>G2G Studio</h1>
+      <div class="sub" id="sub">Gap2Gain coaching</div>
+    </div>
+    <span class="status" id="status" role="status" aria-live="polite">Not connected</span>
+    <button class="iconbtn" id="refreshBtn" title="Refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<main><div class="wrap" id="app"></div></main>
+
+<div class="sheet" id="settings" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <h2 id="setTitle">Settings</h2>
+    <p class="muted small" style="margin-top:0">You only do this once on each device, and it works in every G2G Studio area. Your passcode stays on this device and is never part of the web page.</p>
+    <div id="setMsg"></div>
+    <div id="urlWrap">
+      <label class="q" for="setUrl">Script URL</label>
+      <input type="url" id="setUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    </div>
+    <label class="q" for="setPass">Passcode</label>
+    <div class="row">
+      <input class="grow" type="password" id="setPass" autocomplete="current-password">
+      <button class="btn ghost sm" type="button" id="showPass">Show</button>
+    </div>
+    <label class="q" for="setWho">Your name</label>
+    <input type="text" id="setWho" maxlength="60" autocomplete="name" placeholder="First name">
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="connectBtn">Connect</button>
+      <button class="btn ghost" id="closeSet">Close</button>
+      <span style="flex:1"></span>
+      <button class="btn danger sm" id="forgetBtn">Sign out on this device</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================================
+   ACCOUNTS URL — paste the G2G Accounts Apps Script /exec URL between the
+   quotes. (This is the Accounts script, not one of the area scripts.)
+   If left blank, each device asks for it in Settings.
+   ========================================================================= */
+const SCRIPT_URL = "";
+
+/* ========================= storage helpers ========================= */
+const APP = 'g2g';  // shared sign-in keys live here  // localStorage namespace; must differ from other tools on the same site
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(APP + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(APP + '.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(APP + '.' + k); } catch (e) {} }
+};
+const Cfg = {
+  url() { return (SCRIPT_URL || LS.get('url', '') || '').trim(); },
+  pass() { return LS.get('pass', ''); },
+  who() { return LS.get('who', ''); },
+  ok() { return !!(this.url() && this.pass()); }
+};
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function cacheId() { return hash(Cfg.url() + '|' + Cfg.pass()); }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fmtTime = iso => { try { const d = new Date(iso); return d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+
+/* ========================= Store ========================= */
+const Store = {
+  data: {}, meta: {}, pending: {}, ver: {}, role: null, sid: null, me: null, stu: null,
+  load() {
+    const c = LS.get('cache.' + cacheId(), null) || {};
+    this.data = c.data || {}; this.meta = c.meta || {}; this.pending = c.pending || {};
+    this.role = c.role || null; this.sid = c.sid || null; this.me = c.me || null; this.stu = c.stu || null; this.ver = {};
+  },
+  save() { LS.set('cache.' + cacheId(), { data: this.data, meta: this.meta, pending: this.pending, role: this.role, sid: this.sid, me: this.me, stu: this.stu }); },
+  get(k, d) { return Object.prototype.hasOwnProperty.call(this.data, k) ? this.data[k] : d; },
+  set(k, v) {
+    const empty = v === null || v === undefined || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length) || v === false;
+    if (empty) delete this.data[k]; else this.data[k] = v;
+    this.meta[k] = [new Date().toISOString(), Cfg.who()];
+    this.pending[k] = true;
+    this.ver[k] = (this.ver[k] || 0) + 1;
+    this.save();
+    Sync.schedule();
+  },
+  merge(items, meta) {
+    const nd = Object.assign({}, items || {}), nm = Object.assign({}, meta || {});
+    for (const k in this.pending) {           // unsent local changes win
+      if (k in this.data) nd[k] = this.data[k]; else delete nd[k];
+      if (this.meta[k]) nm[k] = this.meta[k];
+    }
+    this.data = nd; this.meta = nm; this.save();
+  }
+};
+
+/* ========================= Sync ========================= */
+const Sync = {
+  t: null, rt: null, inflight: false, again: false, retry: 0, gen: 0, state: 'idle', last: null,
+  schedule(ms) {
+    clearTimeout(this.t);
+    this.t = setTimeout(() => this.push(), ms == null ? 700 : ms);
+    if (this.state !== 'auth') setStatus('saving');
+  },
+  async push() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) { this.again = true; return; }
+    const keys = Object.keys(Store.pending);
+    if (!keys.length) { setStatus('synced'); return; }
+    const sent = {};
+    const items = keys.map(k => { sent[k] = Store.ver[k] || 0; return { k, v: k in Store.data ? Store.data[k] : null }; });
+    this.inflight = true; setStatus('saving');
+    let ok = false;
+    try {
+      const res = await fetch(Cfg.url(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pass: Cfg.pass(), who: Cfg.who(), items }) });
+      const j = await res.json();
+      if (!j.ok) {
+        if (j.error === 'auth') { this.inflight = false; setStatus('auth'); return; }
+        throw new Error(j.error || 'error');
+      }
+      keys.forEach(k => { if ((Store.ver[k] || 0) === sent[k]) delete Store.pending[k]; });
+      (j.rejected || []).forEach(k => delete Store.pending[k]);
+      if (this.watch && this.watch.keys.some(k => keys.includes(k))) {
+        if ((j.rejected || []).some(k => this.watch.keys.includes(k))) toast(this.watch.msg);
+        this.watch = null;
+      }
+      this.gen++;
+      applyServer(j);
+      this.retry = 0; ok = true;
+    } catch (e) {
+      this.fail();
+    } finally {
+      this.inflight = false;
+    }
+    if (ok) {
+      if (this.again || Object.keys(Store.pending).length) { this.again = false; this.schedule(300); }
+      else setStatus('synced');
+    }
+  },
+  fail() {
+    setStatus('offline');
+    clearTimeout(this.rt);
+    const wait = Math.min(60000, 4000 * Math.pow(2, this.retry++));
+    this.rt = setTimeout(() => { Object.keys(Store.pending).length ? this.push() : this.pull(); }, wait);
+  },
+  async pull() {
+    if (!Cfg.ok()) { setStatus('nocfg'); return; }
+    if (this.inflight) return;
+    const g = this.gen;
+    try {
+      const u = Cfg.url() + (Cfg.url().includes('?') ? '&' : '?') + 'pass=' + encodeURIComponent(Cfg.pass()) + '&t=' + Date.now();
+      const j = await (await fetch(u)).json();
+      if (!j.ok) { if (j.error === 'auth') { setStatus('auth'); if ($('#settings').hidden) openSettings('That passcode didn’t work. Check it and try again.'); return; } throw new Error(j.error); }
+      if (g !== this.gen || this.inflight) return;   // a save finished meanwhile; its reply is newer
+      applyServer(j);
+      this.retry = 0;
+      if (Object.keys(Store.pending).length) this.schedule(100); else setStatus('synced');
+    } catch (e) {
+      this.fail();
+    }
+  }
+};
+
+function applyServer(j) {
+  const wasRole = Store.role;
+  Store.role = j.role || null; Store.sid = j.sid || null; Store.me = j.me || null; Store.stu = j.student || null;
+  Store.merge(j.items, j.meta);
+  Sync.last = new Date();
+  if (wasRole !== Store.role) needsFull = true;
+  requestRender();
+}
+
+function setStatus(s) {
+  Sync.state = s;
+  const el = $('#status');
+  el.className = 'status';
+  if (s === 'synced') el.textContent = 'Synced ' + (Sync.last || new Date()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  else if (s === 'saving') el.textContent = 'Saving…';
+  else if (s === 'offline') { el.textContent = 'Offline: will retry'; el.classList.add('warn'); }
+  else if (s === 'auth') { el.textContent = 'Wrong passcode'; el.classList.add('err'); }
+  else if (s === 'loading') el.textContent = 'Connecting…';
+  else el.textContent = 'Not connected';
+}
+
+/* ========================= roles & coaches (shared by all tools) ========================= */
+const isAdmin = () => !!Store.role && Store.role !== 'student';            // any staff member
+const isLeader = () => ['owner', 'managing', 'admin'].includes(Store.role);
+const isOwner = () => Store.role === 'owner' || Store.role === 'admin';
+const me = () => Store.me || { id: 'brett', name: 'Coach', ownerId: 'brett', ownerName: 'Coach' };
+const ROLE_LABEL = { owner: 'Owner', admin: 'Owner', managing: 'Managing coach', coach: 'Coach' };
+
+function coaches() {             // coaches this person can see: {id: {name, role, code}}
+  const out = {};
+  const m = me();
+  out[m.ownerId] = { name: m.ownerName, role: 'owner', code: '' };
+  Object.keys(Store.data).filter(k => k.indexOf('admin.co.') === 0).forEach(k => {
+    const v = Store.data[k] || {};
+    out[k.slice(9)] = { name: v.name || k.slice(9), role: v.role === 'managing' ? 'managing' : 'coach', code: v.code || '' };
+  });
+  if (!out[m.id]) out[m.id] = { name: m.name, role: Store.role === 'managing' ? 'managing' : 'coach', code: '' };
+  return out;
+}
+const coachName = id => (coaches()[id] || {}).name || (me().names || {})[id] || id;
+function studentCoaches(v) {
+  const list = Array.isArray(v.coaches) ? v.coaches : v.coach ? [v.coach] : [];
+  return list.length ? list : [me().ownerId];
+}
+function students() {
+  return Object.keys(Store.data).filter(k => k.indexOf('admin.st.') === 0).map(k => {
+    const v = Store.data[k] || {};
+    return { id: k.slice(9), name: v.name || k.slice(9), first: v.first || '', code: v.code || '', coaches: studentCoaches(v), areas: v.areas || null };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+/** Coaches this person may add to or remove from a student (owner: anyone; managing: self + regular coaches). */
+function assignable() {
+  const c = coaches(), m = me();
+  return Object.keys(c).filter(id => isOwner() || id === m.id || c[id].role === 'coach')
+    .filter(id => isOwner() || Store.role === 'managing');
+}
+/** Who wrote a key (the server sets staff names, so this is reliable). */
+const byName = k => (Store.meta[k] || [])[1] || 'Coach';
+
+/* ---- per-coach free-text fields: base key (legacy, owner's) or base.<coachId> ---- */
+function notesFor(base) {
+  const out = [], p = base + '.';
+  const v = Store.get(base, '');
+  if (v && typeof v === 'string') out.push({ k: base, cid: me().ownerId, name: byName(base), text: v });
+  Object.keys(Store.data).forEach(k => {
+    if (k.indexOf(p) !== 0) return;
+    const rest = k.slice(p.length);
+    if (rest.indexOf('.') >= 0 || typeof Store.data[k] !== 'string' || !Store.data[k]) return;
+    out.push({ k, cid: rest, name: byName(k), text: Store.data[k] });
+  });
+  return out;
+}
+function myKey(base) {
+  const m = me();
+  return m.id === m.ownerId && Store.get(base, '') ? base : base + '.' + m.id;
+}
+/** Staff: colleagues' notes read-only + your own editable box. Student: everyone's notes, read-only. */
+function coachBlock(base, ph, rows) {
+  const list = notesFor(base);
+  let h = '';
+  if (isAdmin()) {
+    const mk = myKey(base);
+    list.filter(n => n.k !== mk).forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+    h += `<textarea data-k="${esc(mk)}" rows="${rows || 2}" maxlength="6000" placeholder="${esc(ph || '')}" style="margin-top:6px">${esc(Store.get(mk, ''))}</textarea>`;
+  } else {
+    list.forEach(n => { h += `<div class="said coach"><span class="who">${esc(n.name)}${newDot(n.k)}</span>${esc(n.text)}</div>`; });
+  }
+  return h;
+}
+const hasCoachNotes = base => notesFor(base).length > 0;
+
+/** "New" means: written by the other side (student work for staff, coach work for students) or by a colleague. */
+function isOtherSide(k) {
+  if (!isAdmin()) return k.indexOf(key('c') + '.') === 0;
+  if (k.indexOf(key('a') + '.') === 0) return true;
+  return k.indexOf(key('c') + '.') === 0 && byName(k) !== me().name;
+}
+
+/* ---- dashboard: student picker ---- */
+function studentPicker(list) {
+  if (!list.length) return '';
+  const mine = list.filter(s => s.coaches.includes(me().id)), others = list.filter(s => !s.coaches.includes(me().id));
+  const opt = s => `<option value="${esc(s.id)}" ${s.id === S ? 'selected' : ''}>${esc(s.name)} · ${esc(s.coaches.map(coachName).join(' & '))}</option>`;
+  return `<label class="q" for="pickStudent">Student</label><select id="pickStudent" data-act="pickstudent">
+    ${mine.length ? `<optgroup label="My students">${mine.map(opt).join('')}</optgroup>` : ''}
+    ${others.length ? `<optgroup label="Other coaches' students">${others.map(opt).join('')}</optgroup>` : ''}</select>`;
+}
+
+/* ---- private notes: admin.n.<sid>.<author>.<id> ---- */
+
+/* ---- dashboard: students & coaches ---- */
+function privateNotes() {
+  const p = 'admin.n.' + S + '.';
+  const notes = Object.keys(Store.data).filter(k => k.indexOf(p) === 0 && Store.data[k]).map(k => {
+    const rest = k.slice(p.length).split('.');
+    const author = rest.length === 2 ? rest[0] : me().ownerId;
+    return { k, author, ...Store.data[k] };
+  }).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  let h = `<details class="box"><summary>Session notes (${notes.length})</summary><div>
+    <p class="muted small" style="margin-top:0">Never shown to ${esc(firstName())}. Your notes are visible to ${esc(firstName())}'s other coaches${isLeader() ? '' : ' and to ACV leadership'}.</p>`;
+  notes.forEach(n => {
+    h += `<div class="item"><div class="meta">${esc(n.date || '')} · ${esc(coachName(n.author))}</div><div style="white-space:pre-wrap">${esc(n.text || '')}</div>
+      ${n.author === me().id ? `<div class="row" style="margin-top:8px">${delBtn('delnote', n.k)}</div>` : ''}</div>`;
+  });
+  return h + `<div class="row"><input type="date" id="dnd" data-draft="nd" value="${esc(drafts.nd || today)}" style="max-width:190px"></div>
+    <textarea id="dn" data-draft="n" rows="3" placeholder="What happened in session, what to follow up on…" style="margin-top:8px">${esc(drafts.n || '')}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn coachbtn" data-act="addnote">Save note</button></div></div></details>`;
+}
+
+/* ---- staff actions ---- */
+function watchRejected(keys, msg) { Sync.watch = { keys, msg }; }
+const staffActions = {
+  showcodes() { drafts.showCodes = !drafts.showCodes; render(); },
+  addnote() {
+    const t = (drafts.n || '').trim(); if (!t) return toast('Write a note first.');
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    Store.set('admin.n.' + S + '.' + me().id + '.' + uid(), { date: drafts.nd || today, text: t }); drafts.n = ''; render(); toast('Note saved.');
+  },
+  delnote(b) { arm('delnote', b.dataset.id, () => Store.set(b.dataset.id, null)); },
+  addstudent() {
+    const id = (drafts.sid || '').trim().toLowerCase(), name = (drafts.sname || '').trim(), first = (drafts.sfirst || '').trim() || name.split(' ')[0], code = (drafts.scode || '').trim();
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass()) return toast("A student's code can't be your passcode.");
+    if (students().some(s => s.id === id)) return toast('That id is already used.');
+    if (students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.st.' + id, { name, code, coaches: [me().id] }); Store.set('s.' + id + '.profile', { first });
+    watchRejected(['admin.st.' + id], 'That id or code is already taken (possibly by another coach’s student). Try a different one.');
+    ['sid', 'sname', 'sfirst', 'scode'].forEach(k => drafts[k] = '');
+    LS.set('sel', id); render(); toast('Student added.');
+  },
+  togglecoach(b) {
+    const k = 'admin.st.' + b.dataset.sid, v = Object.assign({}, Store.get(k, {}));
+    const list = studentCoaches(v).slice(), i = list.indexOf(b.dataset.cid);
+    if (i >= 0) { if (list.length === 1) return toast('A student needs at least one coach.'); list.splice(i, 1); } else list.push(b.dataset.cid);
+    v.coaches = list; delete v.coach;
+    Store.set(k, v); watchRejected([k], 'That change isn’t allowed for your role.'); render();
+  },
+  addcoach() {
+    const id = (drafts.cid || '').trim().toLowerCase(), name = (drafts.cname || '').trim(), code = (drafts.ccode || '').trim();
+    const role = isOwner() && drafts.crole === 'managing' ? 'managing' : 'coach';
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (coaches()[id]) return toast('That id is already used.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set('admin.co.' + id, { name, code, role });
+    watchRejected(['admin.co.' + id], 'Couldn’t add that coach: the id or code is already taken.');
+    ['cid', 'cname', 'ccode'].forEach(k => drafts[k] = ''); render(); toast('Coach added. Give them the link and their code.');
+  },
+  setcode(b) {
+    const id = b.dataset.cid, code = (drafts['cc_' + id] || '').trim(), k = 'admin.co.' + id;
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code)) return toast('That code is already in use.');
+    Store.set(k, Object.assign({}, Store.get(k, {}), { code })); drafts['cc_' + id] = '';
+    watchRejected([k], 'That code is already taken.'); render(); toast('Code updated.');
+  },
+  coachoff(b) { const k = 'admin.co.' + b.dataset.id; arm('coachoff', b.dataset.id, () => Store.set(k, Object.assign({}, Store.get(k, {}), { code: '' }))); }
+};
+
+/* ========================= G2G Studio: shared sign-in & area tabs ========================= */
+/* Every area lives on the same site, so one sign-in on a device works everywhere. Older
+   per-area sign-ins (jec.pass, sa.pass, …) are still honored, so nobody has to sign in again. */
+const G2G_AREAS = [
+  { id: 'jec', label: 'Career', path: 'JEC/', ready: true },
+  { id: 'sa', label: 'Self-Advocacy', path: 'SA/', ready: true },
+  { id: 'wrt', label: 'Workplace Readiness', path: 'WRT/', ready: true },
+  { id: 'ihe', label: 'College & Training', path: 'IHE/', ready: false },
+  { id: 'wbl', label: 'Work-Based Learning', path: 'WBL/', ready: false }
+];
+const SHARED = {
+  get(k) { try { const v = localStorage.getItem('g2g.' + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('g2g.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('g2g.' + k); } catch (e) {} }
+};
+function rawLS(k) { try { const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } }
+function anySaved(field) {
+  return SHARED.get(field) || LS.get(field, '') || G2G_AREAS.map(a => rawLS(a.id + '.' + field)).find(Boolean) || '';
+}
+Cfg.pass = () => anySaved('pass');
+Cfg.who = () => anySaved('who');
+function saveSignIn(pass, who) { SHARED.set('pass', pass); SHARED.set('who', who); LS.set('pass', pass); LS.set('who', who); }
+function clearSignIn() { SHARED.del('pass'); G2G_AREAS.forEach(a => { try { localStorage.removeItem(a.id + '.pass'); } catch (e) {} }); }
+const siteBase = () => location.pathname.replace(/[^/]*$/, '').replace(/(JEC|SA|WRT|IHE|WBL)\/$/i, '');
+
+function myAreas() {
+  if (!Store.role) return [THIS_AREA];
+  if (isAdmin()) return (Store.me && Store.me.areas) || G2G_AREAS.map(a => a.id);
+  return Store.stu && Store.stu.areas && Store.stu.areas.length ? Store.stu.areas : [THIS_AREA];
+}
+function renderAreaTabs() {
+  const el = $('#areaTabs'); if (!el) return;
+  const mine = myAreas(), base = siteBase();
+  el.innerHTML = `<a href="${esc(base)}">⌂ Home</a>` + G2G_AREAS.filter(a => a.ready && (mine.includes(a.id) || a.id === THIS_AREA))
+    .map(a => `<a href="${esc(base + a.path)}" class="${a.id === THIS_AREA ? 'on' : ''}">${esc(a.label)}</a>`).join('');
+}
+function signedOutCard() {
+  return `<div class="card" style="margin-top:20px"><h2 style="font-size:22px;margin-bottom:6px">Welcome</h2>
+    <p>Sign in once with the passcode your coach gave you. After that, this device remembers you in every G2G Studio area.</p>
+    <div class="row"><button class="btn" data-act="openset">Sign in</button><a class="btn ghost" href="${esc(siteBase())}">Go to Home</a></div></div>`;
+}
+function noAccessCard() {
+  const label = (G2G_AREAS.find(a => a.id === THIS_AREA) || {}).label || 'This area';
+  return `<div class="card" style="margin-top:20px"><h2 style="font-size:22px;margin-bottom:6px">${esc(label)} isn’t turned on for you yet</h2>
+    <p>Your passcode works, but this area hasn’t been turned on for you. Your coach can turn it on. Meanwhile, your other areas are on the Home page.</p>
+    <div class="row"><a class="btn" href="${esc(siteBase())}">Go to Home</a><button class="btn ghost" data-act="openset">Use a different passcode</button></div></div>`;
+}
+function firstName() {
+  if (!isAdmin() && Store.stu && Store.stu.first) return Store.stu.first;
+  const p = Store.get(key('profile'), null);
+  if (p && p.first) return p.first;
+  const st = students().find(s => s.id === S);
+  return st ? (st.first || st.name.split(' ')[0]) : 'Student';
+}
+/* People are managed on the Home page now (one list for every area). */
+function manageStudents() {
+  return `<details class="box"><summary>Students, coaches, and codes</summary><div>
+    <p style="margin-top:0">Add students, change codes, assign coaches, and turn areas on or off on the <b>Home</b> page. One list covers every area.</p>
+    <a class="btn coachbtn sm" href="${esc(siteBase())}#people">Open People on Home</a></div></details>`;
+}
+/* Keep open/closed sections the way the person left them when the page refreshes its content. */
+const OPEN_BOXES = new Set();
+const boxKey = d => d.dataset.job ? 'job:' + d.dataset.job : ((d.querySelector('summary') || {}).textContent || '').replace(/\(\d+\)|\d+/g, '').trim();
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.tagName !== 'DETAILS' || !d.closest('#app')) return;
+  if (d.open) OPEN_BOXES.add(boxKey(d)); else OPEN_BOXES.delete(boxKey(d));
+}, true);
+new MutationObserver(() => {
+  document.querySelectorAll('#app details').forEach(d => { if (!d.open && OPEN_BOXES.has(boxKey(d))) d.open = true; });
+}).observe(document.getElementById('app'), { childList: true, subtree: true });
+/* ========================= Home: areas & people ========================= */
+const THIS_AREA = null;
+const AREA_INFO = {
+  jec: { icon: '🧭', blurb: 'Explore kinds of work, react, and narrow down what fits you.' },
+  sa: { icon: '🗣️', blurb: 'Eight self-advocacy skills, with stories, your own versions, and practice.' },
+  wrt: { icon: '🛠️', blurb: 'The 12 soft skills that help you keep a job and move up.' },
+  ihe: { icon: '🎓', blurb: 'College and training after high school.' },
+  wbl: { icon: '💼', blurb: 'Learning on the job: internships and work experience.' }
+};
+let needsRender = false, renderTimer = null;
+const drafts = {}, armed = {};
+const areaLabel = id => (G2G_AREAS.find(a => a.id === id) || {}).label || id;
+function isTyping() { const a = document.activeElement; return a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) && !!a.closest('#app'); }
+function requestRender() { if (isTyping()) { needsRender = true; return; } render(); }
+document.addEventListener('focusout', () => {
+  if (!needsRender) return;
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => { if (!isTyping() && needsRender) render(); }, 300);
+});
+const homeAreas = () => isAdmin() ? ((Store.me && Store.me.areas) || G2G_AREAS.map(a => a.id)) : ((Store.stu && Store.stu.areas) || []);
+
+function render() {
+  needsRender = false;
+  const app = $('#app');
+  if (!Cfg.ok()) {
+    $('#sub').textContent = 'Gap2Gain coaching';
+    app.innerHTML = `<div class="card" style="margin-top:20px"><h2 style="font-size:24px;margin-bottom:6px">Welcome to G2G Studio</h2>
+      <p>Sign in with the passcode your coach gave you. You only do this once on each device, and it works in every area.</p>
+      <button class="btn" data-act="openset">Sign in</button></div>`;
+    return;
+  }
+  if (!Store.role) { app.innerHTML = `<div class="card" style="margin-top:20px"><p>Signing in… If this doesn't finish, check your passcode in Settings.</p></div>`; return; }
+  const name = isAdmin() ? me().name : ((Store.stu && Store.stu.first) || Cfg.who() || '');
+  $('#sub').textContent = isAdmin() ? 'Signed in as ' + me().name + ' · ' + (ROLE_LABEL[Store.role] || 'Coach') : 'Signed in as ' + name;
+  let h = `<section><h2 style="font-size:26px;margin:6px 0 4px">Hi${name ? ', ' + esc(name) : ''}!</h2><p class="lead">${isAdmin() ? 'Open an area to see your students’ work.' : 'Pick where you want to work today.'}</p><div class="grid">`;
+  const mine = homeAreas().filter(id => (G2G_AREAS.find(a => a.id === id) || {}).ready);
+  mine.forEach(id => {
+    const a = G2G_AREAS.find(x => x.id === id), info = AREA_INFO[id] || {};
+    h += `<a class="skill area" href="${esc(a.path)}"><div class="hd"><span class="n" aria-hidden="true">${info.icon || '•'}</span><h3>${esc(a.label)}</h3></div><div class="q">${esc(info.blurb || '')}</div></a>`;
+  });
+  if (!mine.length) h += `<div class="card">No areas are turned on for you yet. Your coach will turn them on.</div>`;
+  h += `</div></section>`;
+  if (isAdmin()) h += people();
+  app.innerHTML = h;
+  if (location.hash === '#people' && !render.jumped) { render.jumped = true; const el = document.getElementById('people'); if (el) el.scrollIntoView(); }
+}
+
+/* ---------- People (staff) ---------- */
+function canToggleArea(id) { return isOwner() || (Store.me && (Store.me.areas || []).includes(id)); }
+function people() {
+  const list = students(), c = coaches(), can = assignable(), showCodes = !!drafts.showCodes;
+  const q = (drafts.find || '').toLowerCase();
+  const shown = list.filter(s => !q || s.name.toLowerCase().includes(q) || s.id.includes(q));
+  let h = `<section id="people"><div class="card dash"><h2>People</h2>
+    <p class="muted small" style="margin:2px 0 10px">One list for every area. Codes work everywhere; a student only sees the areas turned on here. ${isLeader() ? 'You see your students and every regular coach’s students.' : 'You see the students you coach.'}</p>
+    <div class="row"><input class="grow" type="text" data-draft="find" value="${esc(drafts.find || '')}" placeholder="Find a student"><button class="btn ghost sm" data-act="showcodes">${showCodes ? 'Hide codes' : 'Show codes'}</button></div>
+    <h3 style="font-size:18px;margin-top:14px">Students (${list.length})</h3>`;
+  shown.forEach(s => {
+    const v = Store.get('admin.st.' + s.id, {}) || {}, areas = v.areas || [];
+    h += `<div class="item"><b>${esc(s.name)}</b> <span class="muted small">id: ${esc(s.id)} · shows as “${esc(s.first || s.name.split(' ')[0])}”</span><br>
+      <span class="small">Code: <span class="code">${showCodes ? esc(s.code) : '••••••••'}</span></span>
+      <div class="small" style="margin-top:8px"><b>Areas</b></div><div class="toggles">${G2G_AREAS.filter(a => a.ready).map(a => `<button class="tbtn ${areas.includes(a.id) ? 'on' : ''}" data-act="togglearea" data-sid="${esc(s.id)}" data-area="${a.id}" aria-pressed="${areas.includes(a.id)}" ${canToggleArea(a.id) ? '' : 'disabled'}>${esc(a.label)}</button>`).join('')}</div>
+      <div class="small" style="margin-top:6px"><b>Coached by:</b> ${esc(s.coaches.map(coachName).join(', '))}</div>
+      ${can.length ? `<div class="toggles">${can.map(id => `<button class="tbtn ${s.coaches.includes(id) ? 'on' : ''}" data-act="togglecoach" data-sid="${esc(s.id)}" data-cid="${esc(id)}" aria-pressed="${s.coaches.includes(id)}">${esc(c[id].name)}</button>`).join('')}</div>` : ''}
+      <div class="row" style="margin-top:6px"><input class="grow" type="text" data-draft="${esc('sc_' + s.id)}" value="${esc(drafts['sc_' + s.id] || '')}" placeholder="New code (8+ characters)" autocapitalize="off" autocomplete="off"><button class="btn ghost sm" data-act="setstcode" data-sid="${esc(s.id)}">Set code</button></div></div>`;
+  });
+  if (!shown.length) h += `<div class="empty">${list.length ? 'No match.' : 'No students yet.'}</div>`;
+  h += `<details class="box" ${list.length ? '' : 'open'}><summary>Add a student</summary><div>
+    <label class="q" for="ns1">Short id (lowercase letters/numbers, never change it)</label><input type="text" id="ns1" data-draft="sid" maxlength="12" value="${esc(drafts.sid || '')}" placeholder="e.g. jd" autocapitalize="off">
+    <label class="q" for="ns2">Full name</label><input type="text" id="ns2" data-draft="sname" maxlength="80" value="${esc(drafts.sname || '')}">
+    <label class="q" for="ns3">First name (shown to them)</label><input type="text" id="ns3" data-draft="sfirst" maxlength="40" value="${esc(drafts.sfirst || '')}">
+    <label class="q" for="ns4">Their code (8+ characters, unique)</label><input type="text" id="ns4" data-draft="scode" maxlength="60" value="${esc(drafts.scode || '')}" autocapitalize="off" autocomplete="off">
+    <div class="small" style="margin-top:8px"><b>Turn on areas</b></div><div class="toggles">${G2G_AREAS.filter(a => a.ready && canToggleArea(a.id)).map(a => `<button class="tbtn ${(drafts.sareas || []).includes(a.id) ? 'on' : ''}" data-act="newarea" data-area="${a.id}">${esc(a.label)}</button>`).join('')}</div>
+    <p class="muted small" style="margin:4px 0 0">They’ll be assigned to you. You can add co-coaches afterward.</p>
+    <div class="row" style="margin-top:10px"><button class="btn coachbtn" data-act="addstudent2">Add student</button></div></div></details>`;
+  if (isLeader()) h += coachesPanel();
+  return h + `</div></section>`;
+}
+function coachesPanel() {
+  const c = coaches(), m = me(), showCodes = !!drafts.showCodes;
+  const ids = Object.keys(c).filter(id => id !== m.ownerId && id !== m.id).sort((a, b) => c[a].name.localeCompare(c[b].name));
+  let h = `<h3 style="font-size:18px;margin-top:18px">Coaches</h3>
+    <p class="muted small" style="margin:0 0 6px">Coaches see only students they coach, in the areas turned on for them. Managing coaches also see every regular coach’s students, but never another managing coach’s or the owner’s own.</p>`;
+  ids.forEach(id => {
+    const x = c[id], v = Store.get('admin.co.' + id, {}) || {}, areas = v.areas || G2G_AREAS.map(a => a.id);
+    h += `<div class="item"><b>${esc(x.name)}</b> <span class="muted small">${esc(ROLE_LABEL[x.role])} · id: ${esc(id)}</span><br>
+      <span class="small">Code: ${x.code ? `<span class="code">${showCodes ? esc(x.code) : '••••••••'}</span>` : '<b style="color:#9b1c1c">access off</b>'}</span>
+      <div class="toggles">${G2G_AREAS.filter(a => a.ready).map(a => `<button class="tbtn ${areas.includes(a.id) ? 'on' : ''}" data-act="coacharea" data-cid="${esc(id)}" data-area="${a.id}" ${canToggleArea(a.id) ? '' : 'disabled'}>${esc(a.label)}</button>`).join('')}</div>
+      <div class="row" style="margin-top:6px"><input class="grow" type="text" data-draft="${esc('cc_' + id)}" value="${esc(drafts['cc_' + id] || '')}" placeholder="New code (8+ characters)" autocapitalize="off" autocomplete="off">
+      <button class="btn ghost sm" data-act="setcode" data-cid="${esc(id)}">Set code</button>
+      ${x.code ? `<button class="btn danger sm" data-act="coachoff" data-id="${esc(id)}">${armed['coachoff' + id] ? 'Tap again to turn off' : 'Turn off access'}</button>` : ''}</div></div>`;
+  });
+  if (!ids.length) h += `<div class="empty">No other coaches yet.</div>`;
+  h += `<details class="box"><summary>Add a coach</summary><div>
+    <label class="q" for="nc1">Short id (lowercase letters/numbers, never change it)</label><input type="text" id="nc1" data-draft="cid" maxlength="12" value="${esc(drafts.cid || '')}" placeholder="e.g. samantha" autocapitalize="off">
+    <label class="q" for="nc2">Name (students see this next to replies)</label><input type="text" id="nc2" data-draft="cname" maxlength="40" value="${esc(drafts.cname || '')}">
+    <label class="q" for="nc3">Their code (8+ characters, unique)</label><input type="text" id="nc3" data-draft="ccode" maxlength="60" value="${esc(drafts.ccode || '')}" autocapitalize="off" autocomplete="off">
+    ${isOwner() ? `<label class="q" for="nc4">Level</label><select id="nc4" data-draft="crole"><option value="coach" ${drafts.crole !== 'managing' ? 'selected' : ''}>Coach</option><option value="managing" ${drafts.crole === 'managing' ? 'selected' : ''}>Managing coach</option></select>` : ''}
+    <div class="small" style="margin-top:8px"><b>Areas they coach</b></div><div class="toggles">${G2G_AREAS.filter(a => a.ready && canToggleArea(a.id)).map(a => `<button class="tbtn ${(drafts.careas || []).includes(a.id) ? 'on' : ''}" data-act="newcarea" data-area="${a.id}">${esc(a.label)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn coachbtn" data-act="addcoach2">Add coach</button></div></div></details>`;
+  return h;
+}
+
+/* ---------- events ---------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+function arm(act, id, doIt) {
+  const k = act + id;
+  if (armed[k]) { delete armed[k]; doIt(); render(); return; }
+  armed[k] = true; render();
+  setTimeout(() => { if (armed[k]) { delete armed[k]; render(); } }, 3500);
+}
+$('#app').addEventListener('input', e => { const t = e.target; if (t.dataset.draft) { drafts[t.dataset.draft] = t.value; if (t.dataset.draft === 'find') { clearTimeout(render.f); render.f = setTimeout(() => { const pos = t.selectionStart; render(); const n = document.querySelector('[data-draft=find]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); } } });
+$('#app').addEventListener('change', e => { const t = e.target; if (t.dataset.draft) drafts[t.dataset.draft] = t.value; });
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || b.tagName === 'SELECT') return;
+  const fn = actions[b.dataset.act];
+  if (fn) { e.preventDefault(); fn(b); }
+});
+const codeTaken = code => code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code);
+const actions = Object.assign({}, staffActions, {
+  openset: () => openSettings(),
+  togglearea(b) {
+    const k = 'admin.st.' + b.dataset.sid, v = Object.assign({}, Store.get(k, {}));
+    const list = (v.areas || []).slice(), i = list.indexOf(b.dataset.area);
+    if (i >= 0) list.splice(i, 1); else list.push(b.dataset.area);
+    v.areas = list; v.coaches = studentCoaches(v); delete v.coach;
+    Store.set(k, v); watchRejected([k], 'That change isn’t allowed for your role.'); render();
+  },
+  setstcode(b) {
+    const id = b.dataset.sid, code = (drafts['sc_' + id] || '').trim(), k = 'admin.st.' + id;
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (codeTaken(code)) return toast('That code is already in use.');
+    const v = Object.assign({}, Store.get(k, {}), { code }); v.coaches = studentCoaches(v); delete v.coach;
+    Store.set(k, v); drafts['sc_' + id] = ''; watchRejected([k], 'That code is already taken.'); render(); toast('Code updated. Give the student their new code.');
+  },
+  newarea(b) { const l = (drafts.sareas || []).slice(), i = l.indexOf(b.dataset.area); if (i >= 0) l.splice(i, 1); else l.push(b.dataset.area); drafts.sareas = l; render(); },
+  newcarea(b) { const l = (drafts.careas || []).slice(), i = l.indexOf(b.dataset.area); if (i >= 0) l.splice(i, 1); else l.push(b.dataset.area); drafts.careas = l; render(); },
+  addstudent2() {
+    const id = (drafts.sid || '').trim().toLowerCase(), name = (drafts.sname || '').trim(), first = (drafts.sfirst || '').trim() || name.split(' ')[0], code = (drafts.scode || '').trim();
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (students().some(s => s.id === id)) return toast('That id is already used.');
+    if (codeTaken(code)) return toast('That code is already in use.');
+    const k = 'admin.st.' + id;
+    Store.set(k, { name, first, code, coaches: [me().id], areas: drafts.sareas || [] });
+    watchRejected([k], 'Couldn’t add that student: the id or code is already taken (possibly by a student you can’t see).');
+    ['sid', 'sname', 'sfirst', 'scode'].forEach(x => drafts[x] = ''); drafts.sareas = [];
+    render(); toast('Student added. Send them the Home link and their code.');
+  },
+  coacharea(b) {
+    const k = 'admin.co.' + b.dataset.cid, v = Object.assign({}, Store.get(k, {}));
+    const list = (v.areas || G2G_AREAS.map(a => a.id)).slice(), i = list.indexOf(b.dataset.area);
+    if (i >= 0) list.splice(i, 1); else list.push(b.dataset.area);
+    v.areas = list; Store.set(k, v); watchRejected([k], 'That change isn’t allowed for your role.'); render();
+  },
+  addcoach2() {
+    const id = (drafts.cid || '').trim().toLowerCase(), name = (drafts.cname || '').trim(), code = (drafts.ccode || '').trim();
+    const role = isOwner() && drafts.crole === 'managing' ? 'managing' : 'coach';
+    if (!/^[a-z0-9]{1,12}$/.test(id)) return toast('Id: 1–12 lowercase letters or numbers.');
+    if (coaches()[id]) return toast('That id is already used.');
+    if (!name) return toast('Add their name.');
+    if (code.length < 8) return toast('Code must be at least 8 characters.');
+    if (codeTaken(code)) return toast('That code is already in use.');
+    const k = 'admin.co.' + id;
+    Store.set(k, { name, code, role, areas: drafts.careas || [] });
+    watchRejected([k], 'Couldn’t add that coach: the id or code is already taken.');
+    ['cid', 'cname', 'ccode'].forEach(x => drafts[x] = ''); drafts.careas = [];
+    render(); toast('Coach added. Send them the Home link and their code.');
+  }
+});
+
+/* ========================= settings ========================= */
+function openSettings(msg, cls) {
+  $('#urlWrap').hidden = !!SCRIPT_URL;
+  $('#setUrl').value = LS.get('url', '');
+  $('#setPass').value = Cfg.pass();
+  $('#setWho').value = Cfg.who();
+  $('#setMsg').innerHTML = msg ? `<div class="msg ${cls || 'err'}">${esc(msg)}</div>` : '';
+  $('#settings').hidden = false;
+  setTimeout(() => (!Cfg.pass() ? $('#setPass') : $('#setWho')).focus(), 50);
+}
+function closeSettings() { $('#settings').hidden = true; }
+$('#settingsBtn').onclick = () => openSettings();
+$('#closeSet').onclick = closeSettings;
+$('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#settings').hidden) closeSettings(); });
+$('#showPass').onclick = () => { const p = $('#setPass'); p.type = p.type === 'password' ? 'text' : 'password'; $('#showPass').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
+$('#connectBtn').onclick = async () => {
+  const url = $('#setUrl').value.trim(), pass = $('#setPass').value.trim(), who = $('#setWho').value.trim();
+  if (!SCRIPT_URL) {
+    if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(url)) return openSettings('That doesn’t look like an Apps Script web-app URL (it should end in /exec).');
+    LS.set('url', url);
+  }
+  if (!pass) return openSettings('Enter your passcode.');
+  if (!who) return openSettings('Enter your name so your coach knows who made each change.');
+  saveSignIn(pass, who);
+  Store.load(); setStatus('loading'); render();
+  await Sync.pull();
+  if (Sync.state === 'auth') return openSettings('That passcode didn’t work. Check it and try again.');
+  if (Sync.state === 'offline') return openSettings('Couldn’t reach the server. Check the URL and your connection.');
+  closeSettings(); toast('Signed in.'); render();
+};
+$('#forgetBtn').onclick = () => {
+  if (Object.keys(Store.pending).length && !$('#forgetBtn').dataset.armed) {
+    $('#forgetBtn').dataset.armed = '1'; $('#forgetBtn').textContent = 'Unsaved changes. Tap again';
+    return;
+  }
+  LS.del('cache.' + cacheId()); clearSignIn(); delete $('#forgetBtn').dataset.armed; $('#forgetBtn').textContent = 'Sign out on this device';
+  Store.load(); Store.role = null; setStatus('nocfg'); closeSettings(); render();
+};
+$('#refreshBtn').onclick = () => { if (!Cfg.ok()) return openSettings(); setStatus('loading'); Sync.push().then(() => Sync.pull()); };
+
+/* ========================= start ========================= */
+Store.load();
+render();
+if (Cfg.ok()) {
+  setStatus(Store.role ? 'saving' : 'loading');
+  if (Object.keys(Store.pending).length) Sync.push().then(() => Sync.pull()); else Sync.pull();
+} else {
+  setStatus('nocfg');
+  openSettings();
+}
+setInterval(() => { if (!document.hidden && Cfg.ok()) Sync.pull(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Cfg.ok()) Sync.pull(); });
+window.addEventListener('focus', () => { if (Cfg.ok()) Sync.pull(); });
+window.addEventListener('online', () => { if (Cfg.ok()) { Object.keys(Store.pending).length ? Sync.push() : Sync.pull(); } });
+setInterval(() => { if (Sync.state === 'synced') setStatus('synced'); }, 60000);
+</script>
+</body>
+</html>
