@@ -637,6 +637,8 @@ function render() {
   if (!Store.role) { app.innerHTML = `<div class="card" style="margin-top:20px"><p>Signing in… If this doesn't finish, check your passcode in Settings.</p></div>`; return; }
   const name = isAdmin() ? me().name : ((Store.stu && Store.stu.first) || Cfg.who() || '');
   $('#sub').textContent = isAdmin() ? 'Signed in as ' + me().name + ' · ' + (ROLE_LABEL[Store.role] || 'Coach') : 'Signed in as ' + name;
+  const ar = aboutRoute();
+  if (ar !== undefined) { app.innerHTML = aboutView(ar); app.querySelectorAll('textarea').forEach(autosizeA); return; }
   let h = `<section><h2 style="font-size:26px;margin:6px 0 4px">Hi${name ? ', ' + esc(name) : ''}!</h2><p class="lead">${isAdmin() ? 'Open an area to see your students’ work.' : 'Pick where you want to work today.'}</p><div class="grid">`;
   const mine = homeAreas().filter(id => (G2G_AREAS.find(a => a.id === id) || {}).ready);
   mine.forEach(id => {
@@ -645,11 +647,84 @@ function render() {
   });
   if (!mine.length) h += `<div class="card">No areas are turned on for you yet. Your coach will turn them on.</div>`;
   h += `</div></section>`;
+  if (!isAdmin() && Store.sid) {
+    const c = aboutCount(Store.sid);
+    h += `<section><div class="card"><h2 style="font-size:21px;margin-bottom:4px">All About Me</h2><p style="margin:0 0 8px">A few quick things that help every coach you work with get to know you: what you like, how you learn best, what helps you feel comfortable.</p>
+      <div class="row"><a class="btn${c.n ? ' ghost' : ''}" href="#/about">${c.n ? 'Update All About Me' : 'Fill in All About Me'}</a>${c.n ? `<span class="small muted">${c.n} of ${c.t} filled in</span>` : ''}</div></div></section>`;
+  }
   if (isAdmin()) h += people();
   app.innerHTML = h;
   if (location.hash === '#people' && !render.jumped) { render.jumped = true; const el = document.getElementById('people'); if (el) el.scrollIntoView(); }
 }
 
+/* ---------- All About Me (from Brett's intro sheet) ----------
+   Stored in G2G Accounts as s.<sid>.a.about.<field>. The student fills it in; every coach who
+   works with them sees it (and can fill it in with them during a session). Never change an id. */
+const ABOUT = {
+  text: [
+    ['call', 'People can call me', 'The name you like to go by', 1],
+    ['like', 'Things I like', 'Food, music, games, animals, colors… anything', 2],
+    ['dislike', 'Things I don’t like', 'Anything that bugs you or that you’d rather avoid', 2],
+    ['good', 'I’m good at', 'Anything counts, at school or not', 2],
+    ['proud', 'Something I feel proud of', '', 2],
+    ['help', 'I want help with', '', 2]
+  ],
+  multi: [
+    ['helps', 'It helps me learn when…', [['show', 'someone shows me'], ['explain', 'someone explains it'], ['try', 'I get to try it'], ['pics', 'I use pictures'], ['slow', 'we go slowly'], ['breaks', 'I take breaks']]],
+    ['talk', 'I like people to talk to me…', [['slow', 'slowly'], ['clear', 'clearly'], ['steps', 'in short steps'], ['pics', 'with pictures'], ['examples', 'with examples'], ['time', 'with extra time to answer']]],
+    ['comfy', 'I feel comfortable when…', [['expect', 'I know what to expect'], ['patient', 'people are patient'], ['ask', 'I can ask questions'], ['choices', 'I get choices'], ['break', 'I can take a break'], ['listen', 'people listen to me']]],
+    ['hard', 'Sometimes this is hard for me…', [['start', 'starting work'], ['read', 'reading'], ['write', 'writing'], ['math', 'math'], ['focus', 'staying focused'], ['askhelp', 'asking for help']]],
+    ['best', 'I do my best when…', [['calm', 'I’m calm'], ['rested', 'I’m rested'], ['notrushed', 'I’m not rushed'], ['encourage', 'people encourage me'], ['trust', 'I trust the person helping me']]]
+  ],
+  pairs: [['textTalk', 'text', 'talk'], ['inOut', 'inside', 'outside'], ['sweet', 'sweet', 'salty'], ['pets', 'cats', 'dogs'], ['sound', 'music', 'quiet'], ['make', 'drawing', 'writing'], ['company', 'alone', 'with someone']],
+  big: ['big', 'One thing I want every coach to know about me', 'Anything that would help someone work well with you']
+};
+const aboutKey = (sid, ...p) => ['s', sid, 'a', 'about'].concat(p).join('.');
+function aboutCount(sid) {
+  let n = 0, t = 0;
+  ABOUT.text.concat([ABOUT.big]).forEach(([f]) => { t++; if (Store.get(aboutKey(sid, f), '')) n++; });
+  ABOUT.multi.forEach(([f]) => { t++; if ((Store.get(aboutKey(sid, f), []) || []).length) n++; });
+  t++; if (ABOUT.pairs.some(([f]) => Store.get(aboutKey(sid, 'fun', f), ''))) n++;
+  return { n, t };
+}
+const aboutRoute = () => { const m = location.hash.match(/^#\/about(?:\/([a-z0-9]+))?/); return m ? (m[1] || (isAdmin() ? null : Store.sid) || null) : undefined; };
+function aboutView(sid) {
+  const st = isAdmin() ? students().find(x => x.id === sid) : null;
+  if (isAdmin() && !st) return `<div class="card"><p>Pick a student from <a href="#people">People</a>.</p></div>`;
+  const first = isAdmin() ? (st.first || st.name.split(' ')[0]) : ((Store.stu && Store.stu.first) || Cfg.who() || 'you');
+  const mine = !isAdmin(), c = aboutCount(sid), by = k => (Store.meta[k] || [])[1] || '';
+  const tx = ([f, label, ph, rows]) => {
+    const k = aboutKey(sid, f), v = Store.get(k, '');
+    return `<label class="q">${esc(label)}</label><textarea data-k="${esc(k)}" rows="${rows || 2}" maxlength="1500" placeholder="${esc(ph)}" aria-label="${esc(label)}">${esc(v)}</textarea>`;
+  };
+  let h = `<section><div class="row" style="margin:6px 0"><a class="btn ghost sm" href="${isAdmin() ? '#people' : '#/'}">← ${isAdmin() ? 'People' : 'Home'}</a></div>
+    <div class="card"><h2 style="font-size:24px;margin-bottom:4px">All About ${mine ? 'Me' : esc(first)}</h2>
+    <p class="muted" style="margin:0">${mine ? 'This helps every coach you work with get to know you. Fill in what you want. You can come back and change it anytime.' : 'Every coach who works with ' + esc(first) + ' sees this. You can fill it in together during a session; it saves with your name.'} <span class="small">(${c.n} of ${c.t} filled in)</span></p></div>
+    <div class="card"><h3 style="font-size:19px">1. My basics</h3>${ABOUT.text.map(tx).join('')}</div>
+    <div class="card"><h3 style="font-size:19px">2. How I learn best</h3>`;
+  const multi = ([f, label, opts]) => {
+    const k = aboutKey(sid, f), cur = Store.get(k, []) || [];
+    return `<label class="q">${esc(label)}</label><div class="toggles">${opts.map(([id, t]) => `<button class="tbtn ${cur.includes(id) ? 'on' : ''}" data-act="aboutpick" data-k="${esc(k)}" data-v="${id}" aria-pressed="${cur.includes(id)}">${esc(t)}</button>`).join('')}</div>`;
+  };
+  h += ABOUT.multi.slice(0, 2).map(multi).join('') + `</div><div class="card"><h3 style="font-size:19px">3. What helps me feel comfortable</h3>` + ABOUT.multi.slice(2).map(multi).join('');
+  h += `</div><div class="card"><h3 style="font-size:19px">4. Quick picks</h3><p class="muted small" style="margin:0 0 6px">Pick one from each pair, or skip any.</p>`;
+  ABOUT.pairs.forEach(([f, a, b]) => {
+    const k = aboutKey(sid, 'fun', f), v = Store.get(k, '');
+    h += `<div class="toggles">${[a, b].map(o => `<button class="tbtn ${v === o ? 'on' : ''}" data-act="aboutone" data-k="${esc(k)}" data-v="${esc(o)}" aria-pressed="${v === o}">${esc(o)}</button>`).join('<span class="muted" style="align-self:center">or</span>')}</div>`;
+  });
+  h += `</div><div class="card"><h3 style="font-size:19px">5. One big thing</h3>${tx([ABOUT.big[0], ABOUT.big[1], ABOUT.big[2], 3])}</div>`;
+  if (isAdmin()) {
+    const last = Object.keys(Store.meta).filter(k => k.indexOf(aboutKey(sid) + '.') === 0).sort((x, y) => (Store.meta[y][0] > Store.meta[x][0] ? 1 : -1))[0];
+    if (last) h += `<p class="small muted">Last change: ${esc(fmtTime(Store.meta[last][0]))} by ${esc(by(last))}</p>`;
+  }
+  return h + `</section>`;
+}
+const aboutActions = {
+  aboutpick(b) { const k = b.dataset.k, cur = (Store.get(k, []) || []).slice(), i = cur.indexOf(b.dataset.v); if (i >= 0) cur.splice(i, 1); else cur.push(b.dataset.v); Store.set(k, cur.length ? cur : null); render(); },
+  aboutone(b) { const k = b.dataset.k; Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); }
+};
+
+function autosizeA(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 4, 500) + 'px'; }
 /* ---------- People (staff) ---------- */
 function canToggleArea(id) { return isOwner() || (Store.me && (Store.me.areas || []).includes(id)); }
 function people() {
@@ -662,7 +737,8 @@ function people() {
     <h3 style="font-size:18px;margin-top:14px">Students (${list.length})</h3>`;
   shown.forEach(s => {
     const v = Store.get('admin.st.' + s.id, {}) || {}, areas = v.areas || [];
-    h += `<div class="item"><b>${esc(s.name)}</b> <span class="muted small">id: ${esc(s.id)} · shows as “${esc(s.first || s.name.split(' ')[0])}”</span><br>
+    const ac = aboutCount(s.id);
+    h += `<div class="item"><div class="row"><div class="grow"><b>${esc(s.name)}</b> <span class="muted small">id: ${esc(s.id)} · shows as “${esc(s.first || s.name.split(' ')[0])}”</span></div><a class="btn ghost sm" href="#/about/${esc(s.id)}">All About Me${ac.n ? ' (' + ac.n + '/' + ac.t + ')' : ''}</a></div>
       <span class="small">Code: <span class="code">${showCodes ? esc(s.code) : '••••••••'}</span></span>
       <div class="small" style="margin-top:8px"><b>Areas</b></div><div class="toggles">${G2G_AREAS.filter(a => a.ready).map(a => `<button class="tbtn ${areas.includes(a.id) ? 'on' : ''}" data-act="togglearea" data-sid="${esc(s.id)}" data-area="${a.id}" aria-pressed="${areas.includes(a.id)}" ${canToggleArea(a.id) ? '' : 'disabled'}>${esc(a.label)}</button>`).join('')}</div>
       <div class="small" style="margin-top:6px"><b>Coached by:</b> ${esc(s.coaches.map(coachName).join(', '))}</div>
@@ -714,7 +790,7 @@ function arm(act, id, doIt) {
   armed[k] = true; render();
   setTimeout(() => { if (armed[k]) { delete armed[k]; render(); } }, 3500);
 }
-$('#app').addEventListener('input', e => { const t = e.target; if (t.dataset.draft) { drafts[t.dataset.draft] = t.value; if (t.dataset.draft === 'find') { clearTimeout(render.f); render.f = setTimeout(() => { const pos = t.selectionStart; render(); const n = document.querySelector('[data-draft=find]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); } } });
+$('#app').addEventListener('input', e => { const t = e.target; if (t.dataset.k) { Store.set(t.dataset.k, t.value.trim() ? t.value : null); if (t.tagName === 'TEXTAREA') autosizeA(t); return; } if (t.dataset.draft) { drafts[t.dataset.draft] = t.value; if (t.dataset.draft === 'find') { clearTimeout(render.f); render.f = setTimeout(() => { const pos = t.selectionStart; render(); const n = document.querySelector('[data-draft=find]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); } } });
 $('#app').addEventListener('change', e => { const t = e.target; if (t.dataset.draft) drafts[t.dataset.draft] = t.value; });
 $('#app').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -723,7 +799,7 @@ $('#app').addEventListener('click', e => {
   if (fn) { e.preventDefault(); fn(b); }
 });
 const codeTaken = code => code === Cfg.pass() || students().some(s => s.code === code) || Object.values(coaches()).some(c => c.code === code);
-const actions = Object.assign({}, staffActions, {
+const actions = Object.assign({}, staffActions, aboutActions, {
   openset: () => openSettings(),
   togglearea(b) {
     const k = 'admin.st.' + b.dataset.sid, v = Object.assign({}, Store.get(k, {}));
@@ -776,6 +852,7 @@ const actions = Object.assign({}, staffActions, {
   }
 });
 
+window.addEventListener('hashchange', () => { render(); if (location.hash === '#people') { const el = document.getElementById('people'); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0); });
 /* ========================= settings ========================= */
 function openSettings(msg, cls) {
   $('#urlWrap').hidden = !!SCRIPT_URL;

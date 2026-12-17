@@ -1085,6 +1085,14 @@ function render() {
     return;
   }
   const fn = firstName();
+  if (isRev()) {
+    $('#sub').textContent = (isAdmin() ? 'Coach view · ' : '') + fn + ' · Reverse-engineer';
+    $('#navInner').innerHTML = `<a href="#/">← Map</a><a href="#/reverse" style="background:var(--accent);color:#fff;border-color:var(--accent)">Reverse-engineer</a>`;
+    $('#nav').hidden = false;
+    app.innerHTML = revView();
+    app.querySelectorAll('textarea').forEach(autosize);
+    return;
+  }
   if (isDeep()) {
     $('#sub').textContent = (isAdmin() ? 'Coach view · ' : '') + fn + ' · Deep Dive';
     $('#navInner').innerHTML = `<a href="#/">← Map</a><a href="#/deep" style="background:var(--accent);color:#fff;border-color:var(--accent)">Deep Dive</a>`;
@@ -1108,7 +1116,7 @@ function renderNav() {
   if (isAdmin()) items.push(['dash', 'Coach dashboard' + (n ? ` <span class="newdot">${n}</span>` : '')]);
   items.push(['explore', 'Explore'], ['ahead', 'Looking ahead'], ['thinking', 'Thinking it through'],
     ['coach', 'From Coach' + (!isAdmin() && n ? ` <span class="newdot">${n}</span>` : '')], ['wrap', 'Where I’m landing']);
-  $('#navInner').innerHTML = items.map(([id, t]) => `<a href="#sec-${id}">${t}</a>`).join('') + (shortList().length || packs().length ? `<a href="#/deep" style="border-color:var(--accent);color:var(--accent);font-weight:700">Deep Dive →</a>` : '');
+  $('#navInner').innerHTML = items.map(([id, t]) => `<a href="#sec-${id}">${t}</a>`).join('') + `<a href="#/reverse">Reverse-engineer${revEntries().length ? ' (' + revEntries().length + ')' : ''}</a>` + (shortList().length || packs().length ? `<a href="#/deep" style="border-color:var(--accent);color:var(--accent);font-weight:700">Deep Dive →</a>` : '');
   $('#nav').hidden = false;
 }
 
@@ -1140,7 +1148,8 @@ function intro() {
   } else if (hasCoachNotes(key('c', 'welcome'))) {
     h += `<div style="margin-top:10px"><b class="small muted">Messages from your coach${notesFor(key('c', 'welcome')).length > 1 ? 'es' : ''}</b>${coachBlock(key('c', 'welcome'))}</div>`;
   }
-  return h + `</div></section>`;
+  const nrev = revEntries().length;
+  return h + `</div></section><section><div class="banner" style="margin:0"><div class="grow"><b>Reverse-engineer something you love.</b> ${isAdmin() ? (nrev ? esc(firstName()) + ' has done ' + nrev + '.' : 'Not tried yet.') : 'Pick a game, a game day, a show, or an app, and find the jobs hiding behind it.'}</div><a class="btn sm ghost" href="#/reverse">${isAdmin() || nrev ? 'Open' : 'Try it'}</a></div></section>`;
 }
 
 function explore() {
@@ -1283,6 +1292,176 @@ function labelV(id) { const v = CONTENT.values.find(x => x.id === id); return v 
 function labelR(id) { const r = CONTENT.reactions.find(x => x.id === id); return r ? r.label : id; }
 function short(s, n = 110) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
+/* =========================================================================
+   REVERSE-ENGINEER IT — "What jobs had to exist to make that?"
+   (from Brett's Game-to-Job exercise). Wording is safe to edit.
+   NEVER change an `id` once students have answered. `area` = a domain id.
+   ========================================================================= */
+const REVERSE = [
+  { id: 'game', label: 'A video game', ask: 'Which game?', ph: 'e.g. Minecraft, Madden, Zelda', roles: [
+    ['gdesign', 'Game designer', 'Decides the rules, levels, and what makes it fun', 'creative'],
+    ['concept', 'Concept artist', 'Draws how characters and worlds look before they’re built', 'creative'],
+    ['animator', 'Animator', 'Makes characters move and react correctly', 'creative'],
+    ['program', 'Programmer', 'Writes the code that makes everything work', 'tech'],
+    ['qa', 'QA tester', 'Plays it over and over to find bugs before players do', 'tech'],
+    ['ui', 'UI designer', 'Designs the menus, icons, and on-screen info (the HUD)', 'creative'],
+    ['sound', 'Sound designer / composer', 'Creates the music and every sound effect', 'creative'],
+    ['voice', 'Voice actor', 'Gives characters their voices', 'creative'],
+    ['producer', 'Producer', 'Keeps the team on schedule and on budget', 'business'],
+    ['community', 'Community manager', 'Runs the game’s social media, Discord, and updates', 'business'],
+    ['esports', 'Esports event staff', 'Runs tournaments, streams, and live events', 'hospitality']
+  ] },
+  { id: 'gameday', label: 'A big game or sports event', ask: 'Which team or event?', ph: 'e.g. an Eagles game, a high school final', roles: [
+    ['trainer', 'Athletic trainer', 'Tapes, treats, and gets athletes ready to play', 'health'],
+    ['coach', 'Coach / assistant coach', 'Plans practice and calls the plays', 'sports'],
+    ['equip', 'Equipment manager', 'Has every helmet, ball, and uniform ready', 'sports'],
+    ['field', 'Field and grounds crew', 'Keeps the grass, lines, and court in shape', 'nature'],
+    ['camera', 'Broadcast camera / replay operator', 'Captures the game and the instant replays', 'creative'],
+    ['highlight', 'Highlight video editor', 'Cuts the best plays for TV and social media', 'creative'],
+    ['stats', 'Stats and data analyst', 'Tracks every play and finds patterns', 'science'],
+    ['security', 'Security and safety staff', 'Keeps fans and players safe', 'public'],
+    ['concess', 'Concessions manager', 'Runs the food stands for thousands of fans', 'hospitality'],
+    ['eventops', 'Event operations', 'Plans the whole day: gates, schedule, staff', 'hospitality'],
+    ['travel', 'Team travel coordinator', 'Gets the team, gear, and buses where they need to be', 'logistics']
+  ] },
+  { id: 'show', label: 'A show or movie', ask: 'Which show or movie?', ph: 'e.g. Stranger Things', roles: [
+    ['writer', 'Writer', 'Writes the story and the lines', 'creative'],
+    ['director', 'Director', 'Decides how every scene should look and feel', 'creative'],
+    ['actor', 'Actor', 'Brings the characters to life', 'creative'],
+    ['camera2', 'Camera operator', 'Films each shot', 'creative'],
+    ['editor', 'Video editor', 'Puts the shots together into a story', 'creative'],
+    ['set', 'Set builder / carpenter', 'Builds the rooms and places you see on screen', 'trades'],
+    ['lighting', 'Lighting technician / electrician', 'Rigs and powers the lights', 'trades'],
+    ['costume', 'Costume and makeup artist', 'Makes each character look right', 'creative'],
+    ['vfx', 'Visual effects artist', 'Adds what couldn’t be filmed for real', 'tech'],
+    ['pa', 'Production assistant', 'Keeps people, gear, and schedules moving on set', 'logistics'],
+    ['catering', 'Caterer', 'Feeds the whole crew', 'hospitality']
+  ] },
+  { id: 'concert', label: 'A concert or festival', ask: 'Which one?', ph: 'e.g. a stadium tour, a local festival', roles: [
+    ['musician', 'Musician', 'Performs the show', 'creative'],
+    ['audio', 'Sound engineer', 'Makes it sound right for the whole crowd', 'tech'],
+    ['lighting2', 'Lighting technician', 'Designs and runs the light show', 'trades'],
+    ['stagehand', 'Stagehand / rigger', 'Builds and takes down the stage safely', 'trades'],
+    ['tour', 'Tour manager', 'Moves the band, crew, and gear city to city', 'logistics'],
+    ['booker', 'Promoter / booking agent', 'Books the venue and sells the show', 'business'],
+    ['ticket', 'Ticketing and box office', 'Handles tickets and entry', 'business'],
+    ['merch', 'Merch seller', 'Sells shirts and posters', 'business'],
+    ['medic', 'On-site EMT', 'Takes care of anyone who gets hurt or sick', 'health'],
+    ['security2', 'Security staff', 'Keeps the crowd safe', 'public'],
+    ['photo', 'Photographer', 'Captures the show for fans and the news', 'creative'],
+    ['food', 'Food vendors', 'Keep the crowd fed', 'hospitality']
+  ] },
+  { id: 'app', label: 'An app or website', ask: 'Which app or site?', ph: 'e.g. YouTube, Spotify, a banking app', roles: [
+    ['ux', 'UX designer', 'Figures out how it should look and feel to use', 'creative'],
+    ['dev', 'Software developer', 'Writes the code', 'tech'],
+    ['qa2', 'QA tester', 'Tries to break it before users do', 'tech'],
+    ['cloud', 'Server / cloud engineer', 'Keeps it running for millions of people at once', 'tech'],
+    ['cyber', 'Cybersecurity specialist', 'Protects accounts and data from hackers', 'tech'],
+    ['data', 'Data analyst', 'Studies what people do in it and what to improve', 'science'],
+    ['pm', 'Product manager', 'Decides what gets built next', 'business'],
+    ['writer2', 'UX writer', 'Writes the buttons, messages, and instructions', 'creative'],
+    ['support', 'Customer support', 'Helps people who get stuck', 'hospitality'],
+    ['market', 'Marketing', 'Gets people to try it', 'business']
+  ] },
+  { id: 'place', label: 'A favorite restaurant or store', ask: 'Which place?', ph: 'e.g. Chick-fil-A, a local pizza place', roles: [
+    ['cook', 'Cook / chef', 'Makes the food', 'hospitality'],
+    ['server', 'Server / cashier', 'Takes care of customers', 'hospitality'],
+    ['manager', 'Manager', 'Runs the shifts, schedule, and money', 'business'],
+    ['farmer', 'Farmer', 'Grew the food in the first place', 'nature'],
+    ['driver', 'Delivery driver', 'Brings in the supplies', 'logistics'],
+    ['inventory', 'Inventory specialist', 'Makes sure nothing runs out', 'logistics'],
+    ['repair', 'Equipment repair technician', 'Fixes the fryers, ovens, and coolers', 'trades'],
+    ['inspector', 'Health inspector', 'Checks that the food is safe', 'public'],
+    ['books', 'Bookkeeper', 'Tracks every dollar in and out', 'business'],
+    ['signs', 'Graphic designer', 'Designs the logo, menu, and signs', 'creative']
+  ] }
+];
+const REV_REACT = [{ id: 'cool', label: 'Sounds cool' }, { id: 'ok', label: 'I could do it' }, { id: 'no', label: 'Not me' }];
+
+/* ---------- view ---------- */
+const isRev = () => /^#\/reverse/.test(location.hash);
+const revKind = id => REVERSE.find(r => r.id === id);
+function revEntries() {
+  const p = key('a', 'rev') + '.', ids = {};
+  Object.keys(Store.data).forEach(k => { if (k.indexOf(p) === 0 && Store.data[k] != null) ids[k.slice(p.length).split('.')[0]] = 1; });
+  return Object.keys(ids).map(id => ({ id, kind: Store.get(key('a', 'rev', id, 'kind'), ''), at: (Store.meta[key('a', 'rev', id, 'kind')] || [''])[0] }))
+    .filter(e => revKind(e.kind)).sort((a, b) => (a.at > b.at ? 1 : -1));
+}
+function revAreas() {           // which Career areas the "Sounds cool" / "I could do it" roles point to
+  const out = {};
+  revEntries().forEach(e => revKind(e.kind).roles.forEach(([rid, , , area]) => {
+    const v = Store.get(key('a', 'rev', e.id, 'r', rid), '');
+    if (v === 'cool' || v === 'ok') { out[area] = out[area] || { cool: 0, ok: 0 }; out[area][v]++; }
+  }));
+  return Object.keys(out).map(a => Object.assign({ area: a }, out[a])).sort((x, y) => (y.cool * 2 + y.ok) - (x.cool * 2 + x.ok));
+}
+function revView() {
+  const list = revEntries();
+  let h = `<section><div class="card"><h2 style="font-size:24px;margin-bottom:6px">Reverse-engineer something you love</h2>
+    <p style="margin:0 0 8px">Pick something you really like: a game, a big game day, a show, a concert, an app, a favorite place. Then ask: <b>what jobs had to exist to make it?</b> Most things you love took dozens of people, and most of them you never see.</p>
+    <p style="margin:0">For each job, say whether it <b>sounds cool</b>, whether you <b>could do it</b> (even if it isn’t exciting), or <b>not me</b>. No wrong answers.</p></div></section>`;
+  list.forEach((e, i) => { h += revEntry(e, i); });
+  if (!isAdmin()) {
+    h += `<section><div class="card"><h3 style="font-size:18px;margin-bottom:6px">${list.length ? 'Try another one' : 'Pick something to start'}</h3><div class="toggles">${REVERSE.map(r => `<button class="tbtn" data-act="revnew" data-v="${r.id}">${esc(r.label)}</button>`).join('')}</div></div></section>`;
+  } else if (!list.length) h += `<section><div class="card"><div class="empty">${esc(firstName())} hasn’t tried this yet.</div></div></section>`;
+  const areas = revAreas();
+  if (areas.length) h += `<section><div class="card"><h3 style="font-size:18px;margin-bottom:6px">Where this points on your map</h3>
+    <p class="small muted" style="margin:0 0 8px">Areas of work behind the jobs you marked “Sounds cool” or “I could do it.”</p>
+    ${areas.map(a => `<div class="item"><b>${esc(labelD(a.area))}</b> <span class="small muted">${a.cool ? a.cool + ' sound cool' : ''}${a.cool && a.ok ? ' · ' : ''}${a.ok ? a.ok + ' could do' : ''}</span>${(() => { const r = Store.get(key('a', 'dom', a.area, 'r'), ''); return r ? ` <span class="st">On your map: ${esc(labelR(r))}</span>` : ' <span class="st">Not on your map yet</span>'; })()}</div>`).join('')}
+    <div class="row" style="margin-top:8px"><a class="btn ghost sm" href="#/">Back to the map</a></div></div></section>`;
+  return h;
+}
+function revEntry(e, i) {
+  const k = revKind(e.kind), nk = key('a', 'rev', e.id, 'name'), name = Store.get(nk, '');
+  let h = `<section><div class="card"><div class="row"><h3 class="grow" style="font-size:20px;margin:0">${esc(k.label)}${name ? ': ' + esc(name) : ''}</h3>
+    ${!isAdmin() ? `<button class="btn danger sm" data-act="revdel" data-id="${esc(e.id)}">${armed['revdel' + e.id] ? 'Tap again to remove' : 'Remove'}</button>` : ''}</div>`;
+  if (!isAdmin()) h += `<label class="q">${esc(k.ask)}</label><input type="text" data-k="${esc(nk)}" maxlength="80" value="${esc(name)}" placeholder="${esc(k.ph)}">`;
+  h += `<p class="small muted" style="margin:10px 0 4px">Who had to exist to make it?</p>`;
+  k.roles.forEach(([rid, label, does]) => {
+    const rk = key('a', 'rev', e.id, 'r', rid), v = Store.get(rk, '');
+    h += `<div class="item"><b>${esc(label)}</b>${isAdmin() ? newDot(rk) : ''}<div class="small muted">${esc(does)}</div>
+      <div class="toggles">${REV_REACT.map(o => `<button class="tbtn ${v === o.id ? 'on' : ''}" data-act="revr" data-k="${esc(rk)}" data-v="${o.id}" aria-pressed="${v === o.id}" ${isAdmin() ? 'disabled' : ''}>${esc(o.label)}</button>`).join('')}</div></div>`;
+  });
+  h += `<label class="prompt">Who else had to exist that isn’t on this list?</label>${ta(key('a', 'rev', e.id, 'own'), 'Any other jobs you can think of', true)}
+    <label class="prompt">If you could try one of these jobs for a day, which one, and why?</label>${ta(key('a', 'rev', e.id, 'why'), 'The job, and what draws you to it', true)}`;
+  const rk = key('c', 'rev', e.id);
+  if (isAdmin()) h += `<div class="coachbox"><span class="who">Your reply (${esc(firstName())} sees it here, with your name)</span>${coachBlock(rk, 'e.g. a job they didn’t think of, or a question to dig into', 2)}</div>`;
+  else if (hasCoachNotes(rk)) h += `<div style="margin-top:10px"><b class="small muted">From your coach</b>${coachBlock(rk)}</div>`;
+  return h + `</div></section>`;
+}
+function revSummary() {
+  const L = [], list = revEntries();
+  if (!list.length) return '';
+  L.push('', '=== REVERSE-ENGINEER SOMETHING YOU LOVE ===');
+  list.forEach(e => {
+    const k = revKind(e.kind), g = (...p) => Store.get(key('a', 'rev', e.id, ...p), '');
+    L.push(`${k.label}: ${g('name') || '(not named)'}`);
+    REV_REACT.forEach(o => { const r = k.roles.filter(([rid]) => g('r', rid) === o.id).map(x => x[1]); if (r.length) L.push(`  ${o.label}: ${r.join(', ')}`); });
+    if (g('own')) L.push(`  Others they thought of: ${g('own')}`);
+    if (g('why')) L.push(`  Would try for a day: ${g('why')}`);
+    notesFor(key('c', 'rev', e.id)).forEach(n => L.push(`  Coach (${n.name}): ${n.text}`));
+  });
+  const a = revAreas(); if (a.length) L.push(`Points to: ${a.map(x => labelD(x.area)).join('; ')}`);
+  return L.join('\n');
+}
+function describeRev(p, v) {
+  const kind = revKind(Store.get(key('a', 'rev', p[2], 'kind'), ''));
+  const name = Store.get(key('a', 'rev', p[2], 'name'), '');
+  const where = `<a href="#/reverse">Reverse-engineer · ${esc(kind ? kind.label : '')}${name ? ': ' + esc(short(name, 40)) : ''}</a>`;
+  if (p[0] === 'c') return `Replied on ${where}`;
+  if (p[3] === 'kind') return `Started ${where}`;
+  if (p[3] === 'name') return `${where}: named it “${esc(short(v, 60))}”`;
+  if (p[3] === 'r' && kind) { const r = kind.roles.find(x => x[0] === p[4]); return r ? `${where}: ${esc(r[1])} → <b>${esc((REV_REACT.find(o => o.id === v) || {}).label || v)}</b>` : null; }
+  if (p[3] === 'own') return `${where}: others they thought of “${esc(short(v))}”`;
+  if (p[3] === 'why') return `${where}: would try “${esc(short(v))}”`;
+  return null;
+}
+const revActions = {
+  revnew(b) { const id = uid().slice(-6); Store.set(key('a', 'rev', id, 'kind'), b.dataset.v); render(); setTimeout(() => { const el = document.querySelector(`[data-k="${key('a', 'rev', id, 'name')}"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }, 50); },
+  revr(b) { const k = b.dataset.k; Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
+  revdel(b) { arm('revdel', b.dataset.id, () => { const p = key('a', 'rev', b.dataset.id) + '.'; Object.keys(Store.data).filter(k => k.indexOf(p) === 0).forEach(k => Store.set(k, null)); }); }
+};
+
 function describe(k) {
   const pre = 's.' + S + '.';
   if (k.indexOf(pre) !== 0) return null;
@@ -1290,6 +1469,7 @@ function describe(k) {
   const side = p[0] === 'a' ? firstName() : (p[0] === 'c' ? byName(k) : null);
   if (!side) return null;
   if (p[1] === 'dd') { if (v == null) return null; const w = describeDeep(p, v); return w ? { side, what: w } : null; }
+  if (p[1] === 'rev') { if (v == null) return null; const w = describeRev(p, v); return w ? { side, what: w } : null; }
   const val = v == null ? '(cleared)' : Array.isArray(v) ? v.map(x => p[1] === 'top' ? labelD(x) : labelV(x)).join(', ') : (typeof v === 'object' ? (v.text || '') : v);
   let what = k;
   if (p[0] === 'a') {
@@ -1438,7 +1618,7 @@ const actions = {
   delq(b) { arm('delq', b.dataset.id, () => Store.set(key('c', 'q', b.dataset.id), null)); },
   delx(b) { arm('delx', b.dataset.id, () => Store.set(key('c', 'x', b.dataset.id), null)); },
   async copy() {
-    const txt = summaryText() + '\n' + deepSummary();
+    const txt = summaryText() + '\n' + deepSummary() + revSummary();
     try { await navigator.clipboard.writeText(txt); toast('Summary copied.'); }
     catch (e) {
       const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
@@ -1448,9 +1628,10 @@ const actions = {
   }
 };
 
-Object.assign(actions, staffActions, deepActions);
-let lastDeep = isDeep();
-window.addEventListener('hashchange', () => { if (isDeep() !== lastDeep) { lastDeep = isDeep(); render(); window.scrollTo(0, 0); } });
+Object.assign(actions, staffActions, deepActions, revActions);
+const pageOf = () => isRev() ? 'rev' : isDeep() ? 'deep' : 'map';
+let lastPage = pageOf();
+window.addEventListener('hashchange', () => { if (pageOf() !== lastPage) { lastPage = pageOf(); render(); window.scrollTo(0, 0); } });
 $('#app').addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('job')) drafts['job_' + d.dataset.job] = d.open; }, true);
 
 /* ========================= settings ========================= */

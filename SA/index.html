@@ -322,6 +322,107 @@ const COMFORT = [
   { id: 'mostly', label: 'Mostly' }, { id: 'comfortable', label: 'Comfortable' }
 ];
 /* The student's writing fields in each skill, in order. `req` = counts toward "done". */
+/* =========================================================================
+   SPEAK-UP PRACTICE — from Brett's "Big scenarios" scripts.
+   Wording is safe to edit. NEVER change an `id` once students have answered.
+   ========================================================================= */
+const SPEAK = [
+  { id: 's1', title: 'Instructions from a teacher don’t make sense', skill: 'meaning',
+    enc: [
+      { id: 's1a', prompt: 'You’re starting your English essay, and the phrase “two contrasting narrative perspectives” doesn’t make sense. You want to be clear on it before you put in the time.',
+        model: 'I’m working on the essay and that part about “two contrasting narrative perspectives” isn’t clicking for me. I reread the rubric and the example, but I’m still unsure what counts. Could you explain it another way or give an example so I know I’m doing it correctly?' },
+      { id: 's1b', prompt: 'Your math teacher says the project should include “three real-world applications,” but you don’t know what counts.',
+        model: 'I’m trying to start the math project and I’m stuck on what counts as a real-world application. I checked the slide deck and notes, but I’m still unsure. Could you give me one or two examples so I know what direction you’re looking for?' },
+      { id: 's1c', prompt: 'Your history teacher assigns a debate where you “build a counterclaim,” but you can’t tell if it has to be researched or made up on the spot.',
+        model: 'I want to double-check something about the debate assignment. I’m not sure whether the counterclaim needs specific sources or if it’s more of an in-class argument. I looked at the assignment sheet, but it didn’t say. Could you clarify what you expect?' }
+    ] },
+  { id: 's2', title: 'Instructions at work come too fast or keep changing', skill: 'negot',
+    enc: [
+      { id: 's2a', prompt: 'During the dinner rush, your manager fires off steps all at once, and you keep missing one part.',
+        model: 'When it gets busy, I lose track of steps if they come all at once. I tried repeating them in my head, but I still miss pieces. Could I repeat the steps back to you quickly so we both know I’ve got them right?' },
+      { id: 's2b', prompt: 'A new supervisor keeps changing the order of tasks while you’re halfway through them.',
+        model: 'I work best when I finish one task before switching. I’ve tried keeping mental notes when the instructions change suddenly, but I lose track. Could you let me finish the task I’m on unless it’s urgent? That would help me stay accurate.' },
+      { id: 's2c', prompt: 'You’re told to stock shelves without being told how many of each item, and you keep having to redo it.',
+        model: 'Could I check the stocking process with you? I’m not sure how much of each item you want out. I’ve been guessing, but it leads to corrections later. Could you give me the quantities, or show me where they’re listed, so I can get it right the first time?' }
+    ] },
+  { id: 's3', title: 'Owning a mistake and asking to fix it', skill: 'eval',
+    enc: [
+      { id: 's3a', prompt: 'You forgot to attach your file to an online assignment submission.',
+        model: 'I noticed I submitted the assignment without the attachment. I tried resubmitting, but the portal won’t let me. Could I email you the correct file and still receive credit?' },
+      { id: 's3b', prompt: 'You misread the due date and turned something in late.',
+        model: 'I realized I misread the due date and submitted this after the deadline. I’ve completed the work and want to take responsibility for that mistake. Is there any chance I can still turn it in for partial credit?' },
+      { id: 's3c', prompt: 'You found errors in your lab report calculations and want to redo that section.',
+        model: 'When reviewing my lab report, I caught a calculation error that affects the results. I’d like to correct it. I tried editing the file, but I’m not sure if resubmissions are allowed. Could I fix the calculations and send a corrected version?' }
+    ] },
+  { id: 's4', title: 'Too much noise: saying you need a break', skill: 'know',
+    enc: [
+      { id: 's4a', prompt: 'A friend’s birthday hangout gets too loud for you.',
+        model: 'I’m getting overloaded with the noise in here. I’m going to step outside for a few minutes to reset. I’m good, I just need a quiet break.' },
+      { id: 's4b', prompt: 'A school pep rally becomes overwhelming.',
+        model: 'The noise and crowd are getting overwhelming for me. I’m going to step out into the hallway for a minute to calm down, and then come back if I can.' },
+      { id: 's4c', prompt: 'A group project meeting in the library gets loud and chaotic.',
+        model: 'I’m having trouble focusing because it’s gotten loud in here. I’m going to move to a quieter area for a bit, but I’ll still work on my part from there.' }
+    ] },
+  { id: 's5', title: 'Asking about accommodations or small supports', skill: 'rights',
+    enc: [
+      { id: 's5a', prompt: 'You need to confirm how your extended time will work for an upcoming test.',
+        model: 'I wanted to check how my accommodations will work for the test. I didn’t see instructions about where to go for extended time. Could you let me know the plan?' },
+      { id: 's5b', prompt: 'Spoken directions go too fast for you, and you need the project instructions in writing.',
+        model: 'Could I get the project instructions written out? I understand things better that way. I tried taking notes during the explanation, but I missed some parts.' },
+      { id: 's5c', prompt: 'Small calculator buttons are hard for you during tests, and you have a larger-button calculator.',
+        model: 'For math tests, the small calculator buttons slow me down. I’ve tried using it, but I make mistakes with tiny keys. Would it be okay if I use my larger-button calculator? It doesn’t have extra functions.' }
+    ] },
+  { id: 's6', title: 'Sharing the work in a group project', skill: 'negot',
+    enc: [
+      { id: 's6a', prompt: 'Your partner is rushing and doing everything themselves.',
+        model: 'Could we pause and split the tasks more clearly? I’ve tried jumping in, but it’s hard to find a spot. I can take the data and the notes if that works.' },
+      { id: 's6b', prompt: 'Your group keeps giving you the easiest job, but you want to build your skills.',
+        model: 'I noticed I usually get the same simple role. I’d like to try one of the more advanced parts this time. I’ve been practicing and I think I can handle it. Could we switch roles around?' },
+      { id: 's6c', prompt: 'The group is disorganized and nothing is getting done.',
+        model: 'Could we take two minutes to assign tasks? I’m having trouble focusing without a plan. If we each take specific sections, I think we’ll finish faster. I can take whichever part you need.' }
+    ] },
+  { id: 's7', title: 'A work schedule that doesn’t work', skill: 'bound',
+    enc: [
+      { id: 's7a', prompt: 'Your shift was moved to a time that conflicts with school.',
+        model: 'I saw the schedule change, but the new shift starts before I get out of school. I checked if I could leave early and that won’t work. Is there a way to adjust the shift or swap?' },
+      { id: 's7b', prompt: 'You were scheduled for more hours than you can realistically handle.',
+        model: 'I want to check in about this week’s hours. I’m scheduled for more than I can manage with school. I tried rearranging assignments, but it won’t be enough. Could we reduce a shift or swap one out?' },
+      { id: 's7c', prompt: 'Last-minute schedule changes throw you off, and you need a consistent schedule.',
+        model: 'I work best with a predictable schedule. Sudden changes make it hard for me to plan my schoolwork. Is it possible to keep my shifts on the same days each week, unless there’s an emergency?' }
+    ] },
+  { id: 's8', title: 'More independence at home, with structure', skill: 'choice',
+    enc: [
+      { id: 's8a', prompt: 'You want a set time each day for chores, instead of random reminders.',
+        model: 'I want to handle chores on my own, but random reminders throw me off. Could we choose a set time each day so I can manage it independently?' },
+      { id: 's8b', prompt: 'You’re trying to take over doing your own laundry.',
+        model: 'I’m trying to take over doing my own laundry. The part that’s tricky is remembering the timing. Could we put a laundry day on the calendar so I can take responsibility for it?' },
+      { id: 's8c', prompt: 'Your parent reminds you about everything, and you want to start managing things yourself.',
+        model: 'I appreciate the reminders, but I want to practice managing things myself. What helps me is having a checklist instead of reminders during the day. Could we try that?' }
+    ] },
+  { id: 's9', title: 'Explaining how you learn best', skill: 'know',
+    enc: [
+      { id: 's9a', prompt: 'You freeze up when instructions are spoken too quickly.',
+        model: 'I’ve noticed I miss details when instructions come fast, even though I understand the work. Could you repeat the key steps once or write them down? That would help me stay on track.' },
+      { id: 's9b', prompt: 'You understand things much better when you can see an example.',
+        model: 'I understand things much more clearly when I can see an example. I tried following just the spoken instructions, but I got lost. Could you show one visual example when you introduce assignments?' },
+      { id: 's9c', prompt: 'You lose focus during long lectures.',
+        model: 'I have trouble staying focused during long spoken explanations. I tried taking constant notes, but I still drift. Would it be okay if I stood up briefly or used a fidget so I can stay engaged?' }
+    ] },
+  { id: 's10', title: 'Getting there: transportation problems', skill: 'meaning',
+    enc: [
+      { id: 's10a', prompt: 'Your bus route is detoured, and you don’t know which stop to use.',
+        model: 'The app shows a detour and I’m not sure where my replacement stop is. I checked the map, but I’m still confused. Could you show me which stop I should use?' },
+      { id: 's10b', prompt: 'You’re not sure how to buy a student train ticket for a school trip.',
+        model: 'I’m trying to figure out the student ticket option. I looked online, but I’m not sure which one applies. Could you walk me through which ticket I should choose?' },
+      { id: 's10c', prompt: 'Your ride cancels and you need to figure out how to get home.',
+        model: 'My ride just canceled and I’m trying to figure out my options. I checked the bus times, but the next one is late. Could you help me think through the best way to get home safely?' }
+    ] }
+];
+const SPEAK_PARTS = [
+  { id: 'what', label: 'What’s going on', hint: 'Say the situation plainly. “I’m working on the essay and the part about ___ isn’t clicking.”' },
+  { id: 'tried', label: 'What I already tried (or what I need)', hint: 'Shows you’re not just handing off the problem. “I reread the rubric.” “I work best when…”' },
+  { id: 'ask', label: 'My ask (or what I’m going to do)', hint: 'One clear, specific request. “Could you give me one example?”' }
+];
 const FIELDS = [
   { id: 'well', label: 'Their “handled well” version', req: true },
   { id: 'notwell', label: 'Their “not handled well” version', req: true },
@@ -774,17 +875,17 @@ function render() {
   }
   S = currentSid();
   if (isAdmin() && !S) { $('#nav').hidden = true; app.innerHTML = dashboard(true); return; }
-  const fn = firstName(), r = route();
+  const fn = firstName(), r = route(), sp = spRoute();
   $('#sub').textContent = isAdmin() ? 'Coach view · ' + fn : fn + '’s studio';
-  renderNav(r);
-  app.innerHTML = r ? skillView(skillById(r)) : home();
+  renderNav(r, sp);
+  app.innerHTML = sp ? (sp.home ? speakHome() : speakSit(sp.sit)) : r ? skillView(skillById(r)) : home();
   app.querySelectorAll('textarea').forEach(autosize);
 }
 
-function renderNav(r) {
-  const items = [['', 'All skills', !r]].concat(SKILLS.map(s => ['skill/' + s.id, s.n + ' ' + s.name, r === s.id]));
+function renderNav(r, sp) {
+  const items = [['', 'All skills', !r && !sp], ['speak', 'Speak-up practice', !!sp]].concat(SKILLS.map(s => ['skill/' + s.id, s.n + ' ' + s.name, !sp && r === s.id]));
   $('#navInner').innerHTML = items.map(([h, t, on]) => {
-    const n = h ? newInSkill(h.slice(6)) : 0;
+    const n = h.indexOf('skill/') === 0 ? newInSkill(h.slice(6)) : h === 'speak' ? newKeys('a.sp.').length + newKeys('c.re.sp.').length + newKeys('c.spsug.').length : 0;
     return `<a href="#/${h}" class="${on ? 'on' : ''}">${esc(t)}${n ? ' <span class="newdot">' + n + '</span>' : ''}</a>`;
   }).join('');
   $('#nav').hidden = false;
@@ -824,7 +925,11 @@ function home() {
       <div class="q">${esc(s.q)}</div><div class="tags"><span class="st ${p.state}">${stateLabel[p.state]}${p.state === 'prog' ? ' · ' + p.filled + '/' + p.total : ''}</span>
       ${c ? `<span class="st">Comfort: ${esc(COMFORT.find(x => x.id === c).label)}</span>` : ''}${sug ? '<span class="tag coach">Coach suggests</span>' : ''}${nn ? `<span class="newdot">${nn} new</span>` : ''}</div></a>`;
   });
-  h += `</div></section>` + coachQuestions() + focusCard();
+  const spd = spAll().filter(spDone).length, spSug = SPEAK.filter(x => Store.get(key('c', 'spsug', x.id), false)).length;
+  h += `</div></section><section><div class="card"><h2 style="font-size:22px;margin-bottom:6px">Speak-up practice</h2>
+    <p style="margin:0 0 8px">${SPEAK.length} real situations (an assignment that makes no sense, a shift that clashes with school, a room that’s too loud). Build what you’d say in three parts, then compare.</p>
+    <div class="row"><a class="btn" href="#/speak">Practice speaking up</a>${spd ? `<span class="small muted">${spd} of ${spAll().length} practiced</span>` : ''}${spSug ? `<span class="tag coach">Coach suggested ${spSug}</span>` : ''}</div></div></section>`;
+  h += coachQuestions() + focusCard();
   return h;
 }
 
@@ -927,6 +1032,63 @@ function planBox(pk) {
 
 /* ---------- coach dashboard ---------- */
 function short(s, n = 110) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+/* ---------- speak-up practice ---------- */
+const spSit = id => SPEAK.find(s => s.id === id);
+const spAll = () => SPEAK.flatMap(s => s.enc.map(e => Object.assign({ sit: s }, e)));
+function spRoute() {
+  const m = location.hash.match(/^#\/speak(?:\/([a-z0-9]+))?/);
+  if (!m) return null;
+  return m[1] && spSit(m[1]) ? { sit: m[1] } : { home: true };
+}
+const spText = e => SPEAK_PARTS.map(p => Store.get(key('a', 'sp', e.id, p.id), '').trim()).filter(Boolean).join(' ');
+const spDone = e => !!spText(e) && !!Store.get(key('a', 'sp', e.id, 'shown'), null);
+function spProg(sit) { const d = sit.enc.filter(spDone).length, any = sit.enc.some(e => spText(e) || Store.get(key('a', 'sp', e.id, 'shown'), null)); return { done: d, total: sit.enc.length, state: d === sit.enc.length ? 'done' : (d || any) ? 'prog' : 'none' }; }
+function speakHome() {
+  let h = `<div class="sechead"><div class="kicker">Speak-up practice</div><h2>Saying it out loud, before you need to</h2>
+    <div class="q">Real situations at school, work, and home. For each one, build what you would say in three parts, then compare with an example.</div></div>
+    <div class="card"><h3 style="font-size:18px;margin-bottom:6px">The three-part formula</h3>
+    <ol style="margin:0;padding-left:22px">${SPEAK_PARTS.map(p => `<li style="margin:4px 0"><b>${esc(p.label)}.</b> <span class="muted">${esc(p.hint)}</span></li>`).join('')}</ol>
+    <p class="small muted" style="margin:8px 0 0">Saying what you already tried shows you’re not handing off the problem. It makes people much more willing to help.</p></div>
+    <div class="grid">`;
+  SPEAK.forEach((s, i) => {
+    const p = spProg(s), sug = Store.get(key('c', 'spsug', s.id), false);
+    h += `<a class="skill" href="#/speak/${s.id}"><div class="hd"><span class="n">${i + 1}</span><h3>${esc(s.title)}</h3></div>
+      <div class="tags"><span class="st ${p.state}">${p.done}/${p.total} practiced</span>${sug ? '<span class="tag coach">Coach suggests</span>' : ''}</div></a>`;
+  });
+  return h + `</div>`;
+}
+function speakSit(sid) {
+  const s = spSit(sid), i = SPEAK.indexOf(s), prev = SPEAK[i - 1], next = SPEAK[i + 1], sk = skillById(s.skill);
+  const sug = Store.get(key('c', 'spsug', s.id), false);
+  let h = `<div class="sechead"><div class="kicker"><a href="#/speak">Speak-up practice</a> · ${i + 1} of ${SPEAK.length}</div><h2>${esc(s.title)}</h2>
+    ${sk ? `<div class="q">Goes with skill <a href="#/skill/${sk.id}">${sk.n}. ${esc(sk.name)}</a></div>` : ''}</div>`;
+  if (isAdmin()) h += `<div class="card" style="border-color:#cdb6ea"><button class="tbtn ${sug ? 'on' : ''}" data-act="spsug" data-id="${s.id}" aria-pressed="${!!sug}">${sug ? '✓ Suggested to ' + esc(firstName()) : 'Suggest this one to ' + esc(firstName())}</button></div>`;
+  s.enc.forEach((e, j) => {
+    const shown = Store.get(key('a', 'sp', e.id, 'shown'), null), txt = spText(e), rk = key('c', 're', 'sp', e.id);
+    h += `<div class="card step"><div class="lbl">Version ${'ABC'[j]}</div><p style="margin:0 0 6px"><b>${esc(e.prompt)}</b></p>`;
+    if (!isAdmin()) {
+      SPEAK_PARTS.forEach(p => {
+        const k = key('a', 'sp', e.id, p.id);
+        h += `<label class="prompt">${esc(p.label)}</label><textarea data-k="${esc(k)}" rows="2" maxlength="1500" placeholder="${esc(p.hint)}" aria-label="${esc(p.label)}">${esc(Store.get(k, ''))}</textarea>`;
+      });
+      if (txt) h += `<div class="said stu" style="margin-top:8px"><span class="who">All together</span>${esc(txt)}</div>`;
+      if (hasCoachNotes(rk)) h += coachBlock(rk);
+    } else {
+      h += txt ? `<div class="said stu"><span class="who">${esc(firstName())}’s script${SPEAK_PARTS.some(p => isNew(key('a', 'sp', e.id, p.id))) ? '<span class="newdot">New</span>' : ''}</span>${esc(txt)}</div>` : `<div class="empty">Not tried yet.</div>`;
+      if (txt || hasCoachNotes(rk)) h += `<div class="reply"><span class="who">Replies (${esc(firstName())} sees them with your name)</span>${coachBlock(rk, 'What worked, what to try saying instead…')}</div>`;
+    }
+    if (shown || isAdmin()) {
+      h += `<div class="pane well" style="margin-top:10px"><h4>One way to say it</h4>${esc(e.model)}</div>`;
+      if (isAdmin()) h += shown ? `<div class="flag">${shown.wrote ? 'Wrote their own first, then compared' : 'Looked at the example before writing'}</div>` : '';
+      else h += `<p class="muted small" style="margin:6px 0 0">Yours doesn’t have to match. Does it say what’s going on, what you tried, and what you’re asking for?</p>`;
+    } else h += `<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="showsp" data-id="${esc(e.id)}">${txt ? 'Compare with an example' : 'Show me an example'}</button></div>`;
+    h += `</div>`;
+  });
+  h += `<div class="pager">${prev ? `<a class="btn ghost" href="#/speak/${prev.id}">← ${esc(prev.title)}</a>` : '<a class="btn ghost" href="#/speak">← All situations</a>'}
+    ${next ? `<a class="btn" href="#/speak/${next.id}">Next situation →</a>` : '<a class="btn" href="#/speak">Back to all situations</a>'}</div>`;
+  return h;
+}
+
 function describe(k) {
   const pre = 's.' + S + '.';
   if (k.indexOf(pre) !== 0) return null;
@@ -937,6 +1099,13 @@ function describe(k) {
     if (p[1] === 'cq') { const q = Store.get(key('c', 'q', p[2]), null); return { side: firstName(), what: `Answered “${esc(short(q && q.text, 60))}”: “${esc(short(v))}”` }; }
     if (p[1] === 'focus') return { side: firstName(), what: `Chose a focus: <b>${esc(skillById(v) ? skillById(v).name : v)}</b>` };
     if (p[1] === 'plan') return { side: firstName(), what: `Focus plan: “${esc(short(v))}”` };
+    if (p[1] === 'sp') {
+      const e = spAll().find(x => x.id === p[2]); if (!e) return null;
+      const link = `<a href="#/speak/${e.sit.id}">Speak-up · ${esc(e.sit.title)}</a>`;
+      if (p[3] === 'shown') return { side: firstName(), what: `${link}: ${v.wrote ? 'wrote a script, then compared' : 'looked at the example before writing'}` };
+      const part = SPEAK_PARTS.find(x => x.id === p[3]);
+      return part ? { side: firstName(), what: `${link} · ${esc(part.label)}: “${esc(short(v))}”` } : null;
+    }
     if (!sk) return null;
     const link = `<a href="#/skill/${sk.id}">${sk.n}. ${esc(sk.name)}</a>`;
     if (p[2] === 'revealed') return { side: firstName(), what: `${link}: ${v.how === 'skipped' ? 'opened the endings without writing' : 'opened the endings after writing'}` };
@@ -945,8 +1114,9 @@ function describe(k) {
     return f ? { side: firstName(), what: `${link} · ${esc(f.label)}: “${esc(short(v))}”` } : null;
   }
   if (p[0] === 'c') {
-    if (p[1] === 're') { const s2 = skillById(p[2]); return { side: byName(k), what: `Replied${s2 ? ' on ' + s2.n + '. ' + esc(s2.name) : ''}: “${esc(short(v))}”` }; }
+    if (p[1] === 're') { const s2 = skillById(p[2]); return { side: byName(k), what: `Replied${s2 ? ' on ' + s2.n + '. ' + esc(s2.name) : p[2] === 'sp' ? ' on a speak-up script' : ''}: “${esc(short(v))}”` }; }
     if (p[1] === 'q') return { side: byName(k), what: `Asked: “${esc(short(v.text))}”` };
+    if (p[1] === 'spsug') { const x = spSit(p[2]); return x ? { side: byName(k), what: `Suggested speak-up practice: ${esc(x.title)}` } : null; }
     if (p[1] === 'sug' && sk) return { side: byName(k), what: `Suggested ${sk.n}. ${esc(sk.name)}` };
     if (p[1] === 'note' && sk) return { side: byName(k), what: `Note on ${sk.n}. ${esc(sk.name)}` };
     if (p[1] === 'welcome') return { side: byName(k), what: 'Updated the welcome message' };
@@ -967,7 +1137,8 @@ function dashboard(noStudents) {
     h += `<div class="grid2" style="margin-top:14px"><div><h3 style="font-size:18px">Recent activity ${n ? `<span class="newdot">${n} new</span>` : ''}</h3>
       <ul class="feed">${feed.length ? feed.map(x => `<li><span class="when">${esc(fmtTime(x.at))} · ${esc(x.d.side)}</span>${isNew(x.k) ? '<span class="newdot">New</span>' : ''}<br>${x.d.what}</li>`).join('') : '<li class="muted">Nothing yet.</li>'}</ul>
       ${n ? `<button class="btn coachbtn ghost sm" data-act="seen" style="margin-top:8px">Mark all as seen</button>` : ''}</div>
-      <div><h3 style="font-size:18px">Snapshot</h3>${snapshot()}</div></div>
+      <div><h3 style="font-size:18px">Snapshot</h3>${snapshot()}
+      <h3 style="font-size:16px;margin-top:12px">Speak-up practice</h3><div class="small">${SPEAK.filter(x => spProg(x).state !== 'none' || Store.get(key('c', 'spsug', x.id), false)).map(x => `<div><a href="#/speak/${x.id}">${esc(x.title)}</a>: ${spProg(x).done}/${x.enc.length}${Store.get(key('c', 'spsug', x.id), false) ? ' <span class="tag coach">Suggested</span>' : ''}</div>`).join('') || '<span class="muted">Not started.</span>'}</div></div></div>
       <div class="row" style="margin-top:14px"><button class="btn coachbtn" data-act="copy">Copy summary for session notes</button>
       <span class="muted small grow">Plain text, with what ${esc(firstName())} wrote kept separate from your replies.</span></div>${privateNotes()}`;
   }
@@ -1000,6 +1171,15 @@ function summaryText() {
     }
     L.push('');
   });
+  const spDoneList = spAll().filter(e => spText(e));
+  if (spDoneList.length) {
+    L.push('SPEAK-UP PRACTICE');
+    spDoneList.forEach(e => {
+      L.push(`   ${e.sit.title} — ${e.prompt}`, `   ${fn}'s script: ${spText(e).replace(/\n+/g, ' / ')}`);
+      notesFor(key('c', 're', 'sp', e.id)).forEach(n => L.push(`   - ${n.name}, reply: ${n.text.replace(/\n+/g, ' / ')}`));
+    });
+    L.push('');
+  }
   const f = g('a', 'focus');
   L.push(`FOCUS (${fn} chose): ${f ? skillById(f).name : '-'}`, `Plan: ${g('a', 'plan') || '-'}`);
   const qs = coachList('q');
@@ -1045,6 +1225,8 @@ const actions = {
   openset: () => openSettings(),
   reveal(b) { Store.set(key('a', b.dataset.s, 'revealed'), { how: 'wrote', at: new Date().toISOString() }); render(); },
   skipreveal(b) { Store.set(key('a', b.dataset.s, 'revealed'), { how: 'skipped', at: new Date().toISOString() }); render(); },
+  showsp(b) { Store.set(key('a', 'sp', b.dataset.id, 'shown'), { wrote: !!spText(spAll().find(e => e.id === b.dataset.id)), at: new Date().toISOString() }); render(); },
+  spsug(b) { const k = key('c', 'spsug', b.dataset.id); Store.set(k, Store.get(k, false) ? null : true); render(); },
   comfort(b) { const k = key('a', b.dataset.s, 'comfort'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
   focus(b) { const k = key('a', 'focus'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
   sug(b) { const k = key('c', 'sug', b.dataset.s); Store.set(k, Store.get(k, false) ? null : true); render(); },

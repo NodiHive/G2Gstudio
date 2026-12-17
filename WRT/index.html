@@ -493,6 +493,243 @@ const SKILLS = [
 ];
 const SELF = [{ id: 'notyet', label: 'Not yet' }, { id: 'getting', label: 'Getting there' }, { id: 'mostly', label: 'Mostly' }, { id: 'solid', label: 'Solid' }];
 const COACH_RATE = [{ id: 'focus', label: 'Focus area' }, { id: 'developing', label: 'Developing' }, { id: 'strong', label: 'Strong' }];
+/* =========================================================================
+   PRACTICE — extra scenario drills (from Brett's WRT scenario banks).
+   Wording is safe to edit. NEVER change an `id` once students have answered.
+   `skill` ties each item to one of the 12 skills above.
+   ========================================================================= */
+const PRACTICE = [
+  { id: 'basics', title: 'What would you do?', blurb: 'Everyday moments at work. Pick the most professional move.',
+    items: [
+      { id: 'b1', skill: 'work', text: 'You work at a small retail store. A customer asks about a product you’re not familiar with.',
+        options: [['a', 'Guess the answer so you seem knowledgeable'], ['b', 'Tell the customer you don’t know and walk away'], ['c', 'Say you’re not sure, but you’ll check with a coworker or supervisor'], ['d', 'Tell them to look it up online']], answer: 'c',
+        why: 'Guessing can give the customer wrong information. Saying “let me check” is honest and still gets them helped.' },
+      { id: 'b2', skill: 'init', text: 'You arrive and notice a coworker forgot to restock an important shelf before their shift ended.',
+        options: [['a', 'Ignore it, since it wasn’t your job'], ['b', 'Fix it, and let the supervisor know later'], ['c', 'Tell customers the coworker messed up'], ['d', 'Leave a sarcastic note for the coworker']], answer: 'b',
+        why: 'The shelf matters to the whole store. Fixing it shows initiative, and a quick heads-up lets the supervisor handle the pattern if there is one.' },
+      { id: 'b3', skill: 'safety', text: 'A friend stops by your workplace during your shift and wants to talk for a few minutes.',
+        options: [['a', 'Chat as long as you want, since they’re your friend'], ['b', 'Greet them quickly and explain you need to stay focused on work'], ['c', 'Leave your station and talk outside'], ['d', 'Ask a coworker to cover for you without permission']], answer: 'b',
+        why: 'You’re being paid for that time. A friendly “I’m working, text me later” protects the friendship and the job.' },
+      { id: 'b4', skill: 'problem', text: 'A customer gets frustrated and raises their voice about a problem with their order.',
+        options: [['a', 'Raise your voice back to defend yourself'], ['b', 'Walk away immediately'], ['c', 'Stay calm and try to fix it, or get a supervisor'], ['d', 'Tell them it isn’t your problem']], answer: 'c',
+        why: 'Their anger is usually about the problem, not you. Calm plus a next step (or a supervisor) lowers the temperature.' },
+      { id: 'b5', skill: 'super', text: 'You notice a small mistake in a report your supervisor prepared, before it goes to a client.',
+        options: [['a', 'Ignore it, since the supervisor outranks you'], ['b', 'Point it out in front of everyone'], ['c', 'Quietly mention the possible mistake to the supervisor'], ['d', 'Fix it without telling anyone']], answer: 'c',
+        why: 'A private heads-up helps them without embarrassing them. Changing their work without telling them can cause new problems.' },
+      { id: 'b6', skill: 'rely', text: 'You start at 9:00 AM, but traffic means you’re going to be late.',
+        options: [['a', 'Show up late and say nothing'], ['b', 'Call or message your supervisor right away'], ['c', 'Blame traffic when you get there, without calling first'], ['d', 'Skip work that day']], answer: 'b',
+        why: 'Being late happens. Not telling anyone is what damages trust. Letting them know early lets them plan.' },
+      { id: 'b7', skill: 'super', text: 'Your manager gives you a new task and you’re not sure how to do it.',
+        options: [['a', 'Pretend you understand and try something'], ['b', 'Ask questions so you do it correctly'], ['c', 'Ignore it until someone reminds you'], ['d', 'Ask a coworker to do it for you']], answer: 'b',
+        why: 'A one-minute question saves an hour of redoing. Managers expect questions on new tasks.' },
+      { id: 'b8', skill: 'team', text: 'During a shift, two coworkers are complaining loudly about customers.',
+        options: [['a', 'Join in so you fit in'], ['b', 'Ignore it but keep standing around'], ['c', 'Focus on your work and stay out of the negative talk'], ['d', 'Repeat the complaints to customers']], answer: 'c',
+        why: 'You don’t have to correct them, but joining in ties you to it. Staying busy is the easy, professional exit.' },
+      { id: 'b9', skill: 'feedback', text: 'Your manager’s instructions seem inefficient, but they’re not unsafe or unethical.',
+        options: [['a', 'Ignore them and do it your way'], ['b', 'Follow them, and respectfully suggest an improvement later'], ['c', 'Complain about the manager to coworkers'], ['d', 'Tell customers the manager doesn’t know what they’re doing']], answer: 'b',
+        why: 'There may be a reason you can’t see. Doing it their way first earns you the standing to suggest a better way.' },
+      { id: 'b10', skill: 'digital', text: 'You’re at the front desk, looking at your phone, when a customer walks up.',
+        options: [['a', 'Finish your message first'], ['b', 'Put the phone away and greet the customer'], ['c', 'Wait until they speak first'], ['d', 'Tell them to wait while you finish texting']], answer: 'b',
+        why: 'The customer is the job. The phone can wait.' },
+      { id: 'b11', skill: 'team', text: 'A new coworker on their first shift seems confused about the process.',
+        options: [['a', 'Ignore them, since training isn’t your job'], ['b', 'Make fun of their mistakes'], ['c', 'Offer a little guidance while you keep doing your own tasks'], ['d', 'Tell them to figure it out']], answer: 'c',
+        why: 'Everyone was new once. A small tip helps the whole team, and you don’t have to drop your own work to give it.' },
+      { id: 'b12', skill: 'work', text: 'Your workplace has a dress code that requires clean, neat clothing.',
+        options: [['a', 'Wear whatever you want, as long as you show up'], ['b', 'Follow it, because it reflects the business'], ['c', 'Ignore it unless a customer complains'], ['d', 'Wear clothes with offensive slogans']], answer: 'b',
+        why: 'At work you represent the business. The dress code is part of the job, like the hours.' },
+      { id: 'b13', skill: 'work', text: 'A customer asks for a discount you aren’t allowed to give.',
+        options: [['a', 'Give it anyway'], ['b', 'Explain politely that a supervisor has to approve it'], ['c', 'Say no without explaining'], ['d', 'Ignore the request']], answer: 'b',
+        why: 'Know where your job stops. You can still help by sending the request to the person who can decide.' },
+      { id: 'b14', skill: 'init', text: 'You finish your assigned task earlier than expected.',
+        options: [['a', 'Sit around until someone tells you what to do'], ['b', 'Leave early without asking'], ['c', 'Ask your supervisor what else you can help with'], ['d', 'Watch videos on your phone']], answer: 'c',
+        why: 'Asking for the next task is one of the fastest ways to get noticed for the right reasons.' },
+      { id: 'b15', skill: 'safety', text: 'You overhear private information about a coworker in a supervisor’s conversation.',
+        options: [['a', 'Share it with other coworkers'], ['b', 'Post about it online'], ['c', 'Keep it private'], ['d', 'Joke about it with customers']], answer: 'c',
+        why: 'Hearing something doesn’t give you permission to spread it. Keeping private things private is how people learn to trust you.' },
+      { id: 'b16', skill: 'team', text: 'A customer thanks you for helping solve their problem.',
+        options: [['a', 'Ignore the comment'], ['b', 'Say you were just doing your job'], ['c', 'Thank them and say you’re glad you could help'], ['d', 'Complain about how hard the job is']], answer: 'c',
+        why: '“Just doing my job” can sound cold. Accepting thanks warmly leaves a good last impression.' },
+      { id: 'b17', skill: 'team', text: 'You see a coworker making a mistake that could affect a customer’s order.',
+        options: [['a', 'Say nothing'], ['b', 'Tell them respectfully before the order goes out'], ['c', 'Wait until the customer complains'], ['d', 'Tell the supervisor they’re incompetent']], answer: 'b',
+        why: 'Catching it before it goes out helps everyone. Frame it as information, not blame.' },
+      { id: 'b18', skill: 'super', text: 'Your supervisor is busy, but you need clarification on an urgent task.',
+        options: [['a', 'Guess'], ['b', 'Interrupt forcefully'], ['c', 'Wait for a good moment and ask briefly'], ['d', 'Ask customers what to do']], answer: 'c',
+        why: 'Watch for a short pause, then ask one clear question. If it truly can’t wait, say so politely: “Sorry, quick one, it’s urgent.”' },
+      { id: 'b19', skill: 'work', text: 'A customer asks about a product you personally dislike.',
+        options: [['a', 'Tell them it’s terrible'], ['b', 'Explain its features fairly and let them decide'], ['c', 'Tell them to buy something else'], ['d', 'Say nothing']], answer: 'b',
+        why: 'Your taste isn’t the store’s message. Plenty of customers love things you don’t.' },
+      { id: 'b20', skill: 'safety', text: 'A coworker asks you to cover part of their shift, but you already have plans.',
+        options: [['a', 'Say yes, then don’t show up'], ['b', 'Explain politely that you’re not available'], ['c', 'Ignore their message'], ['d', 'Complain about them to others']], answer: 'b',
+        why: 'A clear, friendly no is a healthy boundary. A yes you can’t keep is worse than a no.' },
+      { id: 'b21', skill: 'init', text: 'You notice trash on the floor near the entrance where customers walk in.',
+        options: [['a', 'Leave it, since cleaning isn’t your role'], ['b', 'Pick it up'], ['c', 'Wait until a manager notices'], ['d', 'Step over it']], answer: 'b',
+        why: 'Ten seconds, and the whole business looks better. This is initiative in its smallest form.' },
+      { id: 'b22', skill: 'problem', text: 'A customer asks a complicated question you can’t answer quickly, and others are waiting in line.',
+        options: [['a', 'Ignore the line and spend ten minutes with the first customer'], ['b', 'Acknowledge the line and ask a coworker or supervisor for help'], ['c', 'Tell the customer to come back another day'], ['d', 'Walk away']], answer: 'b',
+        why: 'Two problems at once is a reason to bring in help, not to pick one problem and ignore the other.' },
+      { id: 'b23', skill: 'team', text: 'Your team is getting ready for a busy shift.',
+        options: [['a', 'Focus only on your task and ignore everyone else'], ['b', 'Offer help if teammates fall behind'], ['c', 'Criticize teammates loudly'], ['d', 'Leave early']], answer: 'b',
+        why: 'A busy shift succeeds or fails as a team. Do your part, and keep an eye out for who needs a hand.' },
+      { id: 'b24', skill: 'feedback', text: 'Your manager says you need to improve how you communicate with customers.',
+        options: [['a', 'Get defensive and argue'], ['b', 'Ignore it'], ['c', 'Listen, then ask what specific things would help'], ['d', 'Blame the customers']], answer: 'c',
+        why: '“Improve your communication” is vague. Asking for specifics turns it into something you can actually do.' },
+      { id: 'b25', skill: 'rely', text: 'You make a small mistake that affects a customer’s order.',
+        options: [['a', 'Hide it'], ['b', 'Blame a coworker'], ['c', 'Tell your supervisor and help fix it'], ['d', 'Pretend nothing happened']], answer: 'c',
+        why: 'Owning a mistake quickly is what makes people trust you with bigger things.' }
+    ] },
+  { id: 'subtle', title: 'Harder calls', blurb: 'Less obvious situations, where judgment matters more than rules.',
+    items: [
+      { id: 's1', skill: 'work', text: 'At an electronics store, a customer asks a detailed question about a product you know a little about, but not completely.',
+        options: [['a', 'Answer confidently with what you know'], ['b', 'Say you’re not the expert, and help find someone who is'], ['c', 'Look it up on your phone while they wait'], ['d', 'Suggest they research it online']], answer: 'b',
+        why: 'Half an answer said confidently can be worse than none. Sharing what you do know and bringing in the expert is honest and helpful.' },
+      { id: 's2', skill: 'init', text: 'A coworker is struggling to finish before closing, and you’ve already finished your own duties.',
+        options: [['a', 'Leave, since your work is done'], ['b', 'Offer to help, even though it wasn’t assigned to you'], ['c', 'Tell them they should have started earlier'], ['d', 'Wait for the supervisor to tell you what to do']], answer: 'b',
+        why: 'Closing is shared. Helping when you can is exactly the initiative supervisors notice.' },
+      { id: 's3', skill: 'team', text: 'You overhear a coworker telling a customer something slightly wrong about a product.',
+        options: [['a', 'Interrupt and correct them in front of the customer'], ['b', 'Let it go, since it’s not your responsibility'], ['c', 'Wait until they’re done and quietly mention it to the coworker'], ['d', 'Tell the supervisor immediately']], answer: 'c',
+        why: 'A small error can be fixed privately without embarrassing anyone. (If it were a safety issue, speaking up right away would be right.)' },
+      { id: 's4', skill: 'problem', text: 'A customer starts chatting with you about things unrelated to the store while others are waiting.',
+        options: [['a', 'Keep chatting, since it’s friendly'], ['b', 'Politely wrap up and help the next customer'], ['c', 'Ignore the line and finish the conversation'], ['d', 'Tell the customer you can’t talk at all']], answer: 'b',
+        why: 'You can be warm and still move on: “It was great talking with you. Let me help the next person.”' },
+      { id: 's5', skill: 'feedback', text: 'Your supervisor asks you to do a task in a way that seems slow, but not wrong.',
+        options: [['a', 'Do it your way'], ['b', 'Do it their way, and suggest a faster method later'], ['c', 'Tell coworkers the method is bad'], ['d', 'Refuse']], answer: 'b',
+        why: 'Their way first, then the suggestion, at a calm moment. That order is what makes suggestions land.' },
+      { id: 's6', skill: 'team', text: 'A coworker complains about management and wants you to agree.',
+        options: [['a', 'Agree so they like you'], ['b', 'Stay neutral and don’t join in'], ['c', 'Report them immediately'], ['d', 'Tell customers about it']], answer: 'b',
+        why: 'You can listen without signing on. Something neutral like “Yeah, it’s been a long week” keeps you out of it.' },
+      { id: 's7', skill: 'work', text: 'A regular customer recognizes you and greets you excitedly while you’re working.',
+        options: [['a', 'Ignore them, since you’re busy'], ['b', 'Greet them warmly but briefly, and keep working'], ['c', 'Stop working to talk for several minutes'], ['d', 'Ask them to come back later']], answer: 'b',
+        why: 'Regulars are good for business. A warm, quick hello keeps them happy and keeps the work moving.' },
+      { id: 's8', skill: 'rely', text: 'A coworker is late a lot, and the supervisor hasn’t said anything yet.',
+        options: [['a', 'Confront the coworker'], ['b', 'Ignore it completely'], ['c', 'Focus on your own reliability and stay out of gossip'], ['d', 'Tell customers about it']], answer: 'c',
+        why: 'Managing their lateness isn’t your job. Being reliable yourself is. (If it starts affecting your work, mention the effect to your supervisor.)' },
+      { id: 's9', skill: 'super', text: 'Your manager is unavailable, and a customer wants a decision that normally needs manager approval.',
+        options: [['a', 'Say yes to make the customer happy'], ['b', 'Explain it needs approval, and that you’ll check as soon as you can'], ['c', 'Refuse without explaining'], ['d', 'Tell the customer the policy is unfair']], answer: 'b',
+        why: 'Be clear about what you can and can’t decide, and give the customer a next step.' },
+      { id: 's10', skill: 'rely', text: 'You make a small mistake that the customer probably won’t notice.',
+        options: [['a', 'Ignore it'], ['b', 'Fix it if you can, and tell your supervisor if it matters'], ['c', 'Blame the system'], ['d', 'Wait for the customer to complain']], answer: 'b',
+        why: 'Being honest doesn’t depend on whether anyone would notice. Small fixes now prevent big ones later.' }
+    ] },
+  { id: 'trick', title: 'Two answers look OK', blurb: 'More than one answer sounds reasonable here. Pick the MOST professional, then read why.',
+    items: [
+      { id: 't1', skill: 'init', text: 'You finish your tasks early during a shift.',
+        options: [['a', 'Wait quietly until someone gives you another task'], ['b', 'Ask your supervisor if there’s something else you can help with'], ['c', 'Start helping coworkers without asking'], ['d', 'Use the time to relax']], answer: 'b',
+        why: 'Helping coworkers isn’t wrong, but the supervisor may need you somewhere else. Asking shows initiative and respects their plan.' },
+      { id: 't2', skill: 'team', text: 'A coworker asks for help while you’re busy with your own task.',
+        options: [['a', 'Ignore them'], ['b', 'Help them right away'], ['c', 'Say you’ll help as soon as you finish your task'], ['d', 'Tell them to ask someone else']], answer: 'c',
+        why: 'Dropping everything can leave your own work half-done. A specific “right after this” is kind and keeps both jobs on track. (If theirs is urgent, help now.)' },
+      { id: 't3', skill: 'work', text: 'A customer asks your personal opinion of a product.',
+        options: [['a', 'Give your honest negative opinion'], ['b', 'Explain the features and let them decide'], ['c', 'Say you can’t give opinions'], ['d', 'Say another store might be better']], answer: 'b',
+        why: 'You can be helpful without making it about your taste. If you love it, saying so is fine too.' },
+      { id: 't4', skill: 'super', text: 'Your supervisor seems stressed during a busy shift.',
+        options: [['a', 'Avoid them completely'], ['b', 'Ask if there’s anything you can do to help'], ['c', 'Tell coworkers the supervisor looks stressed'], ['d', 'Wait for instructions']], answer: 'b',
+        why: 'Waiting isn’t wrong, but a quick “Anything I can take off your plate?” is the most useful thing you can do.' },
+      { id: 't5', skill: 'team', text: 'A coworker makes a sarcastic joke about a customer after they leave.',
+        options: [['a', 'Laugh along'], ['b', 'Stay neutral and change the subject'], ['c', 'Tell the coworker they’re rude'], ['d', 'Tell the customer']], answer: 'b',
+        why: 'You don’t have to lecture anyone. Not laughing and moving on quietly makes the point.' },
+      { id: 't6', skill: 'problem', text: 'A customer asks for help while you’re helping another customer.',
+        options: [['a', 'Ignore them'], ['b', 'Tell them to wait, without looking up'], ['c', 'Acknowledge them briefly and say you’ll be right with them'], ['d', 'Stop helping the first customer']], answer: 'c',
+        why: 'Eye contact and “I’ll be right with you” tells them they’ve been seen, which is most of what people need.' },
+      { id: 't7', skill: 'team', text: 'A new coworker makes several mistakes on their first shift.',
+        options: [['a', 'Criticize them'], ['b', 'Ignore it'], ['c', 'Offer helpful guidance if it’s appropriate'], ['d', 'Tell the supervisor right away']], answer: 'c',
+        why: 'First-shift mistakes are normal. A tip helps more than a report, unless something is unsafe.' },
+      { id: 't8', skill: 'feedback', text: 'You notice something at work that could be improved.',
+        options: [['a', 'Ignore it'], ['b', 'Change it without telling anyone'], ['c', 'Mention the idea respectfully to a supervisor'], ['d', 'Complain to coworkers']], answer: 'c',
+        why: 'Good ideas need the right person. Changing things on your own can break something you didn’t know about.' },
+      { id: 't9', skill: 'work', text: 'A customer says something incorrect about your workplace.',
+        options: [['a', 'Ignore it'], ['b', 'Politely give the correct information'], ['c', 'Tell them they’re wrong'], ['d', 'Laugh']], answer: 'b',
+        why: 'Same information as “you’re wrong,” delivered so the customer doesn’t feel embarrassed.' },
+      { id: 't10', skill: 'safety', text: 'A coworker asks you to bend a minor rule to make their job easier.',
+        options: [['a', 'Agree to help them'], ['b', 'Explain that you need to follow the rules'], ['c', 'Report them immediately'], ['d', 'Ignore them']], answer: 'b',
+        why: 'A friendly, clear no protects both of you. If the rule matters for safety, telling a supervisor may be the right next step.' }
+    ] },
+  { id: 'signals', title: 'Reading between the lines', blurb: 'At work, people often hint instead of saying exactly what they mean. What is really being said?',
+    items: [
+      { id: 'g1', skill: 'super', text: 'Your supervisor walks by, looks at your messy counter, and says, “It’s been a busy day, huh?”',
+        options: [['a', 'They’re just making conversation'], ['b', 'They’re hinting the counter needs cleaning'], ['c', 'They’re complaining about customers'], ['d', 'They want you to take a break']], answer: 'b',
+        why: 'The comment came while looking at the counter. The friendly words carry a request: tidy up.' },
+      { id: 'g2', skill: 'problem', text: 'A customer says, “Wow, it’s taking a while today,” while checking their watch.',
+        options: [['a', 'They’re just talking out loud'], ['b', 'They’re frustrated with the wait'], ['c', 'They want to leave'], ['d', 'They’re complimenting the store']], answer: 'b',
+        why: 'Words plus the watch. A quick “Thanks for your patience, almost there” helps a lot.' },
+      { id: 'g3', skill: 'team', text: 'A coworker next to you keeps sighing while working on a task.',
+        options: [['a', 'They’re tired but want to work alone'], ['b', 'They may be struggling and could use help'], ['c', 'They’re annoyed with you'], ['d', 'They’re about to leave']], answer: 'b',
+        why: 'Repeated sighs usually mean “this is hard.” “Need a hand?” is a low-risk way to check.' },
+      { id: 'g4', skill: 'work', text: 'Your supervisor says, “Make sure everything looks good before the regional manager visits.”',
+        options: [['a', 'Only your assigned task matters'], ['b', 'Pay attention to the whole place, not just your task'], ['c', 'The visit isn’t important'], ['d', 'Small details don’t matter']], answer: 'b',
+        why: '“Everything” means everything: your area, shared spaces, and the small details visitors notice.' },
+      { id: 'g5', skill: 'work', text: 'A customer who was friendly at first starts giving short answers.',
+        options: [['a', 'They’re bored and want more conversation'], ['b', 'They may want quicker, more efficient service'], ['c', 'They’re angry at you personally'], ['d', 'They want to leave the store right now']], answer: 'b',
+        why: 'Short answers usually mean “let’s wrap this up.” Match their pace.' },
+      { id: 'g6', skill: 'init', text: 'Your manager says, “If anyone has time later, we could use help organizing the back room.”',
+        options: [['a', 'It’s optional and unimportant'], ['b', 'It’s a low-priority suggestion'], ['c', 'They’re hoping someone will step up'], ['d', 'They’ll assign it later']], answer: 'c',
+        why: '“If anyone has time” is often a polite way to ask. Volunteering is a chance to stand out.' },
+      { id: 'g7', skill: 'team', text: 'A coworker says, “I’ve got a lot to finish before closing,” while looking at several unfinished tasks.',
+        options: [['a', 'They’re just stating a fact'], ['b', 'They’re hinting they’d like help'], ['c', 'They don’t want help'], ['d', 'They’re complaining to management']], answer: 'b',
+        why: 'Saying it out loud, next to you, is often an indirect ask. Offering is easy.' },
+      { id: 'g8', skill: 'work', text: 'While you’re helping a customer, they keep looking around and don’t make much eye contact.',
+        options: [['a', 'They’re distracted and uninterested'], ['b', 'They may want to wrap up or speed things along'], ['c', 'They’re confused about where they are'], ['d', 'They want a longer explanation']], answer: 'b',
+        why: 'Looking around often means attention is elsewhere. Shorten it and check what they need.' },
+      { id: 'g9', skill: 'super', text: 'After a recent mistake on the team, your supervisor says, “Double-check those orders today.”',
+        options: [['a', 'It’s only for the person who made the mistake'], ['b', 'Everyone should be extra careful, including you'], ['c', 'It doesn’t apply to your work'], ['d', 'It’s just general advice']], answer: 'b',
+        why: 'When a supervisor says it to the group, it applies to the group.' },
+      { id: 'g10', skill: 'work', text: 'A customer says, “I guess I’ll just take this one,” in a hesitant tone.',
+        options: [['a', 'They’re completely satisfied'], ['b', 'They may still have doubts and want reassurance or information'], ['c', 'They’re in a rush'], ['d', 'They don’t want help']], answer: 'b',
+        why: '“I guess” and a hesitant tone suggest doubt. “Any questions about it?” can save a return.' },
+      { id: 'g11', skill: 'digital', text: 'Your manager says, “Let’s try to stay off our phones today.”',
+        options: [['a', 'Phones are always fine'], ['b', 'Phone use has become a problem'], ['c', 'It only applies to some people'], ['d', 'It’s not important']], answer: 'b',
+        why: 'Managers rarely mention a rule unless something prompted it. Take it seriously, even if it wasn’t about you.' },
+      { id: 'g12', skill: 'work', text: 'Two coworkers stop talking when a supervisor walks in.',
+        options: [['a', 'The conversation was over'], ['b', 'The topic may not have been appropriate for work'], ['c', 'They forgot what they were saying'], ['d', 'They’re shy']], answer: 'b',
+        why: 'A sudden stop usually means the topic wasn’t for the boss’s ears, which is a good reason not to join that conversation.' },
+      { id: 'g13', skill: 'work', text: 'A customer says, “No worries,” but their tone sounds annoyed.',
+        options: [['a', 'They’re completely fine'], ['b', 'They may be frustrated but trying to be polite'], ['c', 'They’re joking'], ['d', 'They’re confused']], answer: 'b',
+        why: 'Tone often matters more than the words. A small extra effort can repair it.' },
+      { id: 'g14', skill: 'feedback', text: 'Your supervisor gives you feedback and adds, “Just something to keep in mind.”',
+        options: [['a', 'It’s not important'], ['b', 'It’s optional advice'], ['c', 'It’s important feedback said gently'], ['d', 'You can ignore it']], answer: 'c',
+        why: 'Soft wording doesn’t mean low importance. Many supervisors phrase real feedback gently.' },
+      { id: 'g15', skill: 'team', text: 'A coworker watches you finish a task quickly and says, “You’re really fast at that.”',
+        options: [['a', 'It’s only a compliment'], ['b', 'They may be comparing themselves and feeling some pressure'], ['c', 'They want you to slow down'], ['d', 'They’re criticizing you']], answer: 'b',
+        why: 'It could be pure praise, but it can also carry “I feel slow.” A kind reply (or a tip) works either way.' },
+      { id: 'g16', skill: 'safety', text: 'A customer steps back a little when you move closer while talking.',
+        options: [['a', 'They didn’t hear you'], ['b', 'They may want more personal space'], ['c', 'They’re getting ready to leave'], ['d', 'They’re confused']], answer: 'b',
+        why: 'Stepping back is a body-language request for space. Give back the distance.' },
+      { id: 'g17', skill: 'work', text: 'Your manager says, “We want to make sure customers feel welcome here.”',
+        options: [['a', 'It’s just a general statement'], ['b', 'Your behavior should be friendly and attentive'], ['c', 'It only applies to certain employees'], ['d', 'It’s about decorations']], answer: 'b',
+        why: 'Statements about “we” at work are usually expectations for you.' },
+      { id: 'g18', skill: 'team', text: 'A coworker says, “I wish someone could help with this,” while looking around.',
+        options: [['a', 'They’re talking to themselves'], ['b', 'They’re indirectly asking for help'], ['c', 'They’re complaining to management'], ['d', 'They’re about to leave']], answer: 'b',
+        why: 'Looking around while saying it is close to an outright ask.' },
+      { id: 'g19', skill: 'problem', text: 'A customer in line keeps checking their phone.',
+        options: [['a', 'They’re relaxed'], ['b', 'They’re watching the time and may be getting impatient'], ['c', 'They’re distracted and don’t care'], ['d', 'They want to leave the store']], answer: 'b',
+        why: 'Not always, but often. A quick acknowledgment costs nothing.' },
+      { id: 'g20', skill: 'feedback', text: 'After noticing something you did, your supervisor says, “We’ll talk later.”',
+        options: [['a', 'It’s not important'], ['b', 'A conversation is coming, maybe about how you handled something'], ['c', 'They forgot about it'], ['d', 'It’s a positive surprise']], answer: 'b',
+        why: 'It could be good or bad, but expect a conversation. Thinking through what happened ahead of time helps you stay calm.' }
+    ] }
+];
+const EXPLAIN = { id: 'explain', title: 'Explain your thinking', blurb: 'No choices this time. Say what you would do and why, then compare with one strong answer.',
+  items: [
+    { id: 'x1', skill: 'team', text: 'You work at a café. A coworker jokingly complains about customers behind the counter, where customers can hear.',
+      model: 'Don’t join in. Quietly change the subject, or say “Heads up, they can hear us,” and keep working. If it keeps happening, mention it to a supervisor.' },
+    { id: 'x2', skill: 'super', text: 'Your supervisor gives instructions quickly, and you’re unsure about one step.',
+      model: 'Wait for a short pause, then name the step and repeat back what you heard: “Just to check, after the fryer I restock cups, right?”' },
+    { id: 'x3', skill: 'work', text: 'A customer asks for a recommendation, and the popular choice is one you personally dislike.',
+      model: 'Talk about why customers like it and what it does well, mention another option if it fits, and let them choose. Your taste isn’t the store’s message.' },
+    { id: 'x4', skill: 'team', text: 'During a very busy shift, one teammate seems overwhelmed.',
+      model: 'If your own station is covered, offer something specific: “I can take drinks for a few minutes.” If you can’t leave your station, let the supervisor know they need backup.' },
+    { id: 'x5', skill: 'safety', text: 'A coworker starts sharing personal gossip about another employee during work.',
+      model: 'Don’t add to it or pass it on. Change the subject or say “I’d rather stay out of that,” and get back to work.' },
+    { id: 'x6', skill: 'rely', text: 'Your shift is ending, but the next shift is arriving late.',
+      model: 'Don’t just leave. Tell the supervisor so they can decide. If you’re asked to stay a few minutes, hand off anything in progress clearly.' },
+    { id: 'x7', skill: 'problem', text: 'A customer gets impatient while waiting in line.',
+      model: 'Make eye contact and acknowledge it: “Thanks for waiting, I’ll be right with you.” Keep moving efficiently, and call for backup if the line is long.' },
+    { id: 'x8', skill: 'team', text: 'A coworker made a mistake that could affect a customer’s order.',
+      model: 'Tell them privately and quickly, as information, not blame: “Hey, I think that one was no onions.” Fix it together before it goes out.' },
+    { id: 'x9', skill: 'feedback', text: 'Your supervisor gives you feedback you didn’t expect.',
+      model: 'Pause, listen to the end, thank them, and ask one question about what to do differently. Think it over later, even if it stung.' },
+    { id: 'x10', skill: 'work', text: 'You’re not sure whether a task is your responsibility or someone else’s.',
+      model: 'Ask instead of guessing: “Is restocking the cooler mine, or the closing crew’s?” Knowing where your job stops prevents both gaps and double work.' }
+  ] };
 
 /* ========================= storage helpers ========================= */
 const APP = 'wrt';  // localStorage namespace; must differ from other tools on the same site
@@ -946,16 +1183,16 @@ function render() {
   }
   S = currentSid();
   if (isAdmin() && !S) { $('#nav').hidden = true; app.innerHTML = dashboard(true); return; }
-  const fn = firstName(), r = route();
+  const fn = firstName(), r = route(), px = pxRoute();
   $('#sub').textContent = isAdmin() ? 'Coach view · ' + fn : fn + '’s workplace skills';
-  renderNav(r);
-  app.innerHTML = r ? skillView(skillById(r)) : home();
+  renderNav(r, px);
+  app.innerHTML = px ? (px.home ? practiceHome() : practiceSet(px)) : r ? skillView(skillById(r)) : home();
   app.querySelectorAll('textarea').forEach(autosize);
 }
-function renderNav(r) {
-  const items = [['', 'All 12', !r]].concat(SKILLS.map(s => ['skill/' + s.id, s.n + ' ' + s.name, r === s.id]));
+function renderNav(r, px) {
+  const items = [['', 'All 12', !r && !px], ['practice', 'Practice', !!px]].concat(SKILLS.map(s => ['skill/' + s.id, s.n + ' ' + s.name, !px && r === s.id]));
   $('#navInner').innerHTML = items.map(([h, t, on]) => {
-    const n = h ? newInSkill(h.slice(6)) : 0;
+    const n = h.indexOf('skill/') === 0 ? newInSkill(h.slice(6)) : 0;
     return `<a href="#/${h}" class="${on ? 'on' : ''}">${esc(t)}${n ? ' <span class="newdot">' + n + '</span>' : ''}</a>`;
   }).join('');
   $('#nav').hidden = false;
@@ -994,7 +1231,11 @@ function home() {
       <div class="q">${esc(s.q)}</div><div class="tags"><span class="st ${p.state}">${stateLabel[p.state]}${p.state === 'prog' ? ' · ' + p.filled + '/' + p.total : ''}</span>
       ${self ? `<span class="st">Self: ${esc(selfLabel(self))}</span>` : ''}${rate === 'focus' ? '<span class="tag coach">Coach: focus here</span>' : ''}${isAdmin() && rate && rate !== 'focus' ? `<span class="tag coach">Coach: ${esc((COACH_RATE.find(x => x.id === rate) || {}).label)}</span>` : ''}${nn ? `<span class="newdot">${nn} new</span>` : ''}</div></a>`;
   });
-  return h + `</div></section>` + coachQuestions();
+  const pr = practiceRows(), done = pr.reduce((a, x) => a + x.sc.answered + x.sc.exDone, 0), tot = pr.reduce((a, x) => a + x.sc.total + x.sc.exTotal, 0);
+  h += `</div></section><section><div class="card"><h2 style="font-size:22px;margin-bottom:6px">Practice scenarios</h2>
+    <p style="margin:0 0 8px">${tot} quick situations from real jobs: what would you do, reading between the lines, and harder calls. Good for a few minutes at a time.</p>
+    <div class="row"><a class="btn" href="#/practice">Open practice</a>${done ? `<span class="small muted">${done} of ${tot} done</span>` : ''}</div></div>`;
+  return h + `</section>` + coachQuestions();
 }
 
 function skillView(s) {
@@ -1013,7 +1254,7 @@ function skillView(s) {
   h += `<div class="card step"><div class="lbl">The big idea</div>${s.idea.map(p => `<p style="margin:0 0 10px">${esc(p)}</p>`).join('')}</div>
     <div class="card step aha"><div class="lbl">Aha</div><h3 style="font-size:19px;margin-bottom:6px">${esc(s.aha.title)}</h3><p style="margin:0">${esc(s.aha.text)}</p></div>
     <div class="card step"><div class="lbl">What it looks like</div><ul class="looks">${s.looks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div class="card step"><div class="lbl">Quick check</div>${s.check.type === 'sort' ? sortWidget(s) : mcqWidget(s)}</div>`;
+    <div class="card step"><div class="lbl">Quick check</div>${s.check.type === 'sort' ? sortWidget(s) : mcqWidget(s)}${pxForSkill(s.id).length ? (() => { const sc = pxScore(pxForSkill(s.id)); return `<div class="row" style="margin-top:10px"><a class="btn ghost sm" href="#/practice/skill/${s.id}">More practice on this skill (${pxForSkill(s.id).length})</a>${sc.answered || sc.exDone ? `<span class="small muted">${esc(pxLabel(sc))}</span>` : ''}</div>`; })() : ''}</div>`;
   if (s.pick) h += `<div class="card step"><div class="lbl">${esc(s.pick.title)}</div><p style="margin:0 0 6px">${esc(s.pick.prompt)}</p>${pickWidget(s)}</div>`;
   h += `<div class="card step"><div class="lbl">Rewrite it</div>${rewriteWidget(s)}</div>
     <div class="card step"><div class="lbl">Check in</div><label class="prompt" style="margin-top:0">Right now, how solid is this skill for you?<span class="hint">Not a grade. It helps you and your coach decide where to spend time.</span></label>${selfWidget(s)}
@@ -1096,6 +1337,82 @@ function coachQuestions() {
   return h + `</div></section>`;
 }
 
+/* ---------- practice drills ---------- */
+const ALL_PX = () => PRACTICE.concat([EXPLAIN]);
+const pxSet = id => ALL_PX().find(s => s.id === id);
+function pxRoute() {
+  const m = location.hash.match(/^#\/practice(?:\/(skill\/)?([a-z]+))?/);
+  if (!m) return null;
+  if (m[1] && skillById(m[2])) return { skill: m[2] };
+  if (m[2] && pxSet(m[2])) return { set: m[2] };
+  return { home: true };
+}
+function seeded(id) { let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; }; }
+function shuffledOptions(it) {             // stable per item, so the right answer isn't always in the same spot
+  const r = seeded(it.id), o = it.options.slice();
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+function pxScore(items) {
+  const mc = items.filter(i => i.options), ans = mc.filter(i => Store.get(key('a', 'px', i.id), ''));
+  const ex = items.filter(i => !i.options), exDone = ex.filter(i => Store.get(key('a', 'px', i.id), ''));
+  return { total: mc.length, answered: ans.length, right: ans.filter(i => Store.get(key('a', 'px', i.id)) === i.answer).length, exTotal: ex.length, exDone: exDone.length };
+}
+const pxForSkill = id => ALL_PX().flatMap(s => s.items.filter(i => i.skill === id).map(i => Object.assign({ set: s.id }, i)));
+function pxLabel(sc) {
+  if (sc.total) return sc.answered ? `${sc.right}/${sc.answered} right${sc.answered < sc.total ? ' · ' + (sc.total - sc.answered) + ' to go' : ''}` : `${sc.total} questions`;
+  return sc.exDone ? `${sc.exDone}/${sc.exTotal} answered` : `${sc.exTotal} questions`;
+}
+function practiceHome() {
+  let h = `<div class="sechead"><div class="kicker">Practice</div><h2>Practice scenarios</h2>
+    <div class="q">Quick situations from real jobs. Pick what you’d do, then see why. Answers lock once you pick, so go with your gut.</div></div>
+    <div class="grid">`;
+  ALL_PX().forEach(s => {
+    const sc = pxScore(s.items);
+    const st = (sc.total ? sc.answered === sc.total : sc.exDone === sc.exTotal) ? 'done' : (sc.answered || sc.exDone) ? 'prog' : 'none';
+    h += `<a class="skill" href="#/practice/${s.id}"><div class="hd"><h3>${esc(s.title)}</h3></div><div class="q">${esc(s.blurb)}</div>
+      <div class="tags"><span class="st ${st}">${esc(pxLabel(sc))}</span></div></a>`;
+  });
+  return h + `</div>`;
+}
+function pxMc(it, n) {
+  const k = key('a', 'px', it.id), v = Store.get(k, '');
+  const sk = skillById(it.skill);
+  let h = `<div class="item"><div style="font-weight:700;margin-bottom:6px">${n}. ${esc(it.text)}${isAdmin() ? newDot(k) : ''}</div>`;
+  shuffledOptions(it).forEach(([id, text]) => {
+    const cls = v ? (id === it.answer ? 'right' : id === v ? 'wrong' : '') : '';
+    h += `<button class="radio ${cls} ${v === id ? 'on' : ''}" data-act="chk" data-k="${esc(k)}" data-v="${esc(id)}" ${v || isAdmin() ? 'disabled' : ''}><span class="dot"></span><span>${esc(text)}</span></button>`;
+  });
+  if (v) h += resultLine(v === it.answer, it.why) + (sk ? `<div class="small muted" style="margin-top:4px">Skill: <a href="#/skill/${sk.id}">${sk.n}. ${esc(sk.name)}</a></div>` : '');
+  else if (isAdmin()) h += '<div class="empty">Not answered yet.</div>';
+  return h + `</div>`;
+}
+function pxExplain(it, n) {
+  const sk = key('a', 'px', it.id + 's'), shown = Store.get(sk, null), v = Store.get(key('a', 'px', it.id), '');
+  let h = `<div class="item"><div style="font-weight:700;margin-bottom:6px">${n}. ${esc(it.text)}</div>
+    <label class="prompt" style="margin-top:0">What would you do, and why?</label>${answer('px', it.id, 'What you would do, and why', { rows: 3 })}`;
+  if (shown || isAdmin()) {
+    h += `<div class="model"><span class="who">One strong answer</span>${esc(it.model)}</div>`;
+    if (isAdmin()) h += shown ? `<div class="flag">${shown.wrote ? 'Wrote an answer, then compared' : 'Looked at the answer before writing'}</div>` : '';
+    else h += `<p class="muted small" style="margin:6px 0 0">Yours doesn’t have to match. Does it get to the same place?</p>`;
+  } else h += `<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="showx" data-id="${esc(it.id)}">${v ? 'Compare with a strong answer' : 'Show me a strong answer'}</button></div>`;
+  return h + `</div>`;
+}
+function practiceSet(r) {
+  let title, blurb, items;
+  if (r.set) { const s = pxSet(r.set); title = s.title; blurb = s.blurb; items = s.items; }
+  else { const s = skillById(r.skill); title = 'Practice: ' + s.name; blurb = 'Every practice scenario for skill ' + s.n + ', from all the sets.'; items = pxForSkill(r.skill); }
+  const sc = pxScore(items);
+  let h = `<div class="sechead"><div class="kicker"><a href="#/practice">Practice</a></div><h2>${esc(title)}</h2><div class="q">${esc(blurb)}</div>
+    ${sc.answered || sc.exDone ? `<div style="margin-top:8px"><span class="st prog">${esc(pxLabel(sc))}</span></div>` : ''}</div><div class="card">`;
+  items.forEach((it, i) => { h += it.options ? pxMc(it, i + 1) : pxExplain(it, i + 1); });
+  h += `</div><div class="pager"><a class="btn ghost" href="#/practice">← All practice</a><a class="btn" href="#/">Back to the 12 skills</a></div>`;
+  return h;
+}
+function practiceRows() {
+  return ALL_PX().map(s => ({ s, sc: pxScore(s.items) }));
+}
+
 /* ---------- coach dashboard ---------- */
 function short(s, n = 110) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 function describe(k) {
@@ -1107,6 +1424,15 @@ function describe(k) {
   const link = sk ? `<a href="#/skill/${sk.id}">${sk.n}. ${esc(sk.name)}</a>` : '';
   if (p[0] === 'a') {
     if (p[1] === 'cq') { const q = Store.get(key('c', 'q', p[2]), null); return { side: firstName(), what: `Answered “${esc(short(q && q.text, 60))}”: “${esc(short(v))}”` }; }
+    if (p[1] === 'px') {
+      const all = ALL_PX().flatMap(x => x.items.map(i => Object.assign({ set: x }, i)));
+      const it = all.find(i => i.id === p[2]), base = !it && /s$/.test(p[2]) ? all.find(i => i.id === p[2].slice(0, -1)) : null;
+      if (base) return { side: firstName(), what: `Practice · ${esc(base.set.title)}: ${v.wrote ? 'compared with the strong answer' : 'looked at the answer before writing'}` };
+      if (!it) return null;
+      const where = `<a href="#/practice/${it.set.id}">Practice · ${esc(it.set.title)}</a>`;
+      return it.options ? { side: firstName(), what: `${where}: ${v === it.answer ? '<b>right</b>' : '<b>missed one</b>'} (“${esc(short(it.text, 60))}”)` }
+                        : { side: firstName(), what: `${where}: “${esc(short(v))}”` };
+    }
     if (!sk) return null;
     if (p[2] === 'chk') {
       const c = sk.check, ans = c.type === 'mcq' ? (c.questions.find(q => q.id === p[3]) || {}).answer : (c.items.find(i => i.id === p[3]) || {}).answer;
@@ -1121,7 +1447,7 @@ function describe(k) {
     return null;
   }
   if (p[0] === 'c') {
-    if (p[1] === 're') { const s2 = skillById(p[2]); return { side: byName(k), what: `Replied${s2 ? ' on ' + s2.n + '. ' + esc(s2.name) : ''}: “${esc(short(v))}”` }; }
+    if (p[1] === 're') { const s2 = skillById(p[2]); return { side: byName(k), what: `Replied${s2 ? ' on ' + s2.n + '. ' + esc(s2.name) : p[2] === 'px' ? ' on a practice answer' : ''}: “${esc(short(v))}”` }; }
     if (p[1] === 'q') return { side: byName(k), what: `Asked: “${esc(short(v.text))}”` };
     if (p[1] === 'rate' && sk) return { side: byName(k), what: `Rated ${sk.n}. ${esc(sk.name)}: ${esc((COACH_RATE.find(x => x.id === v) || {}).label || v)}` };
     if (p[1] === 'note' && sk) return { side: byName(k), what: `Note on ${sk.n}. ${esc(sk.name)}` };
@@ -1143,6 +1469,7 @@ function dashboard(noStudents) {
       <ul class="feed">${feed.length ? feed.map(x => `<li><span class="when">${esc(fmtTime(x.at))} · ${esc(x.d.side)}</span>${isNew(x.k) ? '<span class="newdot">New</span>' : ''}<br>${x.d.what}</li>`).join('') : '<li class="muted">Nothing yet.</li>'}</ul>
       ${n ? `<button class="btn coachbtn ghost sm" data-act="seen" style="margin-top:8px">Mark all as seen</button>` : ''}</div>
       <div><h3 style="font-size:18px">Snapshot</h3>${snapshot()}
+      <h3 style="font-size:16px;margin-top:12px">Practice scenarios</h3><div class="small">${practiceRows().map(x => `<div><a href="#/practice/${x.s.id}">${esc(x.s.title)}</a>: ${x.sc.answered || x.sc.exDone ? esc(pxLabel(x.sc)) : '<span class="muted">not started</span>'}</div>`).join('')}</div>
       <h3 style="font-size:16px;margin-top:12px">Possible focus areas</h3><p class="small muted" style="margin:2px 0 6px">From ${esc(firstName())}’s self-checks, missed quick checks, and your “Focus area” ratings.</p>
       ${focus.length ? focus.map(s => `<span class="pill focus">${s.n}. ${esc(s.name)}</span>`).join('') : '<span class="muted small">None yet.</span>'}</div></div>
       <div class="row" style="margin-top:14px"><button class="btn coachbtn" data-act="copy">Copy summary for session notes</button>
@@ -1179,6 +1506,16 @@ function summaryText() {
     }
     L.push('');
   });
+  const pr = practiceRows().filter(x => x.sc.answered || x.sc.exDone);
+  if (pr.length) {
+    L.push('PRACTICE SCENARIOS');
+    pr.forEach(x => {
+      L.push(`   ${x.s.title}: ${pxLabel(x.sc)}`);
+      x.s.items.filter(i => i.options && Store.get(key('a', 'px', i.id), '') && Store.get(key('a', 'px', i.id)) !== i.answer).forEach(i => L.push(`   - Missed: ${i.text}`));
+      x.s.items.filter(i => !i.options && g('a', 'px', i.id)).forEach(i => L.push(`   - ${i.text}`, `     ${fn} wrote: ${g('a', 'px', i.id).replace(/\n+/g, ' / ')}`));
+    });
+    L.push('');
+  }
   const focus = focusSuggestions();
   L.push(`Possible focus areas: ${focus.length ? focus.map(s => s.name).join('; ') : '-'}`);
   const qs = coachList('q');
@@ -1215,6 +1552,7 @@ function arm(act, id, doIt) {
 const actions = {
   openset: () => openSettings(),
   chk(b) { if (Store.get(b.dataset.k, '')) return; Store.set(b.dataset.k, b.dataset.v); render(); },
+  showx(b) { Store.set(key('a', 'px', b.dataset.id + 's'), { wrote: !!Store.get(key('a', 'px', b.dataset.id), ''), at: new Date().toISOString() }); render(); },
   showmodel(b) { Store.set(key('a', b.dataset.s, 'rwShown'), { wrote: !!Store.get(key('a', b.dataset.s, 'rw'), ''), at: new Date().toISOString() }); render(); },
   self(b) { const k = key('a', b.dataset.s, 'self'); Store.set(k, Store.get(k, '') === b.dataset.v ? null : b.dataset.v); render(); },
   pick(b) { const k = b.dataset.k, cur = (Store.get(k, []) || []).slice(), i = cur.indexOf(b.dataset.v); if (i >= 0) cur.splice(i, 1); else cur.push(b.dataset.v); Store.set(k, cur); render(); },
