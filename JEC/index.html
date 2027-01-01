@@ -348,11 +348,16 @@ const fmtTime = iso => { try { const d = new Date(iso); return d.toLocaleString(
 const Store = {
   data: {}, meta: {}, pending: {}, ver: {}, role: null, sid: null, me: null, stu: null,
   load() {
+    tidyDevice();
     const c = LS.get('cache.' + cacheId(), null) || {};
     this.data = c.data || {}; this.meta = c.meta || {}; this.pending = c.pending || {};
     this.role = c.role || null; this.sid = c.sid || null; this.me = c.me || null; this.stu = c.stu || null; this.ver = {};
+    if (this.role !== 'student') this.role = null;   // staff: wait for the server before showing anything
   },
-  save() { LS.set('cache.' + cacheId(), { data: this.data, meta: this.meta, pending: this.pending, role: this.role, sid: this.sid, me: this.me, stu: this.stu }); },
+  save() {
+    if (!Cfg.pass()) return;
+    putCopy(APP + '.cache.' + cacheId(), keepOnDevice({ data: this.data, meta: this.meta, pending: this.pending, role: this.role, sid: this.sid, me: this.me, stu: this.stu }));
+  },
   get(k, d) { return Object.prototype.hasOwnProperty.call(this.data, k) ? this.data[k] : d; },
   set(k, v) {
     const empty = v === null || v === undefined || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length) || v === false;
@@ -386,7 +391,7 @@ const Sync = {
     if (this.inflight) { this.again = true; return; }
     const keys = Object.keys(Store.pending);
     if (!keys.length) { setStatus('synced'); return; }
-    const sent = {};
+    const sent = {}, pw = Cfg.pass();
     const items = keys.map(k => { sent[k] = Store.ver[k] || 0; return { k, v: k in Store.data ? Store.data[k] : null }; });
     this.inflight = true; setStatus('saving');
     let ok = false;
@@ -394,9 +399,10 @@ const Sync = {
       const res = await fetch(Cfg.url(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ pass: Cfg.pass(), who: Cfg.who(), items }) });
       const j = await res.json();
+      if (pw !== Cfg.pass()) { this.inflight = false; return; }
       if (!j.ok) {
-        if (j.error === 'noaccess') { this.inflight = false; this.noaccess = true; setStatus('noaccess'); render(); return; }
-        if (j.error === 'auth') { this.inflight = false; setStatus('auth'); return; }
+        if (j.error === 'noaccess') { this.inflight = false; this.noaccess = true; setStatus('noaccess'); accessRefused(true); return; }
+        if (j.error === 'auth') { this.inflight = false; setStatus('auth'); accessRefused(); return; }
         throw new Error(j.error || 'error');
       }
       keys.forEach(k => { if ((Store.ver[k] || 0) === sent[k]) delete Store.pending[k]; });
@@ -427,11 +433,12 @@ const Sync = {
   async pull() {
     if (!Cfg.ok()) { setStatus('nocfg'); return; }
     if (this.inflight) return;
-    const g = this.gen;
+    const g = this.gen, pw = Cfg.pass();
     try {
       const u = Cfg.url() + (Cfg.url().includes('?') ? '&' : '?') + 'pass=' + encodeURIComponent(Cfg.pass()) + '&t=' + Date.now();
       const j = await (await fetch(u)).json();
-      if (!j.ok) { if (j.error === 'noaccess') { this.noaccess = true; setStatus('noaccess'); render(); return; } if (j.error === 'auth') { setStatus('auth'); if ($('#settings').hidden) openSettings('That passcode didn’t work. Check it and try again.'); return; } throw new Error(j.error); }
+      if (pw !== Cfg.pass()) return;
+      if (!j.ok) { if (j.error === 'noaccess') { this.noaccess = true; setStatus('noaccess'); accessRefused(true); return; } if (j.error === 'auth') { setStatus('auth'); accessRefused(); if ($('#settings').hidden) openSettings('That passcode didn’t work. Check it and try again.'); return; } throw new Error(j.error); }
       if (g !== this.gen || this.inflight) return;   // a save finished meanwhile; its reply is newer
       applyServer(j);
       this.retry = 0;
@@ -721,7 +728,7 @@ function jobsFor(area) {
   const keep = pk.length >= 3 ? pk.concat(J.filter(j => !j.custom && Store.get(key('a', 'dd', 'job', j.id, 'r'), ''))) : J;
   return keep.map((j, i) => ({ j, i })).sort((a, b) => ((a.j.lvl || 9) - (b.j.lvl || 9)) || a.i - b.i).map(x => x.j);
 }
-const eduBadge = j => j.lvl ? `<span class="edu" title="${esc(EDU[j.lvl])}" aria-label="School level ${j.lvl} of 5">${'●'.repeat(j.lvl)}${'○'.repeat(5 - j.lvl)}</span>` : '';
+const eduBadge = j => [1, 2, 3, 4, 5].includes(j.lvl) ? `<span class="edu" title="${esc(EDU[j.lvl])}" aria-label="School level ${j.lvl} of 5">${'●'.repeat(j.lvl)}${'○'.repeat(5 - j.lvl)}</span>` : '';
 const onetLink = kw => 'https://www.onetonline.org/find/result?s=' + encodeURIComponent(kw);
 
 /* coach packs: s.<sid>.c.dd.pack.<coachId> = {intro, questions, themes, experiments, jobs} */
@@ -990,6 +997,48 @@ Cfg.pass = () => anySaved('pass');
 Cfg.who = () => anySaved('who');
 function saveSignIn(pass, who) { SHARED.set('pass', pass); SHARED.set('who', who); LS.set('pass', pass); LS.set('who', who); }
 function clearSignIn() { SHARED.del('pass'); G2G_AREAS.forEach(a => { try { localStorage.removeItem(a.id + '.pass'); } catch (e) {} }); }
+/* ---- what stays on this device ----
+   Student pages keep a full saved copy (so work survives a bad connection). Staff pages keep only
+   changes that haven't been sent yet: no student codes, answers, or session notes. */
+const NS_RE = /^(g2g|jec|sa|wrt|ihe|wbl)\./;
+function keepOnDevice(c) {                // what may be stored from a cache entry; null = nothing
+  c = c || {};
+  if (c.role === 'student') return c;
+  return onlyUnsent(c);
+}
+function onlyUnsent(c) {
+  const keys = Object.keys((c && c.pending) || {}); if (!keys.length) return null;
+  const out = { data: {}, meta: {}, pending: {}, role: c.role || null, sid: c.sid || null, me: null, stu: null };
+  keys.forEach(k => { out.pending[k] = true; if (c.data && k in c.data) out.data[k] = c.data[k]; if (c.meta && c.meta[k]) out.meta[k] = c.meta[k]; });
+  return out;
+}
+function savedCopies() { try { return Object.keys(localStorage).filter(k => NS_RE.test(k) && k.indexOf('.cache.') > 0); } catch (e) { return []; } }
+function putCopy(k, c) { try { if (c) localStorage.setItem(k, JSON.stringify(c)); else localStorage.removeItem(k); } catch (e) {} }
+/** Trim leftovers: staff copies in any area, and this area's copies from other passcodes. */
+function tidyDevice() {
+  const mine = APP + '.cache.' + cacheId();
+  savedCopies().forEach(k => {
+    const c = rawLS(k) || {};
+    if (k !== mine && k.indexOf(APP + '.') === 0) putCopy(k, c.role === 'student' ? onlyUnsent(c) : null);
+    else if (c.role !== 'student') putCopy(k, keepOnDevice(c));
+  });
+}
+const unsentAnywhere = () => Object.keys(Store.pending).length > 0 || savedCopies().some(k => Object.keys((rawLS(k) || {}).pending || {}).length > 0);
+/** Sign-out: nothing about any student stays behind, in any area. */
+function wipeDevice() {
+  try { Object.keys(localStorage).forEach(k => { if (NS_RE.test(k) && /^[a-z0-9]+\.(cache\.|seen\.|sel$|who$)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+}
+/** The server refused this passcode (or this area): hide everything now and drop the saved copies. */
+function accessRefused(areaOnly) {
+  savedCopies().filter(k => !areaOnly || k.indexOf(APP + '.') === 0).forEach(k => {
+    const c = rawLS(k) || {}; putCopy(k, c.role === 'student' ? onlyUnsent(c) : null);   // a student's unsent work is kept
+  });
+  Store.load(); Store.role = null; Store.me = null; Store.stu = null;
+  render();
+}
+window.addEventListener('storage', e => {   // signed out in another tab
+  if (e.key === 'g2g.pass' && !e.newValue && !Cfg.ok()) { Store.load(); Store.role = null; setStatus('nocfg'); render(); }
+});
 const siteBase = () => location.pathname.replace(/[^/]*$/, '').replace(/(JEC|SA|WRT|IHE|WBL)\/$/i, '');
 
 function myAreas() {
@@ -1491,11 +1540,11 @@ function describe(k) {
   const val = v == null ? '(cleared)' : Array.isArray(v) ? v.map(x => p[1] === 'top' ? labelD(x) : labelV(x)).join(', ') : (typeof v === 'object' ? (v.text || '') : v);
   let what = k;
   if (p[0] === 'a') {
-    if (p[1] === 'dom' && p[3] === 'r') what = `${labelD(p[2])}: <b>${esc(labelR(v))}</b>`;
-    else if (p[1] === 'dom') what = `Note on ${labelD(p[2])}: “${esc(short(val))}”`;
-    else if (p[1] === 'hz') what = `Looking ahead (${p[2]}): “${esc(short(val))}”`;
+    if (p[1] === 'dom' && p[3] === 'r') what = `${esc(labelD(p[2]))}: <b>${esc(labelR(v))}</b>`;
+    else if (p[1] === 'dom') what = `Note on ${esc(labelD(p[2]))}: “${esc(short(val))}”`;
+    else if (p[1] === 'hz') what = `Looking ahead (${esc(p[2])}): “${esc(short(val))}”`;
     else if (p[1] === 'values') what = `Wants work to give: ${esc(val)}`;
-    else if (p[1] === 'dist') what = `Thinking it through ${p[2].slice(1)}: “${esc(short(val))}”`;
+    else if (p[1] === 'dist') what = `Thinking it through ${esc(String(p[2] || '').slice(1))}: “${esc(short(val))}”`;
     else if (p[1] === 'cq') { const q = Store.get(key('c', 'q', p[2]), null); what = `Answered “${esc(short(q && q.text, 60))}”: “${esc(short(val))}”`; }
     else if (p[1] === 'top') what = `Areas to see more of: ${esc(val)}`;
     else if (p[1] === 'want') what = `Top things work should give: ${esc(val)}`;
@@ -1503,8 +1552,8 @@ function describe(k) {
     else if (p[1] === 'next') what = `Own next step: “${esc(short(val))}”`;
     else return null;
   } else {
-    if (p[1] === 'dom') what = `Note on ${labelD(p[2])}`;
-    else if (p[1] === 'sug') what = `Suggested ${labelD(p[2])}`;
+    if (p[1] === 'dom') what = `Note on ${esc(labelD(p[2]))}`;
+    else if (p[1] === 'sug') what = `Suggested ${esc(labelD(p[2]))}`;
     else if (p[1] === 'q') what = `Asked: “${esc(short(val))}”`;
     else if (p[1] === 'x') what = `Added idea: “${esc(short(val))}”`;
     else if (p[1] === 'welcome') what = 'Updated the welcome message';
@@ -1685,11 +1734,11 @@ $('#connectBtn').onclick = async () => {
   closeSettings(); toast(isAdmin() ? 'Connected as ' + me().name + '.' : 'Connected. Welcome!');
 };
 $('#forgetBtn').onclick = () => {
-  if (Object.keys(Store.pending).length && !$('#forgetBtn').dataset.armed) {
+  if (unsentAnywhere() && !$('#forgetBtn').dataset.armed) {
     $('#forgetBtn').dataset.armed = '1'; $('#forgetBtn').textContent = 'Unsaved changes. Tap again';
     return;
   }
-  LS.del('cache.' + cacheId()); clearSignIn(); Sync.noaccess = false; delete $('#forgetBtn').dataset.armed; $('#forgetBtn').textContent = 'Sign out on this device';
+  wipeDevice(); clearSignIn(); Sync.noaccess = false; delete $('#forgetBtn').dataset.armed; $('#forgetBtn').textContent = 'Sign out on this device';
   Store.load(); Store.role = null; setStatus('nocfg'); closeSettings(); render();
 };
 $('#refreshBtn').onclick = () => { if (!Cfg.ok()) return openSettings(); setStatus('loading'); Sync.push().then(() => Sync.pull()); };
