@@ -562,6 +562,7 @@ function applyServer(j) {
   const wasRole = Store.role;
   Store.role = j.role || null; Store.sid = j.sid || null; Store.me = j.me || null; Store.stu = j.student || null; Sync.noaccess = false;
   Store.merge(j.items, j.meta);
+  adoptUnsent();
   Sync.last = new Date();
   if (wasRole !== Store.role) needsFull = true;
   requestRender();
@@ -792,6 +793,30 @@ function tidyDevice() {
   });
 }
 const unsentAnywhere = () => Object.keys(Store.pending).length > 0 || savedCopies().some(k => Object.keys((rawLS(k) || {}).pending || {}).length > 0);
+/** After a passcode change, a student's unsent work sits in the copy saved under the old passcode.
+ *  Bring it over, but only for the same student id, and never over something newer on the server.
+ *  Anything older stays where it is, so nothing is thrown away. */
+function adoptUnsent() {
+  if (Store.role !== 'student' || !Store.sid) return;
+  const mine = APP + '.cache.' + cacheId(), own = 's.' + Store.sid + '.a.';
+  savedCopies().filter(k => k !== mine && k.indexOf(APP + '.cache.') === 0).forEach(ck => {
+    const c = rawLS(ck) || {}; if (c.sid !== Store.sid) return;
+    const moved = Object.keys(c.pending || {}).filter(k => {
+      const at = ((c.meta || {})[k] || [])[0] || '', there = (Store.meta[k] || [])[0] || '';
+      return k.indexOf(own) === 0 && !Store.pending[k] && at && (!there || Date.parse(at) > Date.parse(there));
+    });
+    if (!moved.length) return;
+    moved.forEach(k => {
+      if (c.data && k in c.data) Store.data[k] = c.data[k]; else delete Store.data[k];
+      Store.meta[k] = c.meta[k]; Store.pending[k] = true; Store.ver[k] = (Store.ver[k] || 0) + 1;
+    });
+    Store.save();
+    const now = rawLS(mine) || {};            // drop the old copy only once the new one is really saved
+    if (!moved.every(k => (now.pending || {})[k])) return;
+    moved.forEach(k => delete c.pending[k]);
+    putCopy(ck, onlyUnsent(c));
+  });
+}
 /** Sign-out: nothing about any student stays behind, in any area. */
 function wipeDevice() {
   try { Object.keys(localStorage).forEach(k => { if (NS_RE.test(k) && /^[a-z0-9]+\.(cache\.|seen\.|sel$|who$)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
